@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.6.0 (2026-12-31)
+
+- Amy se une apenas sale de su casa, sin preguntar, al jugador que la rescata. El original pregunta recién con toda la horda muerta y cuatro segundos de calma: si eso no llegaba, quedaba sin unirse y sin menú. Mientras dura esa pelea sigue protegida, y después llega la recompensa del original. Opciones > Mods > LX NextGen NPC lo apaga.
+- Una partida guardada con ella peleando, con la pregunta abierta o esperando también la une, al acercarse.
+- El botón de menú del chat daba error (`hideAndChildren of non-table: null`) si el jugador 1 estaba muerto. Ahora se abre para quien sigue vivo.
+
 ## 0.5.1 (2026-12-31)
 
 Visto en la primera partida real.

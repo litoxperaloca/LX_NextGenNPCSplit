@@ -1,5 +1,6 @@
 -- LX_NextGenNPCSplit: el comienzo es con el jugador que se acerque, y la muerte de uno no es la de todos.
 require "LXNN_Core"
+require "LXNN_Join"
 
 return LXNN.LoadPatched("media/lua/client/LLMNPC_Story.lua", {
     { id = "con_quien", find = "function Story.him()\n    return LLMNPC_Base.player()", repl = "function Story.him()\n    return LXNN.storyPlayer(her(), L.saved())" },
@@ -16,4 +17,12 @@ return LXNN.LoadPatched("media/lua/client/LLMNPC_Story.lua", {
       find = [[local keys = LLMNPC_Chat and LLMNPC_Chat.openKeys and LLMNPC_Chat.openKeys() or {}]],
       repl = [[local keys = LXNN.talkKeys() or LLMNPC_Chat and LLMNPC_Chat.openKeys and LLMNPC_Chat.openKeys() or {}]] },
     { id = "aviso_menu", find = [[LLMNPC_T("{{Right-click}} her for her status."),]], repl = [[LXNN.statusHint() or LLMNPC_T("{{Right-click}} her for her status."),]] },
+    -- ---- se une sola (ver LXNN_Join)
+    { id = "se_une", group = "se_une",
+      find = "local function trappedTick(record, player)\n    local p = record.phase or \"trapped\"\n",
+      repl = "local function trappedTick(record, player)\n    local p = record.phase or \"trapped\"\n"
+          .. "    if LXNN.joinsAlone(p, her(), player) then LXNN.joinNow(record, p, her(), player) return end\n" },
+    { id = "protegida", group = "se_une",
+      find = [[if her() and her():noDown() then her():setNoDown(false) end]],
+      repl = [[if her() then LXNN.afterRescue(record, her(), player, eventAlive) end]] },
 })

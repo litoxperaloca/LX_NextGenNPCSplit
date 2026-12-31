@@ -301,6 +301,14 @@ function LXNN.asMenu(num, fill, ...)
     if not ok then error(err) end
 end
 
+-- Un menu en esa posicion para el jugador con el que esta. El original usa el del jugador 1, que no existe mientras esta
+-- muerto; nil si no queda nadie vivo.
+function LXNN.menuAt(x, y)
+    local num = LXNN.num()
+    if not getPlayerContextMenu(num) then return nil end
+    return ISContextMenu.get(num, x, y)
+end
+
 function LXNN.menuOf(fill)
     return function(num, ...) LXNN.asMenu(num, fill, num, ...) end
 end
