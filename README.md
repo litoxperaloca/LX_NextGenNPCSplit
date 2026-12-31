@@ -50,6 +50,7 @@ The language model is the one you set in NextGen NPC's own options.
 Main menu > Options > Mods > **LX NextGen NPC**
 
 - **She joins without asking**, on by default: she goes with you as soon as she comes out of her house. Off, she asks your name and whether she may come, once every zombie at her house is dead, as in the original.
+- **Start next door to Amy**: the list of places to start has "Brandenburg, next door to Amy", for a new game or a new character.
 - **Compact chat**, in split screen by default: a narrow strip that shows only what is being said and goes away by itself. The chat key opens it to type; history, settings and quick orders are in its menu.
 - **Light mode**, off by default: for PCs with little memory. She does not keep her own piece of the map loaded, the meaning model is not loaded (90 MB less) and she looks around half as often. Applies the next time you load a game.
 - **Other mods do not run for her every frame**, on by default.
@@ -101,6 +102,7 @@ El modelo de lenguaje es el que pongas en las opciones del propio NextGen NPC.
 Menú principal > Opciones > Mods > **LX NextGen NPC**
 
 - **Se une sin preguntar**, prendido de fábrica: va con vos apenas sale de su casa. Apagado, pregunta tu nombre y si puede ir con vos cuando murieron todos los zombis de su casa, como en el original.
+- **Empezar al lado de Amy**: en la lista de lugares para empezar aparece «Brandenburg, al lado de Amy», en una partida nueva o al volver con otro personaje.
 - **Chat compacto**, de fábrica en pantalla partida: una franja angosta que muestra solo lo que se está diciendo y desaparece sola. La tecla del chat la abre para escribir; el historial, los ajustes y las órdenes rápidas están en su menú.
 - **Modo liviano**, apagado de fábrica: para PCs con poca memoria. No mantiene cargado su propio pedazo de mapa, no se carga el modelo de significado (90 MB menos) y mira alrededor la mitad de seguido. Vale desde la próxima vez que cargues una partida.
 - **Los otros mods no corren para ella en cada cuadro**, prendido de fábrica.

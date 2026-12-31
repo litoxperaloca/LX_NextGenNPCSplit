@@ -89,6 +89,11 @@
     "ES": "Que lo haga %1",
     "RU": "Пусть сделает %1"
   },
+  "UI_LXNN_start_brandenburg": {
+    "EN": "Brandenburg, next door to Amy",
+    "ES": "Brandenburg, al lado de Amy",
+    "RU": "Бранденбург, рядом с Amy"
+  },
   "UI_LXNN_options": {
     "EN": "LX NextGen NPC",
     "ES": "LX NextGen NPC",

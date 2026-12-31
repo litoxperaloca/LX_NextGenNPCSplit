@@ -1,9 +1,12 @@
 -- LX_NextGenNPCSplit: el comienzo es con el jugador que se acerque, y la muerte de uno no es la de todos.
 require "LXNN_Core"
 require "LXNN_Join"
+require "LXNN_Start"
 
 return LXNN.LoadPatched("media/lua/client/LLMNPC_Story.lua", {
     { id = "con_quien", find = "function Story.him()\n    return LLMNPC_Base.player()", repl = "function Story.him()\n    return LXNN.storyPlayer(her(), L.saved())" },
+    { id = "al_lado", find = [[if o.gap >= Story.NOT_BY_TILES and ok and not been then]],
+      repl = [[if (o.gap >= Story.NOT_BY_TILES or LXNN.nextDoor(site, px, py)) and ok and not been then]] },
     { id = "muere_uno",
       find = [[if character == her() or not instanceof(character, "IsoPlayer") then return end]],
       repl = [[if character == her() or not instanceof(character, "IsoPlayer") then return end
