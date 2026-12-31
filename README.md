@@ -4,7 +4,7 @@
 
 ![LX NextGen NPC Split-Screen + Gamepad](42/poster.png)
 
-`Project Zomboid B42.21+` · `v0.5.0` · `CC0`
+`Project Zomboid B42.21+` · `v0.5.1` · `CC0`
 
 [English](#english) · [Español](#español) · [Русский](#русский)
 

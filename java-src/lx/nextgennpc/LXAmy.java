@@ -9,8 +9,9 @@ import zombie.vehicles.BaseVehicle;
  * Con quien esta Amy. El original usa siempre IsoPlayer.players[0]; en NpcBody, NpcCare y NpcHands esa lectura
  * pasa por players() (ver PersonSwap), que pone en el lugar 0 a la persona que corresponde en ese momento.
  * Todo corre en el hilo del juego.
+ * Sin name en la anotacion: si es igual al de la clase, ZombieBuddy 2.3.4 la publica y enseguida la borra.
  */
-@Exposer.LuaClass(name = "LXAmy")
+@Exposer.LuaClass
 public final class LXAmy {
     private LXAmy() {}
 

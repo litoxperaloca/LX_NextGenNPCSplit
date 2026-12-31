@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.5.1 (2026-12-31)
+
+Visto en la primera partida real.
+
+- La parte Java cargaba, pero el Lua del mod no la veía: ZombieBuddy 2.3.4 borra una clase publicada con un nombre igual al suyo. Por eso Amy trataba solo con el jugador 1, y no se aplicaban ni las opciones, ni su ritmo de revisión, ni el medidor.
+
 ## 0.5.0 (2026-12-30)
 
 Medido fuera del juego.
