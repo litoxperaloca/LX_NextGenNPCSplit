@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.2.0 (2026-12-30)
+
+Probada solo fuera del juego.
+
+- Estado, equipo y agenda con mando, en la mitad de quien los abre: cruceta para moverse, A elige, B cierra.
+- El hogar se marca con un cursor que camina con el jugador: A en una esquina, A en la opuesta.
+- Con el cursor de construir o pintar en la mano, X le pide a Amy que lo haga ella.
+- Todo entra en media pantalla de 1280 × 720, también el teclado en pantalla del juego.
+- La vista en vivo no aparece de a dos: el motor la da solo con una persona en la PC.
+
 ## 0.1.0 (2026-12-30)
 
 Primera versión, probada solo fuera del juego.

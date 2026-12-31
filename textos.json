@@ -63,5 +63,30 @@
     "EN": "Go with %1 and cover them",
     "ES": "Acompañá a %1 y cubrilo",
     "RU": "Иди с %1 и прикрывай"
+  },
+  "UI_LXNN_chore_words": {
+    "EN": "What should she do every day at %1?",
+    "ES": "¿Qué tiene que hacer todos los días a las %1?",
+    "RU": "Что ей делать каждый день в %1?"
+  },
+  "UI_LXNN_home_hint": {
+    "EN": "Walk or use the D-pad to move the square.",
+    "ES": "Caminá o usá la cruceta para mover el cuadro.",
+    "RU": "Идите или жмите крестовину, чтобы двигать клетку."
+  },
+  "UI_LXNN_corner_first": {
+    "EN": "First corner",
+    "ES": "Primera esquina",
+    "RU": "Первый угол"
+  },
+  "UI_LXNN_corner_last": {
+    "EN": "Opposite corner",
+    "ES": "Esquina opuesta",
+    "RU": "Противоположный угол"
+  },
+  "UI_LXNN_build_her": {
+    "EN": "Let %1 do it",
+    "ES": "Que lo haga %1",
+    "RU": "Пусть сделает %1"
   }
 }

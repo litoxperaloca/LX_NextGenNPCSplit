@@ -11,5 +11,10 @@
     "UI_LXNN_this": "Esto: %1",
     "UI_LXNN_vehicle": "vehículo",
     "UI_LXNN_cover": "Cubrí a %1",
-    "UI_LXNN_say_cover": "Acompañá a %1 y cubrilo"
+    "UI_LXNN_say_cover": "Acompañá a %1 y cubrilo",
+    "UI_LXNN_chore_words": "¿Qué tiene que hacer todos los días a las %1?",
+    "UI_LXNN_home_hint": "Caminá o usá la cruceta para mover el cuadro.",
+    "UI_LXNN_corner_first": "Primera esquina",
+    "UI_LXNN_corner_last": "Esquina opuesta",
+    "UI_LXNN_build_her": "Que lo haga %1"
 }

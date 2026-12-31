@@ -11,5 +11,10 @@
     "UI_LXNN_this": "Это: %1",
     "UI_LXNN_vehicle": "машина",
     "UI_LXNN_cover": "Прикрой: %1",
-    "UI_LXNN_say_cover": "Иди с %1 и прикрывай"
+    "UI_LXNN_say_cover": "Иди с %1 и прикрывай",
+    "UI_LXNN_chore_words": "Что ей делать каждый день в %1?",
+    "UI_LXNN_home_hint": "Идите или жмите крестовину, чтобы двигать клетку.",
+    "UI_LXNN_corner_first": "Первый угол",
+    "UI_LXNN_corner_last": "Противоположный угол",
+    "UI_LXNN_build_her": "Пусть сделает %1"
 }

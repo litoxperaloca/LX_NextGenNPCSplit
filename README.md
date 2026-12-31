@@ -8,6 +8,7 @@ Parche de [NextGen NPC Framework](https://steamcommunity.com/sharedfiles/filedet
 - `LXNN_Core.lua`: quién es "el jugador" en cada momento. P1 es el primero vivo; los demás van en el estado como personas `pl1`, `pl2`.
 - `LXNN_Pad.lua`: rueda de gestos, teclado en pantalla, ventana de diálogo con mando.
 - `LXNN_Serve.lua`: la ronda de platos.
+- `LXNN_Windows.lua`: estado, equipo, agenda, hogar y construcción con mando. Usa la lista de botones que el original arma en cada cuadro (`panel.hits`).
 - `java-src`: `LxBrain` le enseña al cerebro a tratar con P2 y P3; `PersonSwap` cambia el jugador 1 fijo del cuerpo por `LXAmy.players()`; `Slow` recuerda las búsquedas pesadas.
 
 ## Compilar y probar
@@ -22,4 +23,6 @@ Desde `_claude_work`:
 ## Límites
 
 - Con cuatro jugadores locales no funciona: el cuerpo de Amy usa el cuarto lugar.
-- Estado, equipo, agenda, zona del hogar y marcas de construcción siguen siendo solo con mouse.
+- Vestirla arrastrando ropa propia, mover un horario ya anotado y mostrar u ocultar el hogar en el mapa siguen siendo solo con mouse.
+- La vista en vivo funciona solo con una persona en la PC.
+- Con «esta es mi casa», Amy toma la casa donde está el jugador 1.

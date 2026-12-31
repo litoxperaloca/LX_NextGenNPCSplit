@@ -203,21 +203,44 @@ local Talk = LXNN.Talk
 
 local OVERRIDES = { "accept", "hide", "setX", "setY" }
 
+-- El teclado del juego es mas ancho que media pantalla de 1280: se le angostan las teclas mientras se usa.
+local function squeeze(osk, width)
+    local k, was = width / osk.width, {}
+    if k >= 1 then return was end
+    local function narrow(element)
+        local x, w = element:getX(), element:getWidth()
+        was[#was + 1] = { element, x, w }
+        element:setX(math.floor(x * k))
+        element:setWidth(math.floor(w * k))
+    end
+    for _, key in pairs(osk.keyPanel:getChildren()) do narrow(key) end
+    narrow(osk.keyPanel)
+    narrow(osk.entry)
+    narrow(osk)
+    return was
+end
+
 local function finish(box, osk)
     for _, name in ipairs(OVERRIDES) do osk[name] = nil end
+    for _, was in ipairs(box.keys) do
+        was[1]:setX(was[2])
+        was[1]:setWidth(was[3])
+    end
     local text = box.send and box.entry:getText() or ""
     box.entry:unfocus()
     box:setVisible(false)
     box:removeFromUIManager()
     Talk.box = nil
-    setJoypadFocus(box.num, nil)
+    setJoypadFocus(box.num, box.ask.back)
     if string.gsub(text, "%s", "") == "" then return end
-    if box.cue then LXNN.point.set(box.cue) end
+    if box.ask.done then return box.ask.done(text) end
+    if box.ask.cue then LXNN.point.set(box.ask.cue) end
     LXNN.say(box.num, text)
 end
 
--- cue: de que habla (LXNN.front), o nil.
-function Talk.open(num, cue, about)
+-- ask, opcional: cue y about (de que habla, ver LXNN.front), o title, done(texto) y back (a que ventana vuelve el mando).
+function Talk.open(num, ask)
+    ask = ask or {}
     local joypadData = JoypadState.players[num + 1]
     if not joypadData then return end
     if Talk.box or OnScreenKeyboard.IsVisible() then return note(num, getText("UI_LXNN_keyboard_busy")) end
@@ -225,8 +248,8 @@ function Talk.open(num, cue, about)
     local font = getTextManager():getFontHeight(UIFont.Small)
     local width = math.min(560, w - 40)
     local box = Box:new(left + (w - width) / 2, top + 50, width, font * 2 + PAD * 2 + 16)
-    box.num, box.cue = num, cue
-    box.title = about and getText("UI_LXNN_talk_about", herName(), about) or getText("UI_LXNN_talk_to", herName())
+    box.num, box.ask = num, ask
+    box.title = ask.title or ask.about and getText("UI_LXNN_talk_about", herName(), ask.about) or getText("UI_LXNN_talk_to", herName())
     box.backgroundColor = { r = 0.12, g = 0.12, b = 0.11, a = 0.95 }
     box:initialise()
     box:instantiate()
@@ -234,6 +257,7 @@ function Talk.open(num, cue, about)
     Talk.box = box
 
     local osk = OnScreenKeyboard.Show(num, box.entry, joypadData)
+    box.keys = squeeze(osk, w - 8)
     osk.accept = function(o)
         box.send = true
         ISOnScreenKeyboard.accept(o)
@@ -336,7 +360,7 @@ local function thisSlices(wheel)
     local num, menu = wheel.playerNum, getPlayerRadialMenu(wheel.playerNum)
     local front = LXNN.front(getSpecificPlayer(num))
     if not front then return end
-    menu:addSlice(T("Talk about this"), icon("shout"), Talk.open, num, front.cue, front.label)
+    menu:addSlice(T("Talk about this"), icon("shout"), Talk.open, num, { cue = front.cue, about = front.label })
     if front.box then menu:addSlice(T("Search this"), icon("undecided"), sayAbout, num, front, T("Search this")) end
     if front.floor then menu:addSlice(T("Pick this up"), icon("yes"), sayAbout, num, front, T("Pick this up")) end
     menu:addSlice(T("Wait there"), icon("freeze"), sayAbout, num, front, T("Go there and wait"))

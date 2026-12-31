@@ -11,5 +11,10 @@
     "UI_LXNN_this": "This: %1",
     "UI_LXNN_vehicle": "vehicle",
     "UI_LXNN_cover": "Cover %1",
-    "UI_LXNN_say_cover": "Go with %1 and cover them"
+    "UI_LXNN_say_cover": "Go with %1 and cover them",
+    "UI_LXNN_chore_words": "What should she do every day at %1?",
+    "UI_LXNN_home_hint": "Walk or use the D-pad to move the square.",
+    "UI_LXNN_corner_first": "First corner",
+    "UI_LXNN_corner_last": "Opposite corner",
+    "UI_LXNN_build_her": "Let %1 do it"
 }
