@@ -199,7 +199,44 @@ public final class Patches {
         public static boolean enter(@Patch.This Object self) { return LxBrain.nothingNew(self); }
     }
 
+    @Patch(className = "llmnpc.NpcCare", methodName = "watchNeeds")
+    public static class Needs {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter() { return Slow.needsJustChecked(); }
+    }
+
+    @Patch(className = "llmnpc.brain.MiniLM", methodName = "linear")
+    public static class Linear {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter() { return true; }
+
+        @Patch.OnExit
+        public static void exit(@Patch.Argument(0) float[] x, @Patch.Argument(1) int rows, @Patch.Argument(2) int in, @Patch.Argument(3) float[] w,
+                                @Patch.Argument(4) float[] b, @Patch.Argument(5) int out, @Patch.Return(readOnly = false) float[] result) {
+            result = Fast.linear(x, rows, in, w, b, out);
+        }
+    }
+
     // ---- medidor, apagado (ver Meter)
+
+    @Patch(className = "llmnpc.brain.MiniLM", methodName = "embed")
+    public static class Meaning {
+        @Patch.OnEnter
+        public static void enter(@Patch.Local("lxnnBegan") long began) { began = Meter.begin(); }
+
+        @Patch.OnExit
+        public static void exit(@Patch.Local("lxnnBegan") long began) { Meter.end("significado (otro hilo)", began); }
+    }
+
+    /** Lo que cuestan los mods que escuchan eventos de jugador cuando el evento es de ella. */
+    @Patch(className = "llmnpc.NpcBody", methodName = "triggerForHer")
+    public static class HerEvents {
+        @Patch.OnEnter
+        public static void enter(@Patch.Local("lxnnBegan") long began) { began = Meter.begin(); }
+
+        @Patch.OnExit
+        public static void exit(@Patch.Return boolean hers, @Patch.Local("lxnnBegan") long began) { if (hers) Meter.end("eventos de otros mods con ella", began); }
+    }
 
     @Patch(className = "llmnpc.NpcBody", methodName = "update")
     public static class Body {

@@ -33,13 +33,16 @@ public final class Meter {
         add(part, System.nanoTime() - began);
     }
 
-    public static void add(String part, long ns) {
+    public static synchronized void add(String part, long ns) { // tambien desde los hilos del cerebro
         long[] p = PARTS.computeIfAbsent(part, k -> new long[3]);
         p[0] += ns; p[1]++; p[2] = Math.max(p[2], ns);
     }
 
     public static void frame() {
-        if (!on) return;
+        if (on) count();
+    }
+
+    private static synchronized void count() {
         frames++;
         long now = System.nanoTime();
         if (now - since < 30_000_000_000L) return;

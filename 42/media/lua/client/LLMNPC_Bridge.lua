@@ -68,6 +68,7 @@ return LXNN.LoadPatched("media/lua/client/LLMNPC_Bridge.lua", {
           .. [[LXNN.point = { at = pointAt, things = thingsOn, name = nameOf, set = function(cue) pointing = cue end }]] },
 
     -- ---- ritmo (ver LXNN_Rhythm)
+    { id = "ordenes_reloj", find = [[if ticks % POLL_TICKS == 0 then pcall(readCommands) end]], repl = [[if LXNN.pollDue() then pcall(readCommands) end]] },
     { id = "ordenes_nuevas", find = "if text and text ~= \"\" then\n            for line", repl = "if LXNN.newCommands(text) then\n            for line" },
     { id = "regalos_fijos", find = [[if ticks % 300 == 0 then pcall(LLMNPC_Items.markKeepsakes) end]], repl = [[if ticks % 1800 == 300 then pcall(LLMNPC_Items.markKeepsakes) end]] },
     { id = "escalera", find = "Events.OnTick.Add(function()\n    ladderTicks = ladderTicks + 1\n    if ladderTicks % 60 ~= 0 then return end\n",

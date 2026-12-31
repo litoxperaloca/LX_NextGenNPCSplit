@@ -146,6 +146,16 @@ function LXNN.notesMark(notes)
     return #notes .. "/" .. tostring(last and last[1])
 end
 
+-- El original lee las ordenes cada 6 ticks: a 60 cuadros por segundo son 100 ms, pero a 15 son 400, y el cerebro solo
+-- guarda las ultimas 8 lineas. Con pocos cuadros se podia perder una orden entre dos lecturas. Por reloj no pasa.
+local polled = 0
+function LXNN.pollDue()
+    local now = getTimestampMs()
+    if now - polled < 90 then return false end
+    polled = now
+    return true
+end
+
 -- Las ordenes llegan como texto entero cada vez: si es el mismo, ya se leyo.
 function LXNN.newCommands(text) return text ~= nil and text ~= "" and LXNN.changed("ordenes", text) end
 

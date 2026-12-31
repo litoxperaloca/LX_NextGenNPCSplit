@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.4.0 (2026-12-30)
+
+Segunda pasada de rendimiento. Medido fuera del juego.
+
+- El modelo de significado (búsquedas en su memoria y recetas) hace la misma cuenta, con el mismo resultado bit a bit, en 50 ms por texto en vez de 280.
+- Sed, hambre y sueño se miran cada 0,7 s. Antes, con sed y sin bebida buscaba una canilla en hasta 841 casillas en cada cuadro, y muy cansada al aire libre, una cama en 2.601.
+- Los muebles de alrededor se revisan cada 12 casillas mientras solo acompaña (antes cada 4) y no se revisan viajando en un vehículo.
+- Las órdenes del cerebro se leen cada 0,1 s de reloj. El original las lee cada 6 cuadros y guarda solo 8: con menos de 15 cuadros por segundo se podía perder una.
+- El medidor suma dos líneas: lo que cuestan los otros mods cuando un evento de jugador es de ella, y el modelo de significado.
+
 ## 0.3.0 (2026-12-30)
 
 Rendimiento, pensado para una PC modesta (i5-4440, GT 610, 30 fps). Medido fuera del juego, en esa misma PC.

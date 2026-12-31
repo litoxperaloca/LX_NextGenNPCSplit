@@ -10,7 +10,7 @@ Parche de [NextGen NPC Framework](https://steamcommunity.com/sharedfiles/filedet
 - `LXNN_Serve.lua`: la ronda de platos.
 - `LXNN_Windows.lua`: estado, equipo, agenda, hogar y construcción con mando. Usa la lista de botones que el original arma en cada cuadro (`panel.hits`).
 - `LXNN_Rhythm.lua`: el reloj único de sus tareas, lo que se recuerda y cada cuánto se escribe el estado para el cerebro.
-- `java-src`: `LxBrain` le enseña al cerebro a tratar con P2 y P3; `PersonSwap` cambia el jugador 1 fijo del cuerpo por `LXAmy.players()`; `Slow` recuerda las búsquedas pesadas, `Sight` la vista a cada zombi y `LxRecipes` el significado de las recetas. `Meter` mide, si se lo pide.
+- `java-src`: `LxBrain` le enseña al cerebro a tratar con P2 y P3; `PersonSwap` cambia el jugador 1 fijo del cuerpo por `LXAmy.players()`; `Slow` recuerda las búsquedas pesadas, `Sight` la vista a cada zombi, `LxRecipes` el significado de las recetas y `Fast` la cuenta del modelo de significado. `Meter` mide, si se lo pide.
 
 ## Compilar y probar
 
