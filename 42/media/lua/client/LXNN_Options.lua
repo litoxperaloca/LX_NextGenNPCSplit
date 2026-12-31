@@ -6,8 +6,9 @@
 ]]
 require "LXNN_Core"
 require "LXNN_Join"
+require "LXNN_Chat"
 
-local light, guests, kept, joins = nil, nil, nil, nil
+local light, guests, kept, joins, chat = nil, nil, nil, nil, nil
 
 -- El juego lee lo guardado recien al abrir la pantalla de opciones: aca se lee tambien.
 function LXNN.applyOptions()
@@ -17,6 +18,7 @@ function LXNN.applyOptions()
     local keep = kept and kept:getValue() or ""
     if type(keep) ~= "string" or keep == "nil" then keep = "" end -- una caja vacia se guarda como "nil"
     LXNN.light = isLight
+    LXNN.chatMode = chat and chat:getValue() or 1
     LXNN.joins = joins == nil or joins:getValue() ~= false
     if LXAmy then
         LXAmy.light(isLight)
@@ -33,6 +35,10 @@ if PZAPI and PZAPI.ModOptions then
     opts:addDescription(getText("UI_LXNN_options_desc"))
     opts:addSeparator()
     joins = opts:addTickBox("JOINS", getText("UI_LXNN_joins"), true, getText("UI_LXNN_joins_tip"))
+    chat = opts:addComboBox("CHAT", getText("UI_LXNN_chat"), getText("UI_LXNN_chat_tip"))
+    chat:addItem("UI_LXNN_chat_split", true)
+    chat:addItem("UI_LXNN_chat_always", false)
+    chat:addItem("UI_LXNN_chat_never", false)
     light = opts:addTickBox("LIGHT", getText("UI_LXNN_light"), false, getText("UI_LXNN_light_tip"))
     guests = opts:addTickBox("GUESTS", getText("UI_LXNN_guests"), true, getText("UI_LXNN_guests_tip"))
     kept = opts:addTextEntry("KEEP", getText("UI_LXNN_keep"), "", getText("UI_LXNN_keep_tip"))
