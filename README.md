@@ -1,31 +1,153 @@
 # LX NextGen NPC Split-Screen + Gamepad
 
-Parche de [NextGen NPC Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3863417760) para dos jugadores en la misma PC con mando. Necesita ese mod, un personaje (Amy) y ZombieBuddy, y va después de ellos.
+**Amy for two players on one PC, with a controller each**
 
-## Cómo está hecho
+![LX NextGen NPC Split-Screen + Gamepad](42/poster.png)
+
+`Project Zomboid B42.21+` · `v0.5.0` · `CC0`
+
+[English](#english) · [Español](#español) · [Русский](#русский)
+
+---
+
+## English
+
+[NextGen NPC](https://steamcommunity.com/sharedfiles/filedetails/?id=3863417760) gives you a companion run by a language model. It was made for one person with a mouse: player 2 does not exist for her, and with a controller you cannot even recruit her. This mod fixes both, and makes her lighter for modest PCs.
+
+> **First version.** Tested with the game's Lua engine, the real NextGen NPC code and two simulated controllers, outside the game. If something looks wrong in a real game, open an issue.
+
+### What it does
+
+- **She knows there are two of you.** Either can talk to her, tell her to go with the other and cover them, have her carry something over, heal and be healed. When she cooks, she serves a plate to everyone in the building or nearby.
+- **"This is my home" works for either player.** She takes the house, room and yard of whoever said it.
+- **She does not leave player 1 when player 2 dies.**
+- **Everything with a controller.** D-pad down opens the gesture wheel, and her slice has her orders, talking to her with the on-screen keyboard, and her windows: status, equipment, schedule, home area and building.
+- **Each in their half.** Windows, notices and dialogs open on the side of whoever asked. It all fits in half of a 1280 × 720 screen.
+- **Much lighter.** Each task runs only when it is needed. Her Lua went from 0.6–1.7 ms to 0.1 ms per frame, and a 50 ms stutter while walking outdoors is gone (i5-4440, measured outside the game).
+- **Other mods stop running for her on every frame.** To the game she is one more player. Gunworks still runs while she holds a firearm.
+- **Nothing of NextGen NPC is redistributed.** Its files are read from your installed copy and patched in memory. If an update changes a snippet, that patch is skipped and you are told on screen.
+
+### Requirements
+
+| Mod | Workshop | |
+|---|---|---|
+| ZombieBuddy | [3619862853](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) | required |
+| NextGen NPC Framework | [3863417760](https://steamcommunity.com/sharedfiles/filedetails/?id=3863417760) | required |
+| NextGen NPC - Amy, or another character | [3863419240](https://steamcommunity.com/sharedfiles/filedetails/?id=3863419240) | required |
+
+Load it **after** all three; `mod.info` already declares it. On first launch ZombieBuddy asks you to approve this mod's JAR. That is normal.
+
+The language model is the one you set in NextGen NPC's own options.
+
+### Installing by hand
+
+1. Green **Code** button > **Download ZIP**, and unzip it.
+2. Copy the folder `LX_NextGenNPCSplit` to your mods folder: `C:\Users\<you>\Zomboid\mods\` on Windows, `~/Zomboid/mods/` on Linux. The result must be `...\mods\LX_NextGenNPCSplit\42\mod.info`.
+3. Enable it under **Mods** in the main menu.
+
+### Options
+
+Main menu > Options > Mods > **LX NextGen NPC**
+
+- **Light mode**, off by default: for PCs with little memory. She does not keep her own piece of the map loaded, the meaning model is not loaded (90 MB less) and she looks around half as often. Applies the next time you load a game.
+- **Other mods do not run for her every frame**, on by default.
+- **Mods that run for her anyway**: ids separated by commas, for a mod that must act on her every frame.
+
+### Limits
+
+- It does not work with four local players: her body uses the fourth slot.
+- Dressing her by dragging your own clothes, moving a time already on her schedule and hiding the home area on the map are still mouse only.
+- The live view needs one person at the PC.
+
+### License
+
+**CC0 1.0** — public domain. Do anything you want with it. NextGen NPC is not mine and is not included here.
+
+---
+
+## Español
+
+[NextGen NPC](https://steamcommunity.com/sharedfiles/filedetails/?id=3863417760) te da una compañera manejada por un modelo de lenguaje. Está hecho para una persona con mouse: el jugador 2 no existe para ella, y con mando no se la puede ni reclutar. Este mod arregla las dos cosas y la hace más liviana para PCs modestas.
+
+> **Primera versión.** Probada con el motor de Lua del juego, el código real de NextGen NPC y dos mandos simulados, fuera del juego. Si algo se ve mal en una partida, abrí un issue.
+
+### Qué hace
+
+- **Sabe que son dos.** Cualquiera le habla, la manda a acompañar y cubrir al otro, a llevarle algo, a curar o a que la curen. Cuando cocina, le sirve un plato a cada uno de los que están en el edificio o cerca.
+- **«Esta es mi casa» vale para cualquiera de los dos.** Toma la casa, el cuarto y el patio de quien lo dijo.
+- **No abandona al jugador 1 cuando muere el 2.**
+- **Todo con mando.** Cruceta abajo abre la rueda de gestos, y en su porción están sus órdenes, hablarle con el teclado en pantalla y sus ventanas: estado, equipo, agenda, zona del hogar y construcción.
+- **Cada uno en su mitad.** Las ventanas, los avisos y los diálogos se abren del lado de quien los pidió. Todo entra en media pantalla de 1280 × 720.
+- **Mucho más liviana.** Cada tarea corre solo cuando hace falta. Su Lua pasó de 0,6–1,7 ms a 0,1 ms por cuadro, y desapareció un tirón de 50 ms al caminar al aire libre (i5-4440, medido fuera del juego).
+- **Los otros mods dejan de correr para ella en cada cuadro.** Para el juego es un jugador más. Gunworks sigue corriendo mientras tiene un arma de fuego en la mano.
+- **No se redistribuye nada de NextGen NPC.** Sus archivos se leen de tu copia instalada y se parchean en memoria. Si una actualización cambia un fragmento, ese parche se omite y se avisa en pantalla.
+
+### Requisitos
+
+ZombieBuddy, NextGen NPC Framework y un personaje, como NextGen NPC - Amy (enlaces en la tabla de arriba). Cargalo **después** de los tres; el `mod.info` ya lo declara. La primera vez, ZombieBuddy te pide aprobar el JAR de este mod. Es normal.
+
+El modelo de lenguaje es el que pongas en las opciones del propio NextGen NPC.
+
+### Instalación a mano
+
+1. Botón verde **Code** > **Download ZIP**, y descomprimilo.
+2. Copiá la carpeta `LX_NextGenNPCSplit` a tu carpeta de mods: `C:\Users\<vos>\Zomboid\mods\` en Windows, `~/Zomboid/mods/` en Linux. Tiene que quedar `...\mods\LX_NextGenNPCSplit\42\mod.info`.
+3. Activalo en **Mods**, en el menú principal.
+
+### Opciones
+
+Menú principal > Opciones > Mods > **LX NextGen NPC**
+
+- **Modo liviano**, apagado de fábrica: para PCs con poca memoria. No mantiene cargado su propio pedazo de mapa, no se carga el modelo de significado (90 MB menos) y mira alrededor la mitad de seguido. Vale desde la próxima vez que cargues una partida.
+- **Los otros mods no corren para ella en cada cuadro**, prendido de fábrica.
+- **Mods que igual corren para ella**: ids separados por comas, para un mod que tenga que actuar sobre ella en cada cuadro.
+
+### Límites
+
+- Con cuatro jugadores locales no funciona: su cuerpo usa el cuarto lugar.
+- Vestirla arrastrando ropa tuya, mover un horario ya anotado y ocultar el hogar en el mapa siguen siendo solo con mouse.
+- La vista en vivo necesita que haya una sola persona en la PC.
+
+### Licencia
+
+**CC0 1.0**: dominio público. Hacé lo que quieras. NextGen NPC no es mío y no está incluido acá.
+
+---
+
+## Русский
+
+[NextGen NPC](https://steamcommunity.com/sharedfiles/filedetails/?id=3863417760) даёт вам спутницу, которой управляет языковая модель. Он сделан для одного человека с мышью: второй игрок для неё не существует, а с геймпадом её нельзя даже позвать с собой. Этот мод исправляет и то и другое и делает её легче для скромных ПК.
+
+> **Первая версия.** Проверена на движке Lua игры, с настоящим кодом NextGen NPC и двумя имитированными геймпадами, вне игры.
+
+- **Она знает, что вас двое.** Любой может говорить с ней, отправить её прикрывать другого, передать через неё вещь, лечить и лечиться. Приготовив еду, она подаёт порцию каждому в здании или рядом.
+- **«Это мой дом» работает для обоих игроков.**
+- **Она не бросает первого игрока, когда погибает второй.**
+- **Всё с геймпада:** крестовина вниз открывает колесо жестов с её приказами, разговором и окнами.
+- **Каждому своя половина экрана.** Всё помещается в половину экрана 1280 × 720.
+- **Намного легче:** её Lua занимает 0,1 мс на кадр вместо 0,6–1,7 мс (i5-4440, измерено вне игры).
+- **Другие моды не выполняются для неё каждый кадр.**
+- **Ничего из NextGen NPC не распространяется:** файлы читаются из вашей копии и исправляются в памяти.
+
+**Требуется:** ZombieBuddy, NextGen NPC Framework и персонаж, например NextGen NPC - Amy. Загружайте **после** них. При первом запуске ZombieBuddy попросит одобрить JAR этого мода.
+
+**Настройки:** Настройки > Моды > LX NextGen NPC: лёгкий режим для ПК с небольшой памятью и фильтр других модов.
+
+**Ограничения:** не работает с четырьмя локальными игроками; часть действий доступна только с мыши.
+
+**Лицензия:** CC0 1.0, общественное достояние.
+
+---
+
+## Desarrollo
 
 - `42/media/lua/client/LLMNPC_*.lua`: parches de texto sobre los archivos instalados del original (cargador común `LXNN_Patch`).
-- `LXNN_Core.lua`: quién es "el jugador" en cada momento. P1 es el primero vivo; los demás van en el estado como personas `pl1`, `pl2`.
-- `LXNN_Pad.lua`: rueda de gestos, teclado en pantalla, ventana de diálogo con mando.
-- `LXNN_Serve.lua`: la ronda de platos.
+- `LXNN_Core.lua`: quién es «el jugador» en cada momento. P1 es el primero vivo; los demás van en el estado como personas `pl1`, `pl2`.
+- `LXNN_Pad.lua`: rueda de gestos, teclado en pantalla y ventana de diálogo con mando.
 - `LXNN_Windows.lua`: estado, equipo, agenda, hogar y construcción con mando. Usa la lista de botones que el original arma en cada cuadro (`panel.hits`).
+- `LXNN_Serve.lua`: la ronda de platos.
 - `LXNN_Rhythm.lua`: el reloj único de sus tareas, lo que se recuerda y cada cuánto se escribe el estado para el cerebro.
-- `LXNN_Options.lua`: la página de opciones (modo liviano, filtro de otros mods). Sus valores pasan al jar antes de que arranque el cerebro.
-- `java-src`: `LxBrain` le enseña al cerebro a tratar con P2 y P3; `PersonSwap` cambia el jugador 1 fijo del cuerpo por `LXAmy.players()`; `Slow` recuerda las búsquedas pesadas, `Sight` la vista a cada zombi, `LxRecipes` el significado de las recetas y `Fast` la cuenta del modelo de significado. `Guests` decide qué funciones de otros mods corren cuando un evento es de ella, `LxProps` recuerda el nombre de cada mueble y `Light` es el modo liviano. `Meter` mide, si se lo pide.
+- `LXNN_Options.lua`: la página de opciones. Sus valores pasan al jar antes de que arranque el cerebro.
+- `java-src`: `LxBrain` le enseña al cerebro a tratar con P2 y P3; `PersonSwap` cambia el jugador 1 fijo del cuerpo por `LXAmy.players()`; `Slow`, `Sight`, `LxProps`, `LxRecipes` y `Fast` recuerdan o abaratan lo pesado; `Guests` decide qué funciones de otros mods corren cuando un evento es de ella; `Light` es el modo liviano; `Meter` mide, si se lo pide.
 
-## Compilar y probar
-
-Desde `_claude_work`:
-
-    . scripts/env.sh; . scripts/nextgen_env.sh
-    bash scripts/build_javamod.sh LX_NextGenNPCSplit
-    bash scripts/test_nextgen_split.sh
-    AMY_REAL=http://127.0.0.1:8798/v1 bash scripts/test_nextgen_split.sh    # además le pregunta al modelo real
-
-Para medir el Lua: `lua_test nextgen_perf_bench.lua "$NNF/" "$MODS/LX_NextGenNPCSplit/42/" "$PZ/media/lua/" 1280 720 lx 600` (o `original`).
-
-## Límites
-
-- Con cuatro jugadores locales no funciona: el cuerpo de Amy usa el cuarto lugar.
-- Vestirla arrastrando ropa propia, mover un horario ya anotado y mostrar u ocultar el hogar en el mapa siguen siendo solo con mouse.
-- La vista en vivo funciona solo con una persona en la PC.
+Con un archivo `Zomboid/Lua/LXNN_medir.txt` el mod anota en `console.txt`, cada 30 segundos, cuánto cuesta cada parte. Los textos salen de `textos.json`. Las pruebas y el armado del jar viven fuera de este repositorio, en la carpeta de trabajo de los mods LX.
