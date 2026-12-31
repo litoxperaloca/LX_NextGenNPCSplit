@@ -2,6 +2,11 @@
 require "LXNN_Core"
 
 return LXNN.LoadPatched("media/lua/client/LLMNPC_Items.lua", {
+    { id = "mochila", group = "mochila", find = [[    if LLMNPC_Work and LLMNPC_Work.busy and LLMNPC_Work.busy() then return end
+    if npc:getCharacterActions()]], repl = [[    if LXNN.stillPacked(npc) then return end
+    if LLMNPC_Work and LLMNPC_Work.busy and LLMNPC_Work.busy() then return end
+    if npc:getCharacterActions()]] },
+    { id = "mochila_lista", group = "mochila", find = [[if not best or bestWeight < 0.05 then return end]], repl = [[if not best or bestWeight < 0.05 then LXNN.packed(npc) return end]] },
     { id = "cualquiera",
       find = [[action.character ~= her() and action.character == LLMNPC_Base.player() end]],
       repl = [[action.character ~= her() and LXNN.isHuman(action.character) end]] },

@@ -2,6 +2,17 @@
 require "LXNN_Core"
 
 return LXNN.LoadPatched("media/lua/client/LLMNPC_Chat.lua", {
+    { id = "reloj", group = "reloj", find = "\nEvents.OnTick.Add(onTick)\n", repl = [[
+
+LXNN.task("botones del chat", 0, onTick, LXNN.onChange(function()
+    return (talkDown() and 1 or 0) + (isMouseButtonDown(4) and 2 or 0)
+end, 500, function() return VoiceInput ~= nil and VoiceInput.status() ~= "idle" end))
+]] },
+    { id = "reloj_letras", group = "reloj", find = [[Events.OnTick.Add(fontTick)]], repl = [[LXNN.task("letras", 250, fontTick)]] },
+    { id = "botones", find = [[    local key, mouse = LLMNPC_Options.talkWith()
+    if mouse then]], repl = [[    local with = LXNN.steady(2000, "boton de hablar", function() return { LLMNPC_Options.talkWith() } end)
+    local key, mouse = with[1], with[2]
+    if mouse then]] },
     { id = "mitad", count = 3, find = [[local sw, sh = getCore():getScreenWidth(), getCore():getScreenHeight()]], repl = [[local sw, sh = LXNN.size(0)]] },
     { id = "mitad_ancho", find = [[local sw = getCore():getScreenWidth()]], repl = [[local sw = LXNN.size(0)]] },
     { id = "historial", find = [[local key = #history .. ":" ..]], repl = [[local key = LXNN.historyMark(history) .. ":" ..]] },

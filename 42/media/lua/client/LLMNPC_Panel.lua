@@ -2,6 +2,10 @@
 require "LXNN_Core"
 
 return LXNN.LoadPatched("media/lua/client/LLMNPC_Panel.lua", {
+    -- El original arma la ficha entera, con todo su inventario, en cada cuadro y solo para saber si ella existe.
+    { id = "boton", find = [[if not (link() and link().character and link().character()) then return end]],
+      repl = "local lxHer = link() and link().npc and link().npc()\n    if not lxHer or lxHer:isDead() then return end" },
+    { id = "ficha", find = [[link().character and link().character() or nil]], repl = [[link().character and LXNN.slow(500, "ficha", link().character) or nil]] },
     { id = "quien_revisa", find = [[LLMNPC_Down.examine(getPlayer())]], repl = [[LLMNPC_Down.examine(LLMNPC_Base.player())]] },
     { id = "revisar_mando",
       find = "note(LLMNPC_T(\"Come closer to check her wounds.\"))\n            end",

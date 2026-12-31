@@ -170,6 +170,7 @@ function LXNN.named(text)
 end
 
 function LXNN.itemBy(name)
+    LXNN.fresh()
     local p, principal = LXNN.player(), LXNN.principal()
     if not p or p == principal then return name end
     return name .. " (" .. LXNN.nameOf(p) .. " did)"
@@ -238,6 +239,7 @@ local QUIET = { say = true, bubble = true, face = true, felt = true, emote = tru
 local KEEPS_COVER = { follow = true, heal = true, give = true, take = true, fight = true, equip = true, eat = true, drink = true }
 function LXNN.ordered(name)
     if QUIET[name] then return end
+    LXNN.wantState()
     if LXNN.Serve then LXNN.Serve.cancel() end
     if LXAmy and not KEEPS_COVER[name] then LXAmy.stopCovering() end
 end
@@ -266,25 +268,6 @@ function LXNN.storyPlayer(npc, record)
         where = { getX = function() return s.x end, getY = function() return s.y end }
     end
     return where and LXNN.nearest(where) or LXNN.player()
-end
-
--- =====================================================================
--- Ritmo del estado: por reloj y no por cuadros
--- =====================================================================
-
-local CALM_MS, BUSY_MS = 450, 200
-local lastState, wanted = 0, false
-function LXNN.wantState() wanted = true end
-function LXNN.stateDue(npc)
-    local now = getTimestampMs()
-    local every = BUSY_MS
-    if npc and not wanted then
-        local ok, calm = pcall(function() return not npc:inFight() and not npc:fleeingNow() and npc:downPhase() == "up" end)
-        if ok and calm then every = CALM_MS end
-    end
-    if now - lastState < every and not wanted then return false end
-    lastState, wanted = now, false
-    return true
 end
 
 -- =====================================================================
@@ -339,3 +322,5 @@ function LXNN.talkPad(quiet)
     if not quiet and LXNN.Talk then LXNN.Talk.open(num) end
     return true
 end
+
+require "LXNN_Rhythm"

@@ -96,6 +96,7 @@ local function takePad(panel, close)
         if h then
             place(self, h)
             LXNN.as(num, h.action)
+            LXNN.fresh()
         end
     end
     local render = panel.render

@@ -5,13 +5,22 @@ import java.util.function.LongSupplier;
 import zombie.iso.IsoGridSquare;
 
 /**
- * Memoria para las busquedas que el original repite de mas. Cada una se rehace si paso su tiempo o si Amy se movio.
- * Solo corren en el hilo del juego.
+ * Memoria para las busquedas que el original repite de mas. Cada una se rehace si paso su tiempo o si alguien se
+ * movio lo suficiente. Solo corren en el hilo del juego.
  */
 public final class Slow {
     private Slow() {}
 
     public static LongSupplier clock = System::currentTimeMillis; // las pruebas lo cambian
+
+    static final int IDLE = 0, ACTIVE = 1, FIGHT = 2;
+    private static int pace = ACTIVE;
+
+    /** Que esta haciendo Amy, segun el Lua (LXNN.stateDue): nada, algo, o peleando. */
+    static void pace(int now) { pace = now; }
+
+    /** Alguien le hablo o le dio una orden: lo proximo que mire tiene que ser de ahora. */
+    static void look() { SCENE.text = null; }
 
     private static final class Memory {
         final long keepMs;
@@ -23,9 +32,11 @@ public final class Slow {
 
         Memory(long keepMs, int tiles) { this.keepMs = keepMs; this.tiles = tiles; }
 
-        boolean fresh(int px, int py, int pz) {
-            return text != null && clock.getAsLong() - at < keepMs && pz == z && Math.abs(px - x) <= tiles && Math.abs(py - y) <= tiles;
+        boolean fresh(int px, int py, int pz, long keep, int far) {
+            return text != null && clock.getAsLong() - at < keep && pz == z && Math.abs(px - x) <= far && Math.abs(py - y) <= far;
         }
+
+        boolean fresh(int px, int py, int pz) { return fresh(px, py, pz, keepMs, tiles); }
 
         void keep(String value, int px, int py, int pz) {
             text = value; at = clock.getAsLong(); x = px; y = py; z = pz;
@@ -36,6 +47,10 @@ public final class Slow {
     private static final Memory UTILITIES = new Memory(5000, 4);
     // Agua (41 x 41) y nafta, fuegos y generadores (31 x 31), una vez por segundo.
     private static final Memory WATER = new Memory(20000, 3), FUEL = new Memory(3000, 2);
+    // Los muebles: 49 x 49 casillas, objeto por objeto, una vez por segundo. Sin nada que hacer aguantan el doble.
+    private static final Memory PROPS = new Memory(5000, 4);
+    // Todo lo de alrededor junto. Mientras hace algo queda el ritmo del original (1 s).
+    private static final Memory SCENE = new Memory(5000, 5);
 
     public static boolean utilitiesFresh(zombie.characters.IsoPlayer her) {
         return UTILITIES.fresh((int) her.getX(), (int) her.getY(), (int) her.getZ());
@@ -47,16 +62,32 @@ public final class Slow {
         return now;
     }
 
-    public static boolean waterFresh(IsoGridSquare square, StringBuilder out) { return begin(WATER, square, out); }
+    public static boolean sceneFresh(zombie.characters.IsoGameCharacter her) { return sceneFresh((int) her.getX(), (int) her.getY(), (int) her.getZ()); }
+
+    public static boolean sceneFresh(int x, int y, int z) { return pace != ACTIVE && SCENE.fresh(x, y, z); }
+
+    public static String scene(zombie.characters.IsoGameCharacter her, String now) { return scene((int) her.getX(), (int) her.getY(), (int) her.getZ(), now); }
+
+    public static String scene(int x, int y, int z, String now) {
+        if (now == null) return SCENE.text;
+        if (now != SCENE.text) SCENE.keep(now, x, y, z); // el original devuelve el mismo texto si paso menos de 1 s
+        return now;
+    }
+
+    public static boolean waterFresh(IsoGridSquare square, StringBuilder out) { return begin(WATER, square, out, 1); }
 
     public static void water(IsoGridSquare square, StringBuilder out) { end(WATER, square, out); }
 
-    public static boolean fuelFresh(IsoGridSquare square, StringBuilder out) { return begin(FUEL, square, out); }
+    public static boolean fuelFresh(IsoGridSquare square, StringBuilder out) { return begin(FUEL, square, out, 1); }
 
     public static void fuel(IsoGridSquare square, StringBuilder out) { end(FUEL, square, out); }
 
-    private static boolean begin(Memory memory, IsoGridSquare square, StringBuilder out) {
-        if (memory.fresh(square.getX(), square.getY(), square.getZ())) {
+    public static boolean propsFresh(IsoGridSquare square, StringBuilder out) { return begin(PROPS, square, out, pace == ACTIVE ? 1 : 2); }
+
+    public static void props(IsoGridSquare square, StringBuilder out) { end(PROPS, square, out); }
+
+    private static boolean begin(Memory memory, IsoGridSquare square, StringBuilder out, int longer) {
+        if (memory.fresh(square.getX(), square.getY(), square.getZ(), memory.keepMs * longer, memory.tiles)) {
             out.append(memory.text);
             memory.start = -1;
             return true;
@@ -72,5 +103,9 @@ public final class Slow {
     }
 
     /** Otra partida: nada de lo guardado sirve. */
-    static void forget() { UTILITIES.text = WATER.text = FUEL.text = null; }
+    static void forget() {
+        UTILITIES.text = WATER.text = FUEL.text = PROPS.text = SCENE.text = null;
+        pace = ACTIVE;
+        Sight.forget();
+    }
 }

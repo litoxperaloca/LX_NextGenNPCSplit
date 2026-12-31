@@ -392,7 +392,9 @@ end
 -- =====================================================================
 
 Events.OnGameStart.Add(function()
+    LXNN.playing = true
     if LXAmy then LXAmy.reset() else LXNN.log("falta la parte Java: Amy trata solo con el jugador 1") end
+    LXNN.measuring = LXAmy ~= nil and LXAmy.measuring()
     -- Lo que un jugador le pone o le saca corre como suyo (regalos, comentarios, quien fue).
     if ISInventoryTransferAction and not ISInventoryTransferAction.lxnnWho then
         ISInventoryTransferAction.lxnnWho = true

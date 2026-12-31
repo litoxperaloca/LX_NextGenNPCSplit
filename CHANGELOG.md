@@ -1,5 +1,17 @@
 # Cambios
 
+## 0.3.0 (2026-12-30)
+
+Rendimiento, pensado para una PC modesta (i5-4440, GT 610, 30 fps). Medido fuera del juego, en esa misma PC.
+
+- El Lua de Amy pasa de 0,6-1,7 ms a 0,1 ms de procesador por cuadro, y de más de 8.000 llamadas al motor por segundo a unas 300.
+- Desaparece un tirón de unos 50 ms cada 8 casillas al caminar al aire libre: el patio de la casa se calcula solo si alguien le habla, repartido en varios cuadros.
+- El botón de la barra lateral ya no arma su ficha con todo el inventario en cada cuadro. Las opciones no se releen del disco cada 2 segundos.
+- Un solo reloj para sus tareas (`LXNN_Rhythm`): cada una corre cuando se da su condición.
+- Su propia zona de mapa se carga solo cuando está lejos de todos los jugadores, no siempre.
+- En el jar: la vista a cada zombi se recuerda mientras nadie cambie de casilla, los muebles de alrededor se revisan cada 5 a 10 segundos y no cada segundo, y el significado de las recetas se calcula una sola vez y se guarda.
+- Medidor opcional: con un archivo `Zomboid/Lua/LXNN_medir.txt`, deja en `console.txt` cada 30 segundos cuánto cuesta cada parte.
+
 ## 0.2.0 (2026-12-30)
 
 Probada solo fuera del juego.

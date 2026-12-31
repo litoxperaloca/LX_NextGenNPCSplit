@@ -2,6 +2,8 @@
 require "LXNN_Core"
 
 return LXNN.LoadPatched("media/lua/client/LLMNPC_Equip.lua", {
+    { id = "puesto", find = "    local parts = collect(body)\n    local fits", repl = "    local parts = LXNN.slow(400, \"puesto\", collect, body)\n    local fits" },
+    { id = "le_entra", find = "    local fits = fitting(body)\n    -- The parts", repl = "    local fits = LXNN.slow(400, \"le entra\", fitting, body)\n    -- The parts" },
     { id = "medidas", group = "medidas",
       find = "local ROW = math.max(46, FS * 2 + 12)\n",
       repl = "local ROW = math.max(46, FS * 2 + 12)\nlocal lxFigure, lxLayer, lxRow = FIG_W, LAYER_W, ROW\n" },

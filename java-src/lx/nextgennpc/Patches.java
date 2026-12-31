@@ -2,8 +2,10 @@ package lx.nextgennpc;
 
 
 import llmnpc.LxBody;
+import llmnpc.LxRecipes;
 import llmnpc.brain.LxBrain;
 import me.zed_0xff.zombie_buddy.Patch;
+import zombie.characters.IsoGameCharacter;
 import zombie.characters.IsoPlayer;
 import zombie.iso.IsoGridSquare;
 
@@ -125,5 +127,95 @@ public final class Patches {
 
         @Patch.OnExit
         public static void exit(@Patch.Argument(1) IsoGridSquare square, @Patch.Argument(2) StringBuilder out) { Slow.fuel(square, out); }
+    }
+
+    @Patch(className = "llmnpc.Props", methodName = "scan")
+    public static class Furniture {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter(@Patch.Argument(1) IsoGridSquare square, @Patch.Argument(2) StringBuilder out) { return Slow.propsFresh(square, out); }
+
+        @Patch.OnExit
+        public static void exit(@Patch.Argument(1) IsoGridSquare square, @Patch.Argument(2) StringBuilder out) { Slow.props(square, out); }
+    }
+
+    @Patch(className = "llmnpc.Surroundings", methodName = "scan")
+    public static class Scene {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter(@Patch.Argument(0) IsoGameCharacter her, @Patch.Local("lxnnBegan") long began) {
+            began = Meter.begin();
+            return Slow.sceneFresh(her);
+        }
+
+        @Patch.OnExit
+        public static void exit(@Patch.Argument(0) IsoGameCharacter her, @Patch.Return(readOnly = false) String text, @Patch.Local("lxnnBegan") long began) {
+            text = Slow.scene(her, text);
+            Meter.end("alrededores", began);
+        }
+    }
+
+    // ---- lo que ve de cada zombi (ver Sight)
+
+    @Patch(className = "llmnpc.NpcBody", methodName = "hasClearLine")
+    public static class Line {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter(@Patch.This Object self, @Patch.Argument(0) Object who) { return Sight.lineKnown(self, who); }
+
+        @Patch.OnExit
+        public static void exit(@Patch.This Object self, @Patch.Argument(0) Object who, @Patch.Return(readOnly = false) boolean clear) { clear = Sight.line(self, who, clear); }
+    }
+
+    @Patch(className = "llmnpc.OtherNpcs", methodName = "is")
+    public static class Kind {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter(@Patch.Argument(0) Object zombie) { return Sight.kindKnown(zombie); }
+
+        @Patch.OnExit
+        public static void exit(@Patch.Argument(0) Object zombie, @Patch.Return(readOnly = false) boolean npc) { npc = Sight.kind(zombie, npc); }
+    }
+
+    // ---- lo que corre aunque no haga falta
+
+    @Patch(className = "llmnpc.NpcJobs", methodName = "warmMeaning")
+    public static class Recipes {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter() { LxRecipes.warm(); return true; }
+    }
+
+    @Patch(className = "llmnpc.BrainLink", methodName = "setState")
+    public static class StateArrives {
+        @Patch.OnExit
+        public static void exit() { LxBrain.news = true; }
+    }
+
+    @Patch(className = "llmnpc.BrainLink", methodName = "addChat")
+    public static class ChatArrives {
+        @Patch.OnExit
+        public static void exit() { LxBrain.news = true; }
+    }
+
+    @Patch(className = "llmnpc.brain.Brain", methodName = "step")
+    public static class Think {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter(@Patch.This Object self) { return LxBrain.nothingNew(self); }
+    }
+
+    // ---- medidor, apagado (ver Meter)
+
+    @Patch(className = "llmnpc.NpcBody", methodName = "update")
+    public static class Body {
+        @Patch.OnEnter
+        public static void enter(@Patch.Local("lxnnBegan") long began) { began = Meter.begin(); }
+
+        @Patch.OnExit
+        public static void exit(@Patch.Local("lxnnBegan") long began) { Meter.end("cuerpo", began); }
+    }
+
+    @Patch(className = "llmnpc.NpcBody", methodName = "updateLOS")
+    public static class Looks {
+        @Patch.OnEnter
+        public static void enter(@Patch.Local("lxnnBegan") long began) { began = Meter.begin(); }
+
+        @Patch.OnExit
+        public static void exit(@Patch.Local("lxnnBegan") long began) { Meter.end("vista", began); }
     }
 }

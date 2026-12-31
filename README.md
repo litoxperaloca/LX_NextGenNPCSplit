@@ -9,7 +9,8 @@ Parche de [NextGen NPC Framework](https://steamcommunity.com/sharedfiles/filedet
 - `LXNN_Pad.lua`: rueda de gestos, teclado en pantalla, ventana de diálogo con mando.
 - `LXNN_Serve.lua`: la ronda de platos.
 - `LXNN_Windows.lua`: estado, equipo, agenda, hogar y construcción con mando. Usa la lista de botones que el original arma en cada cuadro (`panel.hits`).
-- `java-src`: `LxBrain` le enseña al cerebro a tratar con P2 y P3; `PersonSwap` cambia el jugador 1 fijo del cuerpo por `LXAmy.players()`; `Slow` recuerda las búsquedas pesadas.
+- `LXNN_Rhythm.lua`: el reloj único de sus tareas, lo que se recuerda y cada cuánto se escribe el estado para el cerebro.
+- `java-src`: `LxBrain` le enseña al cerebro a tratar con P2 y P3; `PersonSwap` cambia el jugador 1 fijo del cuerpo por `LXAmy.players()`; `Slow` recuerda las búsquedas pesadas, `Sight` la vista a cada zombi y `LxRecipes` el significado de las recetas. `Meter` mide, si se lo pide.
 
 ## Compilar y probar
 
@@ -19,6 +20,8 @@ Desde `_claude_work`:
     bash scripts/build_javamod.sh LX_NextGenNPCSplit
     bash scripts/test_nextgen_split.sh
     AMY_REAL=http://127.0.0.1:8798/v1 bash scripts/test_nextgen_split.sh    # además le pregunta al modelo real
+
+Para medir el Lua: `lua_test nextgen_perf_bench.lua "$NNF/" "$MODS/LX_NextGenNPCSplit/42/" "$PZ/media/lua/" 1280 720 lx 600` (o `original`).
 
 ## Límites
 

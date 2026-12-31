@@ -2,6 +2,8 @@ package lx.nextgennpc;
 
 import me.zed_0xff.zombie_buddy.Exposer;
 import zombie.characters.IsoPlayer;
+import zombie.iso.IsoChunkMap;
+import zombie.vehicles.BaseVehicle;
 
 /**
  * Con quien esta Amy. El original usa siempre IsoPlayer.players[0]; en NpcBody, NpcCare y NpcHands esa lectura
@@ -48,9 +50,50 @@ public final class LXAmy {
     /** Al empezar una partida. */
     public static void reset() {
         with = hand = -1;
-        covering = false;
+        covering = area = false;
         Slow.forget();
+        Meter.start();
     }
+
+    /** 0 sin nada que hacer, 1 ocupada, 2 peleando: cada cuanto vale la pena que mire alrededor. */
+    public static void pace(int now) { Slow.pace(now); }
+
+    /** Le hablaron o le dieron una orden: que mire de nuevo. */
+    public static void look() { Slow.look(); }
+
+    private static boolean area;
+
+    /**
+     * Si necesita su propia zona de mapa cargada. El original la mantiene siempre, como un jugador mas del motor; al
+     * lado de alguien es el mismo pedazo de mapa dos veces. Solo hace falta cuando se aleja de todos.
+     */
+    public static boolean needsArea(Object body) {
+        IsoPlayer her = (IsoPlayer) body;
+        if (her.getCurrentSquare() == null) return area = true;
+        float nearest = Float.MAX_VALUE;
+        for (int num = 0; num < SLOTS; num++) {
+            IsoPlayer p = IsoPlayer.players[num];
+            if (p == null || p == her || p.isNpc()) continue;
+            float gap = Math.max(Math.abs(p.getX() - her.getX()), Math.abs(p.getY() - her.getY()));
+            BaseVehicle car = p.getVehicle();
+            if (car != null && car != her.getVehicle()) gap += Math.abs(car.getCurrentSpeedKmHour()) / 3.6F * 2; // donde va a estar en 2 s
+            nearest = Math.min(nearest, gap);
+        }
+        return area = far(nearest, IsoChunkMap.chunkGridWidth / 2 * 8, area);
+    }
+
+    /** reach: hasta donde hay mapa cargado alrededor de un jugador. Entra y sale a distancias distintas para no titilar. */
+    public static boolean far(float nearest, int reach, boolean was) { return nearest > reach - (was ? 28 : 20); }
+
+    // ---- medidor (ver Meter)
+
+    public static boolean measuring() { return Meter.on; }
+
+    public static double nanos() { return System.nanoTime(); }
+
+    public static void took(String part, double since) { Meter.add(part, System.nanoTime() - (long) since); }
+
+    public static void frame() { Meter.frame(); }
 
     public static int following() { return with; }
 

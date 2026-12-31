@@ -166,4 +166,33 @@ public final class LxBrain {
         }
         return false;
     }
+
+    // ------------------------------------------------------------------ pensar solo si hay algo nuevo
+
+    /** El juego mando un estado o alguien hablo (lo prenden los patches de BrainLink). */
+    public static volatile boolean news = true;
+    private static long steppedAt;
+    static final long QUIET_MS = 250;
+
+    /** El hilo del cerebro da 10 pasos por segundo e interpreta de nuevo el mismo estado. Sin novedades alcanza con 4. */
+    public static boolean nothingNew(Object brain) {
+        long now = System.currentTimeMillis();
+        if (!news && ((Brain) brain).inFlight == 0 && now - steppedAt < QUIET_MS) return true;
+        news = false;
+        steppedAt = now;
+        return false;
+    }
+
+    private static java.lang.reflect.Field vectors;
+
+    /** Guarda en la memoria del modelo de significado un vector ya calculado. */
+    @SuppressWarnings("unchecked")
+    public static void remember(MiniLM meaning, String text, float[] vector) throws ReflectiveOperationException {
+        if (vectors == null) {
+            vectors = MiniLM.class.getDeclaredField("cache");
+            vectors.setAccessible(true);
+        }
+        java.util.Map<String, float[]> cache = (java.util.Map<String, float[]>) vectors.get(meaning);
+        synchronized (cache) { cache.put(text, vector); }
+    }
 }

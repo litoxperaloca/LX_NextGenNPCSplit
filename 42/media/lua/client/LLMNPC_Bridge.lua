@@ -67,7 +67,34 @@ return LXNN.LoadPatched("media/lua/client/LLMNPC_Bridge.lua", {
       repl = "LLMNPC_Link.aiming = function() return aim ~= nil end\n"
           .. [[LXNN.point = { at = pointAt, things = thingsOn, name = nameOf, set = function(cue) pointing = cue end }]] },
 
-    -- ---- ritmo
+    -- ---- ritmo (ver LXNN_Rhythm)
+    { id = "ordenes_nuevas", find = "if text and text ~= \"\" then\n            for line", repl = "if LXNN.newCommands(text) then\n            for line" },
+    { id = "regalos_fijos", find = [[if ticks % 300 == 0 then pcall(LLMNPC_Items.markKeepsakes) end]], repl = [[if ticks % 1800 == 300 then pcall(LLMNPC_Items.markKeepsakes) end]] },
+    { id = "escalera", find = "Events.OnTick.Add(function()\n    ladderTicks = ladderTicks + 1\n    if ladderTicks % 60 ~= 0 then return end\n",
+      repl = "LXNN.task(\"escalera\", 2000, function()\n" },
+    { id = "zona_propia", find = [[npc:ownArea(LLMNPC_Options.ownArea())]], repl = [[LXNN.area]] },
+    { id = "patio", group = "patio", find = [[LLMNPC_Home and LLMNPC_Home.yardState(player) or ""]], repl = [[LLMNPC_Home and LXNN.yardState(player) or ""]] },
+    { id = "patio_hablar", group = "patio", find = "local function sendChat(text)\n", repl = "local function sendChat(text)\n    LXNN.askYard()\n" },
+    { id = "lento_paquete", find = [[LLMNPC_Packs and LLMNPC_Packs.factsHex() or ""]], repl = [[LLMNPC_Packs and LXNN.slow(5000, "paquete", LLMNPC_Packs.factsHex) or ""]] },
+    { id = "lento_visto", find = [[LLMNPC_Watch and LLMNPC_Watch.stateHex() or ""]],
+      repl = [[LLMNPC_Watch and LXNN.memo("visto", LXNN.notesMark(LLMNPC_Watch.notes), LLMNPC_Watch.stateHex) or ""]] },
+    { id = "lento_costumbres", find = [[LLMNPC_Watch and LLMNPC_Watch.habitsHex() or ""]], repl = [[LLMNPC_Watch and LXNN.steady(30000, "costumbres", LLMNPC_Watch.habitsHex) or ""]] },
+    { id = "lento_agenda", find = [[LLMNPC_Schedule and toHex(LLMNPC_Schedule.state()) or ""]], repl = [[LLMNPC_Schedule and toHex(LXNN.slow(5000, "agenda", LLMNPC_Schedule.state)) or ""]] },
+    { id = "lento_clima", find = [[local okWeather, weather = pcall(weatherOf)]], repl = [[local okWeather, weather = true, LXNN.steady(10000, "clima", readOr, weatherOf)]] },
+    { id = "lento_diario", find = [[LLMNPC_Work.journalState(player) end]], repl = [[LXNN.steady(10000, "diario", LLMNPC_Work.journalState, player) end]] },
+    { id = "lento_vendas", find = [["bandages=" .. npc:bandagesLeft()]], repl = [["bandages=" .. LXNN.slow(2000, "vendas", npc.bandagesLeft, npc)]] },
+    { id = "lento_lleva", find = [["carrying=" .. npc:carrying()]], repl = [["carrying=" .. LXNN.slow(2000, "lleva", npc.carrying, npc)]] },
+    { id = "lento_barreta", find = [[npc:hasCrowbar() and 1 or 0]], repl = [[LXNN.slow(5000, "barreta", npc.hasCrowbar, npc) and 1 or 0]] },
+    { id = "lento_ropa_el", find = [["player_wearing=" .. npc:wearingOf(player)]], repl = [["player_wearing=" .. LXNN.slow(5000, "ropa de el", npc.wearingOf, npc, player)]] },
+    { id = "lento_ropa_ella", find = [["wearing=" .. npc:wearingOf(npc)]], repl = [["wearing=" .. LXNN.slow(5000, "ropa de ella", npc.wearingOf, npc, npc)]] },
+    { id = "lento_suciedad", find = [[string.format("%.2f", npc:dirtiness())]], repl = [[string.format("%.2f", LXNN.steady(10000, "suciedad", npc.dirtiness, npc))]] },
+    { id = "lento_necesidades", find = [["needs=" .. npc:needsOf(npc)]], repl = [["needs=" .. LXNN.slow(2000, "necesidades", npc.needsOf, npc, npc)]] },
+    { id = "lento_necesidades_el", find = [["player_needs=" .. npc:needsOf(player)]], repl = [["player_needs=" .. LXNN.slow(2000, "necesidades de el", npc.needsOf, npc, player)]] },
+    { id = "lento_heridas", find = [[local ok, wounds = pcall(woundsOf, npc)]], repl = [[local ok, wounds = true, LXNN.slow(1000, "heridas", readOr, woundsOf, npc)]] },
+    { id = "lento_vendada", find = [["bandaged=" .. bandagedOf(npc)]], repl = [["bandaged=" .. LXNN.slow(1000, "vendada", bandagedOf, npc)]] },
+    { id = "lento_vendado", find = [["player_bandaged=" .. bandagedOf(player)]], repl = [["player_bandaged=" .. LXNN.slow(1000, "vendado", bandagedOf, player)]] },
+    -- Un texto largo de depuracion que el cerebro no lee.
+    { id = "sin_depurar", find = [["move=" .. npc:moveDebug()]], repl = [["move="]] },
     { id = "estado_reloj", find = [[if ticks % STATE_TICKS == 0 then]], repl = "LXNN.watchHanding(npc)\n    if LXNN.stateDue(npc) then" },
     { id = "estado_al_hablar", find = [[BrainLink.addChat(chatLines[#chatLines])]], repl = "BrainLink.addChat(chatLines[#chatLines])\n        LXNN.wantState()" },
 })

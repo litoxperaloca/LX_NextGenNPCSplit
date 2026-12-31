@@ -2,6 +2,8 @@
 require "LXNN_Core"
 
 return LXNN.LoadPatched("media/lua/client/LLMNPC_Moments.lua", {
+    { id = "reloj", find = [[Events.OnTick.Add(function() pcall(M.tick) end)]],
+      repl = [[LXNN.task("escenas", 0, function() M.tick() end, function() return M.near ~= nil or M.hugUntil ~= nil or M.pulling ~= nil end)]] },
     { id = "fundido",
       find = [[M.Fade:new(0, 0, getCore():getScreenWidth(), getCore():getScreenHeight())]],
       repl = [[M.Fade:new(LXNN.viewport(LXNN.sceneNum()))]] },
