@@ -208,13 +208,20 @@ function C.toggle()
     return toggle()
 end
 
+-- Mientras solo se lee, los clics son para el juego: para que pasen hay que contestar false, ademas de lo que hace layout.
+local function letsThrough(self)
+    return self.lxCompact and self.view == "chat" and self.lxState ~= "open" and not self.dragging and not self.pressed
+end
+
 -- Un clic sin arrastrar es para escribir.
 local onMouseDown, onMouseUp = C.onMouseDown, C.onMouseUp
 function C:onMouseDown(x, y)
+    if letsThrough(self) then return false end
     self.lxFromX, self.lxFromY = getMouseX(), getMouseY()
     return onMouseDown(self, x, y)
 end
 function C:onMouseUp(x, y)
+    if letsThrough(self) then return false end
     local click = self.lxCompact and self.dragging and self.view == "chat" and self.lxFromX == getMouseX() and self.lxFromY == getMouseY()
     local done = onMouseUp(self, x, y)
     if click then self:lxWake() end
