@@ -5,9 +5,13 @@ import llmnpc.LxBody;
 import llmnpc.LxRecipes;
 import llmnpc.brain.LxBrain;
 import me.zed_0xff.zombie_buddy.Patch;
+import se.krka.kahlua.integration.LuaCaller;
+import zombie.Lua.Event;
 import zombie.characters.IsoGameCharacter;
 import zombie.characters.IsoPlayer;
 import zombie.iso.IsoGridSquare;
+import zombie.iso.IsoObject;
+import llmnpc.LxProps;
 
 /** Patches de ZombieBuddy sobre las clases de NextGen NPC. Los advices solo delegan. */
 public final class Patches {
@@ -228,14 +232,63 @@ public final class Patches {
         public static void exit(@Patch.Local("lxnnBegan") long began) { Meter.end("significado (otro hilo)", began); }
     }
 
-    /** Lo que cuestan los mods que escuchan eventos de jugador cuando el evento es de ella. */
+    // ---- los otros mods y ella (ver Guests)
+
     @Patch(className = "llmnpc.NpcBody", methodName = "triggerForHer")
     public static class HerEvents {
-        @Patch.OnEnter
-        public static void enter(@Patch.Local("lxnnBegan") long began) { began = Meter.begin(); }
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter() { return Guests.active(); }
 
         @Patch.OnExit
-        public static void exit(@Patch.Return boolean hers, @Patch.Local("lxnnBegan") long began) { if (hers) Meter.end("eventos de otros mods con ella", began); }
+        public static void exit(@Patch.Argument(0) Event event, @Patch.Argument(1) LuaCaller caller, @Patch.Argument(2) Object[] args,
+                                @Patch.Return(readOnly = false) boolean hers) {
+            if (Guests.active()) hers = Guests.dispatch(event, caller, args);
+        }
+    }
+
+    // ---- el nombre de los muebles (ver LxProps)
+
+    @Patch(className = "llmnpc.Props", methodName = "name")
+    public static class PropName {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter(@Patch.Argument(0) IsoObject object) { return LxProps.known(object); }
+
+        @Patch.OnExit
+        public static void exit(@Patch.Return(readOnly = false) String[] name) { name = LxProps.name(name); }
+    }
+
+    // ---- modo liviano (ver Light)
+
+    @Patch(className = "llmnpc.brain.MiniLM", methodName = "loadInBackground")
+    public static class NoMeaning {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter(@Patch.This Object self) { return Light.skipMeaning(self); }
+
+        @Patch.OnExit
+        public static void exit(@Patch.This Object self, @Patch.Return(readOnly = false) llmnpc.brain.MiniLM model) { model = (llmnpc.brain.MiniLM) self; }
+    }
+
+    @Patch(className = "llmnpc.BrainLink", methodName = "start")
+    public static class BrainStarts {
+        @Patch.OnEnter
+        public static void enter() { LxRecipes.beforeStart(); }
+    }
+
+    // ---- "esta es mi casa" dicho por otro jugador (ver LxBrain)
+
+    @Patch(className = "llmnpc.brain.NativeBody", methodName = "snapshotFromState")
+    public static class Places {
+        @Patch.OnExit
+        public static void exit(@Patch.Argument(0) java.util.Map<String, String> state) { LxBrain.places(state); }
+    }
+
+    @Patch(className = "llmnpc.brain.Interpreter", methodName = "defineAnchor")
+    public static class WhoseHome {
+        @Patch.OnEnter
+        public static void enter(@Patch.This Object self) { LxBrain.standAsSpeaker(self); }
+
+        @Patch.OnExit(onThrowable = Throwable.class)
+        public static void exit(@Patch.This Object self) { LxBrain.standBack(self); }
     }
 
     @Patch(className = "llmnpc.NpcBody", methodName = "update")

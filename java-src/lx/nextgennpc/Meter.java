@@ -16,7 +16,7 @@ public final class Meter {
 
     public static boolean on;
     private static final Map<String, long[]> PARTS = new LinkedHashMap<>(); // total, veces, el mas largo
-    private static long since, frames;
+    private static long since, frames, ran, skipped;
 
     static void start() {
         try { on = new File(ZomboidFileSystem.instance.getCacheDir() + "/Lua/LXNN_medir.txt").isFile(); }
@@ -49,6 +49,12 @@ public final class Meter {
         StringBuilder out = new StringBuilder(String.format(Locale.ROOT, "[LX_NextGenNPCSplit] medidor: %.1f fps", frames * 1e9 / (now - since)));
         PARTS.forEach((name, p) -> out.append(String.format(Locale.ROOT, " | %s %.3f ms/cuadro, %.1f por s, peor %.1f ms",
             name, p[0] / 1e6 / frames, p[1] * 1e9 / (now - since), p[2] / 1e6)));
+        out.append(String.format(Locale.ROOT, " | funciones de mods con ella: %.1f corren y %.1f se saltean por cuadro",
+            (Guests.ran - ran) / (double) frames, (Guests.skipped - skipped) / (double) frames));
+        out.append(" | muebles: ").append(llmnpc.LxProps.hits).append(" recordados, ").append(llmnpc.LxProps.misses).append(" calculados, ")
+            .append(llmnpc.LxProps.different).append(" distintos");
+        ran = Guests.ran;
+        skipped = Guests.skipped;
         System.out.println(out);
         PARTS.clear();
         since = now;

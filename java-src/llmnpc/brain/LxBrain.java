@@ -105,10 +105,12 @@ public final class LxBrain {
     /** Lo que dice otro jugador llega como "@pl1|Ana|texto". Devuelve { quien, texto }. */
     public static String[] speaker(Object brain, String who, String text) {
         speakerHandle = null;
+        lastSpeaker = null;
         String[] parts = text != null && text.startsWith("@" + KEY) ? text.split("\\|", 3) : null;
         int number = parts != null && parts.length == 3 ? number(parts[0].substring(1)) : -1;
         if (number < 0) return new String[] { who, text };
         speakerHandle = handle(number) + " (" + parts[1] + ")";
+        lastSpeaker = parts[0].substring(1);
         playerBefore = ((Brain) brain).playerName;
         return new String[] { parts[1], parts[2] };
     }
@@ -167,6 +169,71 @@ public final class LxBrain {
         return false;
     }
 
+    // ------------------------------------------------------------------ "esta es mi casa" dicho por otro jugador
+
+    /** Donde esta cada uno de los otros jugadores, segun el ultimo estado (lineas lx_pl1_... de LXNN.addPlaces). */
+    private static final class Place {
+        double x, y, z;
+        Object[] room;
+        double[] building;
+        String yard = "";
+        boolean seen;
+    }
+
+    private static final Map<String, Place> PLACES = new java.util.concurrent.ConcurrentHashMap<>();
+    private static volatile String lastSpeaker; // "pl1" si lo ultimo que le dijeron fue de otro jugador
+    private static Object[] swapped;
+
+    public static void places(Map<String, String> state) {
+        if (state == null) return;
+        for (int n = 1; n <= 3; n++) {
+            String key = "lx_" + KEY + n, at = state.get(key + "_at");
+            if (at == null) { PLACES.remove(KEY + n); continue; }
+            try {
+                String[] xyz = at.split(",");
+                Place place = new Place();
+                place.x = Double.parseDouble(xyz[0]); place.y = Double.parseDouble(xyz[1]); place.z = Double.parseDouble(xyz[2]);
+                place.room = NativeBody.parseRoom(state.getOrDefault(key + "_room", ""));
+                place.building = NativeBody.parseBox(state.getOrDefault(key + "_building", ""));
+                place.yard = state.getOrDefault(key + "_yard", "");
+                place.seen = "1".equals(state.get(key + "_sees"));
+                PLACES.put(KEY + n, place);
+            } catch (RuntimeException bad) {
+                PLACES.remove(KEY + n);
+            }
+        }
+    }
+
+    /**
+     * El original nombra un lugar "donde esta parado el jugador", que para el es siempre el jugador 1. Si quien lo
+     * pidio fue otro, mientras dura esa cuenta el lugar del jugador es el de quien hablo.
+     */
+    public static void standAsSpeaker(Object interpreter) {
+        swapped = null;
+        String who = lastSpeaker;
+        Place place = who == null ? null : PLACES.get(who);
+        Body.Snapshot snap = ((Interpreter) interpreter).snap;
+        if (place == null || snap == null) return;
+        swapped = new Object[] { snap, snap.playerX, snap.playerY, snap.playerZ, snap.playerRoom, snap.playerBuilding, snap.playerYard, snap.playerInSight };
+        snap.playerX = place.x; snap.playerY = place.y; snap.playerZ = place.z;
+        snap.playerRoom = place.room;
+        snap.playerBuilding = place.building;
+        snap.playerYard = place.yard;
+        snap.playerInSight = place.seen;
+    }
+
+    public static void standBack(Object interpreter) {
+        Object[] was = swapped;
+        swapped = null;
+        if (was == null) return;
+        Body.Snapshot snap = (Body.Snapshot) was[0];
+        snap.playerX = (Double) was[1]; snap.playerY = (Double) was[2]; snap.playerZ = (Double) was[3];
+        snap.playerRoom = (Object[]) was[4];
+        snap.playerBuilding = (double[]) was[5];
+        snap.playerYard = (String) was[6];
+        snap.playerInSight = (Boolean) was[7];
+    }
+
     // ------------------------------------------------------------------ pensar solo si hay algo nuevo
 
     /** El juego mando un estado o alguien hablo (lo prenden los patches de BrainLink). */
@@ -177,7 +244,7 @@ public final class LxBrain {
     /** El hilo del cerebro da 10 pasos por segundo e interpreta de nuevo el mismo estado. Sin novedades alcanza con 4. */
     public static boolean nothingNew(Object brain) {
         long now = System.currentTimeMillis();
-        if (!news && ((Brain) brain).inFlight == 0 && now - steppedAt < QUIET_MS) return true;
+        if (!news && ((Brain) brain).inFlight == 0 && now - steppedAt < QUIET_MS * lx.nextgennpc.Light.slower()) return true;
         news = false;
         steppedAt = now;
         return false;

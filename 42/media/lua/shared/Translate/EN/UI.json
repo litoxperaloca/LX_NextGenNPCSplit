@@ -16,5 +16,13 @@
     "UI_LXNN_home_hint": "Walk or use the D-pad to move the square.",
     "UI_LXNN_corner_first": "First corner",
     "UI_LXNN_corner_last": "Opposite corner",
-    "UI_LXNN_build_her": "Let %1 do it"
+    "UI_LXNN_build_her": "Let %1 do it",
+    "UI_LXNN_options": "LX NextGen NPC",
+    "UI_LXNN_options_desc": "How much of the PC the companion uses. The light mode applies the next time you load a game.",
+    "UI_LXNN_light": "Light mode",
+    "UI_LXNN_light_tip": "For PCs with little memory or few cores. She stops keeping her own piece of the map loaded (far from everyone she waits, frozen), the meaning model is not loaded (90 MB less; she searches her memory and recipes by words) and she looks around half as often.",
+    "UI_LXNN_guests": "Other mods do not run for her every frame",
+    "UI_LXNN_guests_tip": "To the game she is one more player, so every mod that does something per player on every frame does it once more for her. On, those are skipped for her. Gunworks still runs while she holds a firearm.",
+    "UI_LXNN_keep": "Mods that run for her anyway",
+    "UI_LXNN_keep_tip": "Mod ids separated by commas, for a mod that must act on her every frame."
 }

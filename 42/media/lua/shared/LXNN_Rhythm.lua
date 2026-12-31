@@ -26,7 +26,8 @@ local function run(task, now)
         task.failed = true
         LXNN.log("tarea " .. task.name .. ": " .. tostring(wait))
     end
-    task.at = now + (ok and type(wait) == "number" and wait or task.every)
+    -- En modo liviano lo que corre cada tanto corre la mitad de seguido.
+    task.at = now + (ok and type(wait) == "number" and wait or task.every) * (LXNN.light and 2 or 1)
 end
 
 local function onTick()
@@ -101,6 +102,7 @@ end
 
 -- El cerebro da por colgado al juego a los 3 s sin estado.
 local IDLE_MS, ACTIVE_MS, FIGHT_MS = 1500, 450, 400
+local LIGHT_IDLE_MS, LIGHT_ACTIVE_MS, LIGHT_FIGHT_MS = 2000, 700, 500 -- modo liviano; el de calma no puede acercarse a 3 s
 local IDLE, ACTIVE, FIGHT = 0, 1, 2
 local LINGER_MS = 15000 -- despues de una orden o una charla sigue atenta este rato
 local CALM = { following = true, halted = true, arrived = true, none = true, [""] = true }
@@ -136,7 +138,9 @@ function LXNN.stateDue(npc)
         lastPace = pace
         if LXAmy then LXAmy.pace(pace) end
     end
-    if not wanted and now - lastState < (pace == IDLE and IDLE_MS or pace == ACTIVE and ACTIVE_MS or FIGHT_MS) then return false end
+    local every = pace == IDLE and IDLE_MS or pace == ACTIVE and ACTIVE_MS or FIGHT_MS
+    if LXNN.light then every = pace == IDLE and LIGHT_IDLE_MS or pace == ACTIVE and LIGHT_ACTIVE_MS or LIGHT_FIGHT_MS end
+    if not wanted and now - lastState < every then return false end
     lastState, wanted = now, false
     return true
 end
@@ -172,7 +176,7 @@ LXNN.area = "off"
 local function watchArea()
     local npc = LLMNPC_Link and LLMNPC_Link.npc and LLMNPC_Link.npc()
     if not npc then return end
-    local want = LLMNPC_Options.ownArea() and (not LXAmy or LXAmy.needsArea(npc))
+    local want = LLMNPC_Options.ownArea() and not LXNN.light and (not LXAmy or LXAmy.needsArea(npc))
     if want or LXNN.area ~= "off" then LXNN.area = npc:ownArea(want) end
 end
 LXNN.task("zona propia", 300, watchArea)
@@ -185,10 +189,13 @@ LXNN.task("zona propia", 300, watchArea)
 -- libre, por si justo le dicen "esta es mi casa". Aca se recorren solo si alguien acaba de hablarle, o al llegar a la
 -- casa que ya es su hogar, y de a STEP casillas por cuadro.
 local STEP, ASKED_MS, HOME_MS = 120, 60000, 600000
-local yard = { key = nil, value = "", at = 0 }
-local job, askedYard = nil, 0
+local yards = {} -- por jugador: { key, value, at }
+local job, askedYard, asker = nil, 0, 0
 
-function LXNN.askYard() askedYard = getTimestampMs() end
+-- Alguien le hablo: si es "esta es mi casa", el patio que hace falta es el de la casa de quien hablo.
+function LXNN.askYard()
+    askedYard, asker = getTimestampMs(), LXNN.num()
+end
 
 local function spread(seeds, limit, house, open)
     local f = { seen = {}, queue = {}, head = 1, limit = limit, house = house, open = open }
@@ -243,16 +250,16 @@ end
 local function grown(house, by) return { house[1] - by, house[2] - by, house[3] + by, house[4] + by } end
 
 local function startYard(player, key)
-    local H, square = LLMNPC_Home, player:getCurrentSquare()
+    local H, square, num = LLMNPC_Home, player:getCurrentSquare(), player:getPlayerNum()
     local def = square:getBuildingDef()
     if def then
         local house = { def:getX(), def:getY(), def:getX2(), def:getY2() }
-        job = { key = key, house = house, flood = spread(around(house), grown(house, H.YARD_REACH), house, false) }
+        job = { num = num, key = key, house = house, flood = spread(around(house), grown(house, H.YARD_REACH), house, false) }
     elseif square:getZ() == 0 then
         local x, y = square:getX(), square:getY()
-        job = { key = key, flood = spread({ square }, grown({ x, y, x, y }, H.YARD_REACH), nil, false) }
+        job = { num = num, key = key, flood = spread({ square }, grown({ x, y, x, y }, H.YARD_REACH), nil, false) }
     else
-        yard = { key = key, value = "", at = getTimestampMs() }
+        yards[num] = { key = key, value = "", at = getTimestampMs() }
     end
 end
 
@@ -264,23 +271,47 @@ local function stepYard()
         job.flood, job.house = spread(around(job.house), grown(job.house, LLMNPC_Home.OPEN_REACH), job.house, true), nil
         return
     end
-    yard = { key = job.key, value = cells and LLMNPC_Home.lxBoxes(cells) or "", at = getTimestampMs() }
+    yards[job.num] = { key = job.key, value = cells and LLMNPC_Home.lxBoxes(cells) or "", at = getTimestampMs() }
     job = nil
 end
 LXNN.task("patio", 0, function() if not pcall(stepYard) then job = nil end end, function() return job ~= nil end)
 
+-- El patio de donde esta parado ese jugador, si se calculo hace poco. Se calcula cuando fue quien hablo recien, y
+-- para el jugador principal tambien al llegar a la casa que ya es su hogar.
 function LXNN.yardState(player)
     local square = player and player:getCurrentSquare()
     if not square then return "" end
-    local def, now = square:getBuildingDef(), getTimestampMs()
+    local num, def, now = player:getPlayerNum(), square:getBuildingDef(), getTimestampMs()
     local key = def and (def:getX() .. ":" .. def:getY()) or (math.floor(square:getX() / 8) .. "/" .. math.floor(square:getY() / 8))
-    local mine = yard.key == key
+    local yard = yards[num]
+    local mine = yard ~= nil and yard.key == key
     if not job then
-        local asked = now - askedYard < ASKED_MS and (not mine or now - yard.at > 30000)
-        local home = not asked and def ~= nil and (not mine or now - yard.at > HOME_MS) and LLMNPC_Home.contains(square:getX(), square:getY(), square:getZ())
+        local asked = asker == num and now - askedYard < ASKED_MS and (not mine or now - yard.at > 30000)
+        local home = not asked and def ~= nil and player == LXNN.principal() and (not mine or now - yard.at > HOME_MS)
+            and LLMNPC_Home.contains(square:getX(), square:getY(), square:getZ())
         if asked or home then startYard(player, key) end
     end
     return mine and yard.value or ""
+end
+
+-- Donde esta cada uno de los otros jugadores: su cerebro solo sabe donde esta "el jugador" (el principal), y con eso
+-- "esta es mi casa" era siempre la casa del jugador 1. El jar usa estas lineas cuando quien lo dijo fue otro.
+function LXNN.addPlaces(out, npc)
+    local principal, where = LXNN.principal(), LXNN.where
+    if not where then return end
+    for _, p in ipairs(LXNN.people()) do
+        if p ~= principal then
+            local num = p:getPlayerNum()
+            local key = "lx_pl" .. num
+            out[#out + 1] = string.format("%s_at=%.2f,%.2f,%.2f", key, p:getX(), p:getY(), p:getZ())
+            out[#out + 1] = key .. "_room=" .. where.read(where.room, p)
+            out[#out + 1] = key .. "_building=" .. where.read(where.building, p)
+            out[#out + 1] = key .. "_sees=" .. ((npc and npc:hasClearLine(p)) and 1 or 0)
+            if asker == num and getTimestampMs() - askedYard < ASKED_MS then
+                out[#out + 1] = key .. "_yard=" .. (LLMNPC_Home and LXNN.yardState(p) or "")
+            end
+        end
+    end
 end
 
 -- Su archivo del hogar cambia cuando alguien le habla o lo edita; si no, alcanza con mirarlo cada tanto.

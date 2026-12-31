@@ -28,6 +28,24 @@ public final class LxRecipes {
     static final int MAGIC = 0x4c584d31, SIZE = 384;
     private static boolean started;
 
+    /**
+     * Antes de que arranque su cerebro: en modo liviano el modelo que hubiera quedado de otra partida se suelta (90 MB),
+     * y fuera de el se descarta el que se dejo sin cargar para que se cree uno de verdad.
+     */
+    public static void beforeStart() {
+        try {
+            MiniLM meaning = BrainLink.meaning();
+            boolean drop = meaning != null && (lx.nextgennpc.Light.on ? meaning.ready() : meaning == lx.nextgennpc.Light.unloaded);
+            if (!drop) return;
+            java.lang.reflect.Field field = BrainLink.class.getDeclaredField("meaning");
+            field.setAccessible(true);
+            field.set(null, null);
+            started = false;
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            System.out.println("[LX_NextGenNPCSplit] el modelo de significado queda como estaba: " + e);
+        }
+    }
+
     /** En lugar de NpcJobs.warmMeaning. */
     public static void warm() {
         if (started) return;

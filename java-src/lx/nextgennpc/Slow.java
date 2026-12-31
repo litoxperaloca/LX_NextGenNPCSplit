@@ -34,7 +34,7 @@ public final class Slow {
      */
     public static boolean needsJustChecked() {
         long now = clock.getAsLong();
-        if (now - needsAt >= 0 && now - needsAt < NEEDS_MS) return true;
+        if (now - needsAt >= 0 && now - needsAt < NEEDS_MS * Light.slower()) return true;
         needsAt = now;
         return false;
     }
@@ -94,7 +94,10 @@ public final class Slow {
 
     static void riding(boolean now) { riding = now; }
 
-    public static boolean sceneFresh(int x, int y, int z) { return pace != ACTIVE && SCENE.fresh(x, y, z); }
+    public static boolean sceneFresh(int x, int y, int z) {
+        if (pace != ACTIVE) return SCENE.fresh(x, y, z, SCENE.keepMs * Light.slower(), SCENE.tiles);
+        return Light.on && SCENE.fresh(x, y, z, 2000, 2); // ocupada: el original mira cada segundo
+    }
 
     public static String scene(zombie.characters.IsoGameCharacter her, String now) { return scene((int) her.getX(), (int) her.getY(), (int) her.getZ(), now); }
 
@@ -123,7 +126,7 @@ public final class Slow {
 
     private static boolean begin(Memory memory, IsoGridSquare square, StringBuilder out, int longer) {
         int far = pace == ACTIVE || memory.strict ? memory.tiles : memory.tiles * WIDE;
-        if (memory.fresh(square.getX(), square.getY(), square.getZ(), memory.keepMs * longer, far)) {
+        if (memory.fresh(square.getX(), square.getY(), square.getZ(), memory.keepMs * longer * Light.slower(), far)) {
             out.append(memory.text);
             memory.start = -1;
             return true;
@@ -145,5 +148,6 @@ public final class Slow {
         riding = false;
         needsAt = 0;
         Sight.forget();
+        llmnpc.LxProps.forget();
     }
 }

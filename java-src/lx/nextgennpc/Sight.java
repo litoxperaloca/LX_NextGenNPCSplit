@@ -42,7 +42,7 @@ public final class Sight {
 
     static boolean lineKnown(Object who, Object from, Object to) {
         Seen s = of(who);
-        boolean known = from != null && to != null && s.from == from && s.to == to && Slow.clock.getAsLong() - s.at < LINE_MS;
+        boolean known = from != null && to != null && s.from == from && s.to == to && Slow.clock.getAsLong() - s.at < LINE_MS * Light.slower();
         line = known ? s : null;
         return known;
     }

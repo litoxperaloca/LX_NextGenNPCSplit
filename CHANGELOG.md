@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.5.0 (2026-12-30)
+
+Medido fuera del juego.
+
+- Los otros mods ya no corren para Amy en cada cuadro. Para el juego ella es un jugador más, y cada función enganchada a `OnPlayerUpdate` corría una vez extra por ella. Siguen corriendo el juego, NextGen NPC y los mods que lo requieren. Gunworks corre solo mientras tiene un arma de fuego en la mano. Los eventos que no son de cada cuadro quedan como estaban.
+- El nombre de cada mueble se recuerda por dibujo: 0,07 microsegundos por objeto en vez de 3 a 12. Con el medidor prendido, una de cada 64 veces se compara con el cálculo original y cualquier diferencia queda escrita.
+- Opciones nuevas en Opciones > Mods > LX NextGen NPC: modo liviano (sin zona propia, sin modelo de significado, todo la mitad de seguido), el filtro de otros mods y una lista de mods que corren para ella igual.
+- «Esta es mi casa» dicho por otro jugador nombra la casa, el cuarto y el patio de quien lo dijo, no los del jugador 1.
+
 ## 0.4.0 (2026-12-30)
 
 Segunda pasada de rendimiento. Medido fuera del juego.

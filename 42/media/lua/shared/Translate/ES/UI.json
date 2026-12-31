@@ -16,5 +16,13 @@
     "UI_LXNN_home_hint": "Caminá o usá la cruceta para mover el cuadro.",
     "UI_LXNN_corner_first": "Primera esquina",
     "UI_LXNN_corner_last": "Esquina opuesta",
-    "UI_LXNN_build_her": "Que lo haga %1"
+    "UI_LXNN_build_her": "Que lo haga %1",
+    "UI_LXNN_options": "LX NextGen NPC",
+    "UI_LXNN_options_desc": "Cuánto de la PC usa la compañera. El modo liviano vale desde la próxima vez que cargues una partida.",
+    "UI_LXNN_light": "Modo liviano",
+    "UI_LXNN_light_tip": "Para PCs con poca memoria o pocos núcleos. Deja de mantener cargado su propio pedazo de mapa (lejos de todos espera, congelada), no se carga el modelo de significado (90 MB menos; busca en su memoria y en las recetas por palabras) y mira alrededor la mitad de seguido.",
+    "UI_LXNN_guests": "Los otros mods no corren para ella en cada cuadro",
+    "UI_LXNN_guests_tip": "Para el juego ella es un jugador más, así que cada mod que hace algo por jugador en cada cuadro lo hace una vez más por ella. Activado, eso se saltea para ella. Gunworks sigue corriendo mientras tiene un arma de fuego en la mano.",
+    "UI_LXNN_keep": "Mods que igual corren para ella",
+    "UI_LXNN_keep_tip": "Ids de mods separados por comas, para un mod que tenga que actuar sobre ella en cada cuadro."
 }

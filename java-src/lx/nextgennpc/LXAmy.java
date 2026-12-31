@@ -85,6 +85,16 @@ public final class LXAmy {
     /** reach: hasta donde hay mapa cargado alrededor de un jugador. Entra y sale a distancias distintas para no titilar. */
     public static boolean far(float nearest, int reach, boolean was) { return nearest > reach - (was ? 28 : 20); }
 
+    // ---- opciones (LXNN_Options.lua)
+
+    /** Modo liviano. Vale desde la proxima vez que arranca su cerebro; lo demas, enseguida. */
+    public static void light(boolean on) { Light.on = on; }
+
+    public static boolean isLight() { return Light.on; }
+
+    /** Si los otros mods dejan de correr para ella en cada cuadro, y cuales corren igual (ids separados por coma). */
+    public static void guests(boolean filter, String kept) { Guests.configure(filter, kept); }
+
     // ---- medidor (ver Meter)
 
     public static boolean measuring() { return Meter.on; }
