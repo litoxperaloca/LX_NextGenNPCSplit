@@ -1,0 +1,15 @@
+{
+    "UI_LXNN_wheel": "Cruceta abajo",
+    "UI_LXNN_notice_more": "Sus órdenes y su menú están en la rueda de gestos, en su nombre.",
+    "UI_LXNN_write_other": "Y: otro nombre",
+    "UI_LXNN_go_on": "A para seguir",
+    "UI_LXNN_keyboard_busy": "El otro jugador está usando el teclado en pantalla.",
+    "UI_LXNN_talk": "Hablar",
+    "UI_LXNN_talk_to": "Decile algo a %1",
+    "UI_LXNN_talk_about": "Decile algo a %1 sobre: %2",
+    "UI_LXNN_more": "Más...",
+    "UI_LXNN_this": "Esto: %1",
+    "UI_LXNN_vehicle": "vehículo",
+    "UI_LXNN_cover": "Cubrí a %1",
+    "UI_LXNN_say_cover": "Acompañá a %1 y cubrilo"
+}

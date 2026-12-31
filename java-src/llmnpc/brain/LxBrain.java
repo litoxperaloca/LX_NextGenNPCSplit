@@ -1,0 +1,169 @@
+package llmnpc.brain;
+
+import java.util.List;
+import java.util.Map;
+
+/**
+ * El cerebro de Amy con mas de un jugador. El jugador 1 sigue siendo P1; los demas llegan en el estado como
+ * personas de clave "pl1", "pl2"... y se llaman P2, P3... Esta en este paquete para usar lo que el original
+ * deja visible solo ahi: no se copia ni se pisa ninguna clase suya.
+ */
+public final class LxBrain {
+    private LxBrain() {}
+
+    static final String KEY = "pl";
+
+    private static void log(String text) { System.out.println("[LX_NextGenNPCSplit] " + text); }
+
+    /** "pl1" -> 1. -1 si no es la clave de otro jugador. */
+    static int number(String key) {
+        return key != null && key.length() == 3 && key.startsWith(KEY) && Character.isDigit(key.charAt(2)) ? key.charAt(2) - '0' : -1;
+    }
+
+    static String handle(int number) { return "P" + (number + 1); }
+
+    // ------------------------------------------------------------------ los pasos que aceptan a otra persona
+
+    public static void teachSteps() {
+        try {
+            step("follow", "P", "P1", "{{\"module\": \"follow\", \"target\": \"P1\"}}  stay with that player (P1, or P2 when it is the other one) until told "
+                + "otherwise. Told to cover, protect or look after them, add \"params\": {{\"cover\": true}}: you also fight what comes near them");
+            step("give", "P", "P1", null,
+                "hand that thing you carry to the player (you walk over to him).",
+                "hand that thing you carry to a player (you walk over): \"target\" is who gets it, P1 or P2. For one to each player near you, "
+                    + "leave target out and add \"everyone\": true to params.");
+            step("take", "P", "P1", null,
+                "take that thing the player carries into your own things",
+                "take that thing a player carries (\"target\" is who has it, P1 or P2) into your own things");
+            step("cook", null, null, null, "you put it in, wait by it and take it out when done.",
+                "you put it in, wait by it, take it out when done and then serve a portion to every player in the building or close by, by yourself.");
+        } catch (Throwable t) {
+            log("Amy no aprende a tratar con dos jugadores: " + t);
+        }
+    }
+
+    /** Cambia un paso: a quien puede apuntar, a quien va si no se dice, y su texto (entero, o un pedazo por otro). */
+    private static void step(String name, String targets, String usual, String prompt, String... swap) {
+        Contract.ModuleSpec old = Contract.MODULES.get(name);
+        if (old == null) { log("el paso " + name + " ya no existe en el original"); return; }
+        String text = prompt != null ? prompt : old.prompt;
+        if (swap.length == 2) {
+            if (text.contains(swap[0])) text = text.replace(swap[0], swap[1]);
+            else { text += ". " + swap[1]; log("el texto del paso " + name + " cambio en el original: se agrega al final"); }
+        }
+        Contract.MODULES.put(name, new Contract.ModuleSpec(name, text, targets != null ? targets : old.targets, old.targetRequired,
+            usual != null ? usual : old.defaultTarget, old.openEnded, old.action, old.work));
+    }
+
+    private static final String P1_RULE = "- P1 is the player.";
+    private static final String OTHERS_RULE = P1_RULE + " P2 (and P3), when listed, is another player: a person travelling with you both, with the same say as P1."
+        + " A line marked \"P2 (Ana) said:\" is Ana's: in it \"me\", \"I\" and \"here\" are P2, so \"follow me\" is follow P2 and \"heal me\" is heal P2."
+        + " Answer whoever spoke, by name when it helps. Either may send you to the other: \"go with Ana and cover her\" is follow P2 with cover;"
+        + " \"take this to Ana\" is take it from the one who asks, unless you already carry it, then give it to P2, then follow whoever you were with.";
+
+    /** Las reglas del system prompt, con los otros jugadores. */
+    public static String rules(String system) {
+        if (system == null || system.contains(OTHERS_RULE)) return system;
+        if (system.contains(P1_RULE)) return system.replace(P1_RULE, OTHERS_RULE);
+        log("la regla de P1 cambio en el original: los otros jugadores van al final");
+        return system + "\n" + OTHERS_RULE;
+    }
+
+    /** Lo que el original descarta al revisar un paso: "cover" al seguir y "everyone" al dar. result = { paso, error }. */
+    public static void extras(Object raw, Object[] result) {
+        if (result == null || !(result[0] instanceof Contract.Step step) || !(raw instanceof Map<?, ?> map)) return;
+        if (!(map.get("params") instanceof Map<?, ?> params)) return;
+        String name = step.module.equals("follow") ? "cover" : step.module.equals("give") ? "everyone" : null;
+        if (name != null && (Boolean.TRUE.equals(params.get(name)) || "true".equals(params.get(name)))) step.params.put(name, Boolean.TRUE);
+    }
+
+    // ------------------------------------------------------------------ quienes son
+
+    /** Cada jugador conserva su numero (P2 siempre es P2), aunque se lo olvide y vuelva a aparecer. */
+    public static void keepNumber(Object handles, Object entity) {
+        Handles registry = (Handles) handles;
+        Body.Entity seen = (Body.Entity) entity;
+        int number = "P".equals(seen.kind) ? number(seen.key) : -1;
+        if (number < 1 || registry.byKey.containsKey(seen.key)) return;
+        registry.counters.put("P", number);
+        registry.gone.remove(handle(number));
+    }
+
+    /** En voz alta dice el nombre, nunca "P2". */
+    public static String names(Object interpreter, String text) {
+        if (text == null || text.indexOf('P') < 0) return text;
+        for (Handles.Known known : ((Interpreter) interpreter).registry.known.values()) {
+            if (known.kind.equals("P")) text = text.replaceAll("\\b" + known.handle + "\\b", java.util.regex.Matcher.quoteReplacement(known.label));
+        }
+        return text;
+    }
+
+    // ------------------------------------------------------------------ quien habla
+
+    private static String speakerHandle, playerBefore;
+
+    /** Lo que dice otro jugador llega como "@pl1|Ana|texto". Devuelve { quien, texto }. */
+    public static String[] speaker(Object brain, String who, String text) {
+        speakerHandle = null;
+        String[] parts = text != null && text.startsWith("@" + KEY) ? text.split("\\|", 3) : null;
+        int number = parts != null && parts.length == 3 ? number(parts[0].substring(1)) : -1;
+        if (number < 0) return new String[] { who, text };
+        speakerHandle = handle(number) + " (" + parts[1] + ")";
+        playerBefore = ((Brain) brain).playerName;
+        return new String[] { parts[1], parts[2] };
+    }
+
+    /** El original anota al que hablo como "el jugador": se le devuelve su nombre a P1 y se marca de quien fue la linea. */
+    public static void spoke(Object owner) {
+        if (speakerHandle == null) return;
+        Brain brain = (Brain) owner;
+        brain.playerName = playerBefore;
+        brain.interp.playerName = playerBefore;
+        List<String> events = brain.events;
+        for (int i = events.size() - 1; i >= 0; i--) {
+            if (events.get(i).startsWith("player said: ")) {
+                events.set(i, speakerHandle + " said: " + events.get(i).substring("player said: ".length()));
+                break;
+            }
+        }
+        speakerHandle = null;
+    }
+
+    // ------------------------------------------------------------------ ordenes al cuerpo
+
+    private static Body.ModuleCall call;
+
+    public static void begin(Object moduleCall) { call = (Body.ModuleCall) moduleCall; }
+
+    public static void done() { call = null; }
+
+    /** La orden que sale hacia el juego, con a quien va: "follow pl1 cover", "give ... @pl1", "heal pl1". */
+    public static String complete(String command) {
+        Body.ModuleCall now = call;
+        if (now == null || command == null) return command;
+        String who = now.key == null ? "player" : now.key;
+        switch (now.module) {
+            case "follow":
+                return command.equals("follow") ? "follow " + who + (Boolean.TRUE.equals(now.params.get("cover")) ? " cover" : "") : command;
+            case "heal":
+                return command.equals("heal self") && number(who) > 0 ? "heal " + who : command;
+            case "give":
+            case "take":
+                return command.startsWith(now.module + " ") ? command + " @" + (Boolean.TRUE.equals(now.params.get("everyone")) ? "all" : who) : command;
+            default:
+                return command;
+        }
+    }
+
+    /** Siguiendo a otro jugador y ya al lado: el original mide contra P1 y creeria que no puede llegar. */
+    public static boolean beside(Object owner) {
+        NativeBody body = (NativeBody) owner;
+        if (body.call == null || body.snap == null || number(body.call.key) < 1) return false;
+        for (Body.Entity entity : body.snap.entities) {
+            if (entity.key.equals(body.call.key)) {
+                return Math.round(entity.z) == Math.round(body.snap.z) && Math.hypot(entity.x - body.snap.x, entity.y - body.snap.y) <= 3;
+            }
+        }
+        return false;
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "UI_LXNN_wheel": "D-pad down",
+    "UI_LXNN_notice_more": "Her orders and her menu are in the gesture wheel, under her name.",
+    "UI_LXNN_write_other": "Y: another name",
+    "UI_LXNN_go_on": "A to go on",
+    "UI_LXNN_keyboard_busy": "The other player is using the on-screen keyboard.",
+    "UI_LXNN_talk": "Talk",
+    "UI_LXNN_talk_to": "Say something to %1",
+    "UI_LXNN_talk_about": "Say something to %1 about: %2",
+    "UI_LXNN_more": "More...",
+    "UI_LXNN_this": "This: %1",
+    "UI_LXNN_vehicle": "vehicle",
+    "UI_LXNN_cover": "Cover %1",
+    "UI_LXNN_say_cover": "Go with %1 and cover them"
+}

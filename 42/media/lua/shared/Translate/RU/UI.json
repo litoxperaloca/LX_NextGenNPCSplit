@@ -1,0 +1,15 @@
+{
+    "UI_LXNN_wheel": "Крестовина вниз",
+    "UI_LXNN_notice_more": "Её приказы и меню находятся в колесе жестов, под её именем.",
+    "UI_LXNN_write_other": "Y: другое имя",
+    "UI_LXNN_go_on": "A, чтобы продолжить",
+    "UI_LXNN_keyboard_busy": "Экранной клавиатурой пользуется другой игрок.",
+    "UI_LXNN_talk": "Говорить",
+    "UI_LXNN_talk_to": "Скажите что-нибудь: %1",
+    "UI_LXNN_talk_about": "Скажите %1 об этом: %2",
+    "UI_LXNN_more": "Ещё...",
+    "UI_LXNN_this": "Это: %1",
+    "UI_LXNN_vehicle": "машина",
+    "UI_LXNN_cover": "Прикрой: %1",
+    "UI_LXNN_say_cover": "Иди с %1 и прикрывай"
+}

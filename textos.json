@@ -1,0 +1,67 @@
+{
+  "UI_LXNN_wheel": {
+    "EN": "D-pad down",
+    "ES": "Cruceta abajo",
+    "RU": "Крестовина вниз"
+  },
+  "UI_LXNN_notice_more": {
+    "EN": "Her orders and her menu are in the gesture wheel, under her name.",
+    "ES": "Sus órdenes y su menú están en la rueda de gestos, en su nombre.",
+    "RU": "Её приказы и меню находятся в колесе жестов, под её именем."
+  },
+  "UI_LXNN_write_other": {
+    "EN": "Y: another name",
+    "ES": "Y: otro nombre",
+    "RU": "Y: другое имя"
+  },
+  "UI_LXNN_go_on": {
+    "EN": "A to go on",
+    "ES": "A para seguir",
+    "RU": "A, чтобы продолжить"
+  },
+  "UI_LXNN_keyboard_busy": {
+    "EN": "The other player is using the on-screen keyboard.",
+    "ES": "El otro jugador está usando el teclado en pantalla.",
+    "RU": "Экранной клавиатурой пользуется другой игрок."
+  },
+  "UI_LXNN_talk": {
+    "EN": "Talk",
+    "ES": "Hablar",
+    "RU": "Говорить"
+  },
+  "UI_LXNN_talk_to": {
+    "EN": "Say something to %1",
+    "ES": "Decile algo a %1",
+    "RU": "Скажите что-нибудь: %1"
+  },
+  "UI_LXNN_talk_about": {
+    "EN": "Say something to %1 about: %2",
+    "ES": "Decile algo a %1 sobre: %2",
+    "RU": "Скажите %1 об этом: %2"
+  },
+  "UI_LXNN_more": {
+    "EN": "More...",
+    "ES": "Más...",
+    "RU": "Ещё..."
+  },
+  "UI_LXNN_this": {
+    "EN": "This: %1",
+    "ES": "Esto: %1",
+    "RU": "Это: %1"
+  },
+  "UI_LXNN_vehicle": {
+    "EN": "vehicle",
+    "ES": "vehículo",
+    "RU": "машина"
+  },
+  "UI_LXNN_cover": {
+    "EN": "Cover %1",
+    "ES": "Cubrí a %1",
+    "RU": "Прикрой: %1"
+  },
+  "UI_LXNN_say_cover": {
+    "EN": "Go with %1 and cover them",
+    "ES": "Acompañá a %1 y cubrilo",
+    "RU": "Иди с %1 и прикрывай"
+  }
+}
