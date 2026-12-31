@@ -340,7 +340,9 @@ local function amySlices(wheel)
         menu:addSlice(getText("UI_LXNN_more"), icon("config"), moreMenu, num)
         return
     end
+    menu:addSlice(getText("UI_LXNN_q_come"), icon("comehere"), LXNN.say, num, getText("UI_LXNN_q_come"))
     menu:addSlice(T("Follow me"), icon("followme"), LXNN.say, num, T("Follow me"))
+    menu:addSlice(getText("UI_LXNN_q_cover_me"), icon("followbehind"), LXNN.say, num, getText("UI_LXNN_q_cover_me"))
     menu:addSlice(T("Wait here"), icon("freeze"), LXNN.say, num, T("Wait here"))
     for _, p in ipairs(LXNN.people()) do
         if p:getPlayerNum() ~= num then
@@ -348,10 +350,10 @@ local function amySlices(wheel)
             menu:addSlice(getText("UI_LXNN_cover", name), icon("followbehind"), LXNN.say, num, getText("UI_LXNN_say_cover", name))
         end
     end
-    menu:addSlice(T("Heal me"), icon("thankyou"), LXNN.say, num, T("Heal me"))
-    menu:addSlice(T("Stop fighting"), icon("ceasefire"), LXNN.say, num, T("Stop fighting"))
+    menu:addSlice(getText("UI_LXNN_q_heal_me"), icon("thankyou"), LXNN.say, num, getText("UI_LXNN_q_heal_me"))
     local front = LXNN.front(getSpecificPlayer(num))
     if front then menu:addSlice(getText("UI_LXNN_this", front.label), icon("undecided"), wheel.fillMenu, wheel, THIS) end
+    menu:addSlice(getText("UI_LXNN_quick"), icon("yes"), LXNN.openQuick, num)
     menu:addSlice(getText("UI_LXNN_talk"), icon("shout"), Talk.open, num)
     menu:addSlice(getText("UI_LXNN_more"), icon("config"), moreMenu, num)
 end

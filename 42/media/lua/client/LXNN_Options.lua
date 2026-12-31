@@ -7,8 +7,10 @@
 require "LXNN_Core"
 require "LXNN_Join"
 require "LXNN_Chat"
+require "LXNN_Quick"
+require "LXNN_Wishes"
 
-local light, guests, kept, joins, chat = nil, nil, nil, nil, nil
+local light, guests, kept, joins, chat, wishes, quick = nil, nil, nil, nil, nil, nil, nil
 
 -- El juego lee lo guardado recien al abrir la pantalla de opciones: aca se lee tambien.
 function LXNN.applyOptions()
@@ -19,6 +21,8 @@ function LXNN.applyOptions()
     if type(keep) ~= "string" or keep == "nil" then keep = "" end -- una caja vacia se guarda como "nil"
     LXNN.light = isLight
     LXNN.chatMode = chat and chat:getValue() or 1
+    LXNN.wishesOn = wishes == nil or wishes:getValue() ~= false
+    LXNN.quickKey = quick and quick:getValue() or 0
     LXNN.joins = joins == nil or joins:getValue() ~= false
     if LXAmy then
         LXAmy.light(isLight)
@@ -35,6 +39,8 @@ if PZAPI and PZAPI.ModOptions then
     opts:addDescription(getText("UI_LXNN_options_desc"))
     opts:addSeparator()
     joins = opts:addTickBox("JOINS", getText("UI_LXNN_joins"), true, getText("UI_LXNN_joins_tip"))
+    wishes = opts:addTickBox("WISHES", getText("UI_LXNN_wishes"), true, getText("UI_LXNN_wishes_tip"))
+    quick = opts:addKeyBind("QUICK", getText("UI_LXNN_quick_key"), Keyboard.KEY_COMMA, getText("UI_LXNN_quick_key_tip"))
     chat = opts:addComboBox("CHAT", getText("UI_LXNN_chat"), getText("UI_LXNN_chat_tip"))
     chat:addItem("UI_LXNN_chat_split", true)
     chat:addItem("UI_LXNN_chat_always", false)

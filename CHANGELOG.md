@@ -4,6 +4,8 @@
 
 - Amy se une apenas sale de su casa, sin preguntar, al jugador que la rescata. El original pregunta recién con toda la horda muerta y cuatro segundos de calma: si eso no llegaba, quedaba sin unirse y sin menú. Mientras dura esa pelea sigue protegida, y después llega la recompensa del original. Opciones > Mods > LX NextGen NPC lo apaga.
 - Una partida guardada con ella peleando, con la pregunta abierta o esperando también la une, al acercarse.
+- Mensajes rápidos por tema: 62 frases ya escritas, en la rueda de gestos, en el menú del chat, con clic derecho sobre Amy y con la tecla coma. Probadas una por una con el modelo real.
+- Amy tiene deseos propios, uno por vez y sacados de su historia: un cuaderno, un botiquín, una pelota, una mochila, un hogar, una comida caliente con todos, cuidar un animal, escuchar música, aprender a disparar, un paseo en auto y volver a West Point. Los comenta, los busca por su cuenta en una casa tranquila y reacciona cuando se cumplen. Una opción lo apaga.
 - Lugar nuevo para empezar: «Brandenburg, al lado de Amy», en la casa vecina, a 26 casillas de ella. En una partida nueva Amy usa esa casa, que el original descartaba por estar a menos de 50.
 - Chat compacto en pantalla partida. El del original mide 500 x 309 o más y queda fijo; este muestra solo lo que se dice en una franja de hasta 320 de ancho, deja pasar los clics y desaparece sola a los 10 segundos. Para escribir ocupa 320 x 68. El retrato grande, los accesos y las órdenes rápidas pasan al menú. Una opción lo usa siempre o nunca.
 - El grito y los gestos del jugador 2 también le llegan. Antes contaban solo los del jugador 1.

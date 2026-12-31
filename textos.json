@@ -94,6 +94,431 @@
     "ES": "Brandenburg, al lado de Amy",
     "RU": "Бранденбург, рядом с Amy"
   },
+  "UI_LXNN_quick": {
+    "EN": "Tell her...",
+    "ES": "Decirle...",
+    "RU": "Сказать ей..."
+  },
+  "UI_LXNN_t_help": {
+    "EN": "Help me",
+    "ES": "Ayuda",
+    "RU": "Помощь"
+  },
+  "UI_LXNN_t_other": {
+    "EN": "About %1",
+    "ES": "Sobre %1",
+    "RU": "О %1"
+  },
+  "UI_LXNN_t_base": {
+    "EN": "The base",
+    "ES": "La base",
+    "RU": "База"
+  },
+  "UI_LXNN_t_gear": {
+    "EN": "Gear",
+    "ES": "Equipo",
+    "RU": "Снаряжение"
+  },
+  "UI_LXNN_t_food": {
+    "EN": "Food and water",
+    "ES": "Comida y agua",
+    "RU": "Еда и вода"
+  },
+  "UI_LXNN_t_health": {
+    "EN": "Health",
+    "ES": "Salud",
+    "RU": "Здоровье"
+  },
+  "UI_LXNN_t_car": {
+    "EN": "Vehicle and gas",
+    "ES": "Vehículo y nafta",
+    "RU": "Машина и бензин"
+  },
+  "UI_LXNN_t_past": {
+    "EN": "Her past",
+    "ES": "Su pasado",
+    "RU": "Её прошлое"
+  },
+  "UI_LXNN_t_wish": {
+    "EN": "What she wants",
+    "ES": "Lo que quiere ella",
+    "RU": "Чего хочет она"
+  },
+  "UI_LXNN_q_come": {
+    "EN": "Come here and help me.",
+    "ES": "Vení y ayudame.",
+    "RU": "Иди сюда и помоги мне."
+  },
+  "UI_LXNN_q_cover_me": {
+    "EN": "Follow me and cover me.",
+    "ES": "Seguime y cubrime.",
+    "RU": "Иди за мной и прикрывай меня."
+  },
+  "UI_LXNN_q_attack": {
+    "EN": "Kill the zombies around here.",
+    "ES": "Matá a los zombis que hay por acá.",
+    "RU": "Убей зомби поблизости."
+  },
+  "UI_LXNN_q_stop": {
+    "EN": "Stop fighting and come with me.",
+    "ES": "Dejá de pelear y vení conmigo.",
+    "RU": "Хватит драться, иди со мной."
+  },
+  "UI_LXNN_q_run": {
+    "EN": "Run, let's get out of here!",
+    "ES": "¡Corré, salgamos de acá!",
+    "RU": "Беги, уходим отсюда!"
+  },
+  "UI_LXNN_q_quiet": {
+    "EN": "Follow me crouched and stay quiet.",
+    "ES": "Seguime agachada y sin hacer ruido.",
+    "RU": "Иди за мной пригнувшись и тихо."
+  },
+  "UI_LXNN_q_hold_fire": {
+    "EN": "Put the gun away and use your bat.",
+    "ES": "Guardá la pistola y usá el bate.",
+    "RU": "Убери пистолет и бей битой."
+  },
+  "UI_LXNN_q_other_with": {
+    "EN": "Go with %1 and cover them.",
+    "ES": "Acompañá a %1 y cubrilo.",
+    "RU": "Иди с %1 и прикрывай."
+  },
+  "UI_LXNN_q_other_check": {
+    "EN": "Go and see how %1 is doing.",
+    "ES": "Andá a ver cómo está %1.",
+    "RU": "Сходи посмотри, как там %1."
+  },
+  "UI_LXNN_q_other_heal": {
+    "EN": "Bandage %1's wounds.",
+    "ES": "Vendale las heridas a %1.",
+    "RU": "Перевяжи раны %1."
+  },
+  "UI_LXNN_q_other_feed": {
+    "EN": "Take %1 something to eat.",
+    "ES": "Llevale algo de comer a %1.",
+    "RU": "Отнеси %1 что-нибудь поесть."
+  },
+  "UI_LXNN_q_other_bandage": {
+    "EN": "Give %1 some bandages.",
+    "ES": "Dale vendas a %1.",
+    "RU": "Дай %1 бинты."
+  },
+  "UI_LXNN_q_home_here": {
+    "EN": "This is our home now.",
+    "ES": "Esta es nuestra casa ahora.",
+    "RU": "Теперь это наш дом."
+  },
+  "UI_LXNN_q_go_home": {
+    "EN": "Go back home and wait for me there.",
+    "ES": "Volvé a casa y esperame ahí.",
+    "RU": "Возвращайся домой и жди меня там."
+  },
+  "UI_LXNN_q_board": {
+    "EN": "Board up the windows here.",
+    "ES": "Tapiá las ventanas de acá.",
+    "RU": "Заколоти здесь окна."
+  },
+  "UI_LXNN_q_unboard": {
+    "EN": "Take the boards off the windows here.",
+    "ES": "Sacá las tablas de las ventanas de acá.",
+    "RU": "Сними доски с окон здесь."
+  },
+  "UI_LXNN_q_watch": {
+    "EN": "Keep watch at the window.",
+    "ES": "Quedate vigilando por la ventana.",
+    "RU": "Следи за улицей из окна."
+  },
+  "UI_LXNN_q_tidy": {
+    "EN": "Put away what you're carrying, sorted.",
+    "ES": "Guardá lo que llevás en los muebles, ordenado.",
+    "RU": "Разложи то, что несёшь, по местам."
+  },
+  "UI_LXNN_q_clean": {
+    "EN": "Clean the blood off this place.",
+    "ES": "Limpiá la sangre de este lugar.",
+    "RU": "Отмой здесь кровь."
+  },
+  "UI_LXNN_q_lights": {
+    "EN": "Turn off the lights here.",
+    "ES": "Apagá las luces de acá.",
+    "RU": "Выключи здесь свет."
+  },
+  "UI_LXNN_q_generator": {
+    "EN": "Turn on the generator.",
+    "ES": "Prendé el generador.",
+    "RU": "Включи генератор."
+  },
+  "UI_LXNN_q_best": {
+    "EN": "Take out your best weapon.",
+    "ES": "Agarrá tu mejor arma.",
+    "RU": "Возьми своё лучшее оружие."
+  },
+  "UI_LXNN_q_gun": {
+    "EN": "Use a gun.",
+    "ES": "Usá un arma de fuego.",
+    "RU": "Возьми огнестрел."
+  },
+  "UI_LXNN_q_carrying": {
+    "EN": "What are you carrying?",
+    "ES": "¿Qué llevás encima?",
+    "RU": "Что у тебя с собой?"
+  },
+  "UI_LXNN_q_repair": {
+    "EN": "Repair your clothes and weapons.",
+    "ES": "Repará tu ropa y tus armas.",
+    "RU": "Почини одежду и оружие."
+  },
+  "UI_LXNN_q_heavy": {
+    "EN": "Drop the heaviest things you carry.",
+    "ES": "Soltá lo más pesado que llevás.",
+    "RU": "Брось самое тяжёлое."
+  },
+  "UI_LXNN_q_find_weapons": {
+    "EN": "Look for weapons and ammo around here.",
+    "ES": "Buscá armas y balas por acá.",
+    "RU": "Поищи здесь оружие и патроны."
+  },
+  "UI_LXNN_q_find_tools": {
+    "EN": "Look for tools around here.",
+    "ES": "Buscá herramientas por acá.",
+    "RU": "Поищи здесь инструменты."
+  },
+  "UI_LXNN_q_ammo": {
+    "EN": "Give me the ammo you have.",
+    "ES": "Dame las balas que tengas.",
+    "RU": "Дай мне свои патроны."
+  },
+  "UI_LXNN_q_cook": {
+    "EN": "Cook something for everyone.",
+    "ES": "Cociná algo para todos.",
+    "RU": "Приготовь что-нибудь на всех."
+  },
+  "UI_LXNN_q_find_food": {
+    "EN": "Look for food around here.",
+    "ES": "Buscá comida por acá.",
+    "RU": "Поищи здесь еду."
+  },
+  "UI_LXNN_q_eat": {
+    "EN": "Have something to eat and drink.",
+    "ES": "Comé y tomá algo.",
+    "RU": "Поешь и попей."
+  },
+  "UI_LXNN_q_give_food": {
+    "EN": "Give me something to eat.",
+    "ES": "Dame algo de comer.",
+    "RU": "Дай мне поесть."
+  },
+  "UI_LXNN_q_water": {
+    "EN": "Fill the bottles with water.",
+    "ES": "Llená las botellas con agua.",
+    "RU": "Наполни бутылки водой."
+  },
+  "UI_LXNN_q_forage": {
+    "EN": "Forage around here.",
+    "ES": "Juntá frutos y plantas por acá.",
+    "RU": "Поищи здесь ягоды и травы."
+  },
+  "UI_LXNN_q_fish": {
+    "EN": "Go fishing.",
+    "ES": "Andá a pescar.",
+    "RU": "Иди порыбачь."
+  },
+  "UI_LXNN_q_how": {
+    "EN": "How are you? Are you hurt?",
+    "ES": "¿Cómo estás? ¿Te lastimaron?",
+    "RU": "Как ты? Ты ранена?"
+  },
+  "UI_LXNN_q_heal_me": {
+    "EN": "Bandage my wounds.",
+    "ES": "Vendame las heridas.",
+    "RU": "Перевяжи мои раны."
+  },
+  "UI_LXNN_q_heal_self": {
+    "EN": "Bandage your own wounds.",
+    "ES": "Vendate vos las heridas.",
+    "RU": "Перевяжи свои раны."
+  },
+  "UI_LXNN_q_find_medical": {
+    "EN": "Look for bandages and medicine around here.",
+    "ES": "Buscá vendas y remedios por acá.",
+    "RU": "Поищи здесь бинты и лекарства."
+  },
+  "UI_LXNN_q_wash": {
+    "EN": "Wash the blood off you.",
+    "ES": "Lavate la sangre.",
+    "RU": "Смой с себя кровь."
+  },
+  "UI_LXNN_q_sleep": {
+    "EN": "Get some sleep, I'll keep watch.",
+    "ES": "Dormí un rato, yo vigilo.",
+    "RU": "Поспи, я посторожу."
+  },
+  "UI_LXNN_q_find_car": {
+    "EN": "Do you see a car around here we could use?",
+    "ES": "¿Ves algún auto por acá que nos sirva?",
+    "RU": "Видишь здесь машину, которая нам подойдёт?"
+  },
+  "UI_LXNN_q_get_in": {
+    "EN": "Get in the car.",
+    "ES": "Subite al auto.",
+    "RU": "Садись в машину."
+  },
+  "UI_LXNN_q_get_out": {
+    "EN": "Get out of the car.",
+    "ES": "Bajate del auto.",
+    "RU": "Выходи из машины."
+  },
+  "UI_LXNN_q_siphon": {
+    "EN": "Siphon the gas out of the nearest car.",
+    "ES": "Sacale la nafta al auto más cercano.",
+    "RU": "Слей бензин из ближайшей машины."
+  },
+  "UI_LXNN_q_pump": {
+    "EN": "Fill the gas cans at the pump.",
+    "ES": "Llená los bidones en el surtidor.",
+    "RU": "Наполни канистры на колонке."
+  },
+  "UI_LXNN_q_refuel": {
+    "EN": "Put gas in the nearest car.",
+    "ES": "Cargale nafta al auto más cercano.",
+    "RU": "Заправь ближайшую машину."
+  },
+  "UI_LXNN_q_find_can": {
+    "EN": "Look for a gas can and a hose around here.",
+    "ES": "Buscá un bidón y una manguera por acá.",
+    "RU": "Поищи здесь канистру и шланг."
+  },
+  "UI_LXNN_q_where_gas": {
+    "EN": "Do you know where there's a gas station?",
+    "ES": "¿Sabés dónde hay una estación de servicio?",
+    "RU": "Знаешь, где есть заправка?"
+  },
+  "UI_LXNN_q_who": {
+    "EN": "Tell me a bit about yourself.",
+    "ES": "Contame un poco de vos.",
+    "RU": "Расскажи немного о себе."
+  },
+  "UI_LXNN_q_before": {
+    "EN": "What did you do before all this?",
+    "ES": "¿Qué hacías antes de todo esto?",
+    "RU": "Чем ты занималась до всего этого?"
+  },
+  "UI_LXNN_q_dad": {
+    "EN": "What happened to your dad?",
+    "ES": "¿Qué pasó con tu papá?",
+    "RU": "Что случилось с твоим отцом?"
+  },
+  "UI_LXNN_q_trapped": {
+    "EN": "How did you end up trapped in that house?",
+    "ES": "¿Cómo terminaste encerrada en esa casa?",
+    "RU": "Как ты оказалась заперта в том доме?"
+  },
+  "UI_LXNN_q_vet": {
+    "EN": "Why did you want to be a vet?",
+    "ES": "¿Por qué querías ser veterinaria?",
+    "RU": "Почему ты хотела стать ветеринаром?"
+  },
+  "UI_LXNN_q_softball": {
+    "EN": "What was playing softball like?",
+    "ES": "¿Cómo era jugar al sóftbol?",
+    "RU": "Каково было играть в софтбол?"
+  },
+  "UI_LXNN_q_miss": {
+    "EN": "What do you miss the most?",
+    "ES": "¿Qué es lo que más extrañás?",
+    "RU": "По чему ты скучаешь больше всего?"
+  },
+  "UI_LXNN_q_afraid": {
+    "EN": "What are you afraid of?",
+    "ES": "¿A qué le tenés miedo?",
+    "RU": "Чего ты боишься?"
+  },
+  "UI_LXNN_q_want": {
+    "EN": "What would you like to do?",
+    "ES": "¿Qué te gustaría hacer a vos?",
+    "RU": "Чего бы ты хотела?"
+  },
+  "UI_LXNN_q_help_wish": {
+    "EN": "I want to help you get what you want. Where do we start?",
+    "ES": "Quiero ayudarte con lo que querés. ¿Por dónde empezamos?",
+    "RU": "Хочу помочь тебе с тем, чего ты хочешь. С чего начнём?"
+  },
+  "UI_LXNN_q_how_going": {
+    "EN": "How is that thing you wanted going?",
+    "ES": "¿Cómo venís con eso que querías?",
+    "RU": "Как продвигается то, чего ты хотела?"
+  },
+  "UI_LXNN_q_next": {
+    "EN": "What do you think we should do now?",
+    "ES": "¿Qué te parece que hagamos ahora?",
+    "RU": "Как думаешь, что нам делать дальше?"
+  },
+  "UI_LXNN_wish_now": {
+    "EN": "She wants: %1",
+    "ES": "Quiere: %1",
+    "RU": "Хочет: %1"
+  },
+  "UI_LXNN_wish_done": {
+    "EN": "%1 got what she wanted: %2",
+    "ES": "%1 cumplió lo que quería: %2",
+    "RU": "%1 получила, что хотела: %2"
+  },
+  "UI_LXNN_w_journal": {
+    "EN": "a notebook and a pen",
+    "ES": "un cuaderno y una lapicera",
+    "RU": "тетрадь и ручку"
+  },
+  "UI_LXNN_w_kit": {
+    "EN": "a first aid kit",
+    "ES": "un botiquín",
+    "RU": "аптечку"
+  },
+  "UI_LXNN_w_ball": {
+    "EN": "a ball to throw around",
+    "ES": "una pelota para tirar",
+    "RU": "мяч, чтобы покидать"
+  },
+  "UI_LXNN_w_bag": {
+    "EN": "a backpack of her own",
+    "ES": "una mochila propia",
+    "RU": "свой рюкзак"
+  },
+  "UI_LXNN_w_home": {
+    "EN": "a place to call home",
+    "ES": "un lugar al que llamar casa",
+    "RU": "место, которое можно назвать домом"
+  },
+  "UI_LXNN_w_meal": {
+    "EN": "a hot meal with everybody",
+    "ES": "una comida caliente con todos",
+    "RU": "горячий ужин со всеми"
+  },
+  "UI_LXNN_w_animals": {
+    "EN": "to look after an animal",
+    "ES": "cuidar un animal",
+    "RU": "ухаживать за животным"
+  },
+  "UI_LXNN_w_music": {
+    "EN": "to hear music or watch TV",
+    "ES": "escuchar música o ver tele",
+    "RU": "послушать музыку или посмотреть телевизор"
+  },
+  "UI_LXNN_w_aim": {
+    "EN": "to shoot better",
+    "ES": "disparar mejor",
+    "RU": "лучше стрелять"
+  },
+  "UI_LXNN_w_drive": {
+    "EN": "a drive just because",
+    "ES": "un paseo en auto porque sí",
+    "RU": "прокатиться просто так"
+  },
+  "UI_LXNN_w_west_point": {
+    "EN": "to go back to West Point",
+    "ES": "volver a West Point",
+    "RU": "вернуться в Уэст-Пойнт"
+  },
   "UI_LXNN_options": {
     "EN": "LX NextGen NPC",
     "ES": "LX NextGen NPC",
@@ -113,6 +538,26 @@
     "EN": "She goes with you as soon as she comes out of her house, and her menu and orders work from then on. Off, she asks your name and whether she may come, once every zombie at her house is dead.",
     "ES": "Va con vos apenas sale de su casa, y desde ahí tenés su menú y sus órdenes. Desactivado, pregunta tu nombre y si puede ir con vos cuando murieron todos los zombis de su casa.",
     "RU": "Она идёт с вами, как только выходит из своего дома, и с этого момента доступны её меню и приказы. Выключено — она спросит ваше имя и можно ли ей пойти с вами, когда все зомби у её дома мертвы."
+  },
+  "UI_LXNN_wishes": {
+    "EN": "Amy has wishes of her own",
+    "ES": "Amy tiene deseos propios",
+    "RU": "У Amy есть свои желания"
+  },
+  "UI_LXNN_wishes_tip": {
+    "EN": "One thing at a time that she wants for herself, out of her story. She brings it up, looks for it when it is quiet, and trusts you more when it comes true.",
+    "ES": "Una cosa por vez que quiere para ella, sacada de su historia. La comenta, la busca cuando está tranquilo y confía más en ustedes cuando se cumple.",
+    "RU": "По одному желанию за раз, из её истории. Она говорит о нём, ищет, когда спокойно, и больше доверяет вам, когда оно сбывается."
+  },
+  "UI_LXNN_quick_key": {
+    "EN": "Quick messages to Amy",
+    "ES": "Mensajes rápidos para Amy",
+    "RU": "Быстрые сообщения для Amy"
+  },
+  "UI_LXNN_quick_key_tip": {
+    "EN": "Opens the list of messages next to the mouse. With a controller it is in the gesture wheel, under her name.",
+    "ES": "Abre la lista de mensajes junto al mouse. Con mando está en la rueda de gestos, en su nombre.",
+    "RU": "Открывает список сообщений у курсора. С геймпадом он в колесе жестов, под её именем."
   },
   "UI_LXNN_chat": {
     "EN": "Compact chat",

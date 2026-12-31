@@ -51,6 +51,8 @@ Main menu > Options > Mods > **LX NextGen NPC**
 
 - **She joins without asking**, on by default: she goes with you as soon as she comes out of her house. Off, she asks your name and whether she may come, once every zombie at her house is dead, as in the original.
 - **Start next door to Amy**: the list of places to start has "Brandenburg, next door to Amy", for a new game or a new character.
+- **Quick messages to Amy**: 62 ready-made lines by topic (help, the other player, the base, gear, food, health, vehicle and gas, her past, what she wants). Comma opens them; with a controller they are in the gesture wheel, under her name. The key can be changed.
+- **Amy has wishes of her own**, on by default: one thing at a time that she wants for herself, out of her story. She brings it up, looks for it when it is quiet, and trusts you more when it comes true.
 - **Compact chat**, in split screen by default: a narrow strip that shows only what is being said and goes away by itself. The chat key opens it to type; history, settings and quick orders are in its menu.
 - **Light mode**, off by default: for PCs with little memory. She does not keep her own piece of the map loaded, the meaning model is not loaded (90 MB less) and she looks around half as often. Applies the next time you load a game.
 - **Other mods do not run for her every frame**, on by default.
@@ -103,6 +105,8 @@ Menú principal > Opciones > Mods > **LX NextGen NPC**
 
 - **Se une sin preguntar**, prendido de fábrica: va con vos apenas sale de su casa. Apagado, pregunta tu nombre y si puede ir con vos cuando murieron todos los zombis de su casa, como en el original.
 - **Empezar al lado de Amy**: en la lista de lugares para empezar aparece «Brandenburg, al lado de Amy», en una partida nueva o al volver con otro personaje.
+- **Mensajes rápidos para Amy**: 62 frases ya escritas, por tema (ayuda, el otro jugador, la base, equipo, comida, salud, vehículo y nafta, su pasado, lo que quiere ella). La coma los abre; con mando están en la rueda de gestos, en su nombre. La tecla se cambia.
+- **Amy tiene deseos propios**, prendido de fábrica: una cosa por vez que quiere para ella, sacada de su historia. La comenta, la busca cuando está tranquilo y confía más en ustedes cuando se cumple.
 - **Chat compacto**, de fábrica en pantalla partida: una franja angosta que muestra solo lo que se está diciendo y desaparece sola. La tecla del chat la abre para escribir; el historial, los ajustes y las órdenes rápidas están en su menú.
 - **Modo liviano**, apagado de fábrica: para PCs con poca memoria. No mantiene cargado su propio pedazo de mapa, no se carga el modelo de significado (90 MB menos) y mira alrededor la mitad de seguido. Vale desde la próxima vez que cargues una partida.
 - **Los otros mods no corren para ella en cada cuadro**, prendido de fábrica.
