@@ -259,6 +259,16 @@ function LXNN.playerDied(character, npc)
     end
 end
 
+-- El original escucha solo el grito del jugador 1.
+local shouting = {}
+function LXNN.watchShouts()
+    for _, p in ipairs(LXNN.people()) do
+        local num, now = p:getPlayerNum(), NpcBody.isShouting(p) == true
+        if now and not shouting[num] then LLMNPC_Story.gesture("shout", p) end
+        shouting[num] = now
+    end
+end
+
 -- Con quien es la historia del comienzo: el que este mas cerca de ella, o de su casa si todavia no aparecio.
 function LXNN.storyPlayer(npc, record)
     if record.recruited ~= false then return LXNN.player() end

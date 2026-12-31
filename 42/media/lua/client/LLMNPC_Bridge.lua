@@ -73,6 +73,7 @@ return LXNN.LoadPatched("media/lua/client/LLMNPC_Bridge.lua", {
     { id = "regalos_fijos", find = [[if ticks % 300 == 0 then pcall(LLMNPC_Items.markKeepsakes) end]], repl = [[if ticks % 1800 == 300 then pcall(LLMNPC_Items.markKeepsakes) end]] },
     { id = "escalera", find = "Events.OnTick.Add(function()\n    ladderTicks = ladderTicks + 1\n    if ladderTicks % 60 ~= 0 then return end\n",
       repl = "LXNN.task(\"escalera\", 2000, function()\n" },
+    { id = "gritos", find = [[pcall(LLMNPC_Story.watchShout, LLMNPC_Base.player())]], repl = [[pcall(LXNN.watchShouts)]] },
     { id = "zona_propia", find = [[npc:ownArea(LLMNPC_Options.ownArea())]], repl = [[LXNN.area]] },
     { id = "opciones", find = "local function startBrain()\n", repl = "local function startBrain()\n    if LXNN.applyOptions then LXNN.applyOptions() end\n" },
     { id = "lugares", group = "lugares", find = [[local function weatherOf()]],

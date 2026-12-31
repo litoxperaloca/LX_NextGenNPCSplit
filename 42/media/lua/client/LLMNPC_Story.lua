@@ -17,6 +17,10 @@ return LXNN.LoadPatched("media/lua/client/LLMNPC_Story.lua", {
       find = [[local keys = LLMNPC_Chat and LLMNPC_Chat.openKeys and LLMNPC_Chat.openKeys() or {}]],
       repl = [[local keys = LXNN.talkKeys() or LLMNPC_Chat and LLMNPC_Chat.openKeys and LLMNPC_Chat.openKeys() or {}]] },
     { id = "aviso_menu", find = [[LLMNPC_T("{{Right-click}} her for her status."),]], repl = [[LXNN.statusHint() or LLMNPC_T("{{Right-click}} her for her status."),]] },
+    { id = "gesto_de", find = "function Story.gesture(kind)\n    local player = Story.him()\n",
+      repl = "function Story.gesture(kind, lxWho)\n    local player = lxWho or Story.him()\n" },
+    { id = "gestos", find = [[if self.character == Story.him() and emote ~= "shout" then pcall(Story.gesture, emote) end]],
+      repl = [[if emote ~= "shout" then pcall(Story.gesture, emote, self.character) end]] },
     -- ---- se une sola (ver LXNN_Join)
     { id = "se_une", group = "se_une",
       find = "local function trappedTick(record, player)\n    local p = record.phase or \"trapped\"\n",
