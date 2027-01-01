@@ -1,54 +1,79 @@
+<p align="center"><a href="https://github.com/litoxperaloca/LX_NextGenNPCSplit"><img src=".github/img/portada.en.jpg" alt="NextGen NPC Split. Amy cooks for both of you." width="100%"></a></p>
+
+<p align="center">
+  <a href="https://github.com/litoxperaloca/LX_NextGenNPCSplit/archive/refs/heads/main.zip"><img src=".github/img/b-zip.en.svg" alt="Download ZIP"></a>
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3863417760"><img src=".github/img/b-orig.en.svg" alt="Original mod"></a>
+  <a href="#mods"><img src=".github/img/b-todos.en.svg" alt="All LX mods"></a>
+</p>
+
+<div align="center">
+
+**English** · [Español](README.es.md) · [Русский](README.ru.md)
+
+`Project Zomboid B42.21+` · `v0.7.2` · `CC0` · [What's new](CHANGELOG.md)
+
+</div>
+
 # LX NextGen NPC Split-Screen + Gamepad
-
-**Amy for two players on one PC, with a controller each**
-
-![LX NextGen NPC Split-Screen + Gamepad](42/poster.png)
-
-`Project Zomboid B42.21+` · `v0.7.2` · `CC0`
-
-[English](#english) · [Español](#español) · [Русский](#русский)
-
----
-
-## English
 
 [NextGen NPC](https://steamcommunity.com/sharedfiles/filedetails/?id=3863417760) gives you a companion run by a language model. It was made for one person with a mouse: player 2 does not exist for her, and with a controller you cannot even recruit her. This mod fixes both, and makes her lighter for modest PCs.
 
+<table>
+  <tr>
+    <td width="33%" valign="top">Either of you can talk to her or send her to cover or heal the other.</td>
+    <td width="33%" valign="top">Orders and chat from the emote wheel, each on their own half.</td>
+    <td width="33%" valign="top">She no longer leaves player 1 when player 2 dies.</td>
+  </tr>
+</table>
+
+> [!NOTE]
 > **First version.** Tested with the game's Lua engine, the real NextGen NPC code and two simulated controllers, outside the game. If something looks wrong in a real game, open an issue.
 
-### What it does
+<h3><img src=".github/img/t-hace.en.svg" alt="What it does" width="100%"></h3>
+
+### For both of you
 
 - **She knows there are two of you.** Either can talk to her, tell her to go with the other and cover them, have her carry something over, heal and be healed. When she cooks, she serves a plate to everyone in the building or nearby.
 - **"This is my home" works for either player.** She takes the house, room and yard of whoever said it.
 - **She does not leave player 1 when player 2 dies.**
+- **Player 2's half stays clean.** Together, what she says shows only for player 1. Apart, each sees their own.
+- **Each in their half.** Windows, notices and dialogs open on the side of whoever asked. It all fits in half of a 1280 × 720 screen.
+
+### Amy
+
 - **A wheel of her own.** Orders, where she is, quick messages, talking, health, fighting, her windows. Comma opens it on the keyboard; with a controller it is under her name in the gesture wheel (D-pad down), with the on-screen keyboard to talk to her.
 - **Down is not dead.** She falls at 5 health and goes no lower. Bandages, medicine and rest get her up at 10, and you can carry her (over the shoulder with the mod [Yo Te Llevo](https://steamcommunity.com/sharedfiles/filedetails/?id=3862112484), dragging her without it).
 - **"Take us to the police station."** She goes ahead by the streets to the nearest of eleven kinds of place, and waits when you fall behind. In a vehicle she points the way with an arrow.
-- **Player 2's half stays clean.** Together, what she says shows only for player 1. Apart, each sees their own.
-- **Each in their half.** Windows, notices and dialogs open on the side of whoever asked. It all fits in half of a 1280 × 720 screen.
+
+### Lighter
+
 - **Much lighter.** Each task runs only when it is needed. Her Lua went from 0.6–1.7 ms to 0.1 ms per frame, and a 50 ms stutter while walking outdoors is gone (i5-4440, measured outside the game).
 - **Other mods stop running for her on every frame.** To the game she is one more player. Gunworks still runs while she holds a firearm.
 - **Nothing of NextGen NPC is redistributed.** Its files are read from your installed copy and patched in memory. If an update changes a snippet, that patch is skipped and you are told on screen.
 
-### Requirements
+<h3><img src=".github/img/t-instalar.en.svg" alt="Installing" width="100%"></h3>
 
-| Mod | Workshop | |
-|---|---|---|
-| ZombieBuddy | [3619862853](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) | required |
-| NextGen NPC Framework | [3863417760](https://steamcommunity.com/sharedfiles/filedetails/?id=3863417760) | required |
-| NextGen NPC - Amy, or another character | [3863419240](https://steamcommunity.com/sharedfiles/filedetails/?id=3863419240) | required |
+**Needs:** [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853), [NextGen NPC Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3863417760), [NextGen NPC - Amy](https://steamcommunity.com/sharedfiles/filedetails/?id=3863419240) or another character.
 
-Load it **after** all three; `mod.info` already declares it. On first launch ZombieBuddy asks you to approve this mod's JAR. That is normal.
+1. **Get the ZIP.** It is not on Steam yet: [download it here](https://github.com/litoxperaloca/LX_NextGenNPCSplit/archive/refs/heads/main.zip), unzip it and copy the folder to your mods, as explained below. On Steam, subscribe to [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853), [NextGen NPC Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3863417760) and [NextGen NPC - Amy](https://steamcommunity.com/sharedfiles/filedetails/?id=3863419240).
+2. **Put LX below.** Under **Mods** in the main menu, enable them all and keep this one after ZombieBuddy, NextGen NPC Framework and NextGen NPC - Amy. `mod.info` already declares it. Enabling it once covers every player. Saves keep their own list: change it there too.
+3. **Say yes to ZombieBuddy.** The first time, it asks whether it can load the Java part of this mod. That is normal: until you approve it, nothing is loaded.
 
 The language model is the one you set in NextGen NPC's own options.
 
-### Installing by hand
+<details>
+<summary><b>Installing by hand</b></summary>
 
-1. Green **Code** button > **Download ZIP**, and unzip it.
-2. Copy the folder `LX_NextGenNPCSplit` to your mods folder: `C:\Users\<you>\Zomboid\mods\` on Windows, `~/Zomboid/mods/` on Linux. The result must be `...\mods\LX_NextGenNPCSplit\42\mod.info`.
-3. Enable it under **Mods** in the main menu.
+1. Download [the ZIP](https://github.com/litoxperaloca/LX_NextGenNPCSplit/archive/refs/heads/main.zip) and unzip it.
+2. Rename the folder `LX_NextGenNPCSplit-main` to `LX_NextGenNPCSplit` and copy it into your mods folder:
+   - Windows: `C:\Users\<you>\Zomboid\mods\`
+   - Linux: `~/Zomboid/mods/`
+   - macOS: `~/Library/Application Support/Zomboid/mods/`
+3. The result must be `...\Zomboid\mods\LX_NextGenNPCSplit\42\mod.info`. Start the game, open **Mods** and enable it.
 
-### Options
+</details>
+
+<h3><img src=".github/img/t-opciones.en.svg" alt="Options" width="100%"></h3>
 
 Main menu > Options > Mods > **LX NextGen NPC**
 
@@ -66,7 +91,7 @@ Main menu > Options > Mods > **LX NextGen NPC**
 - **Other mods do not run for her every frame**, on by default.
 - **Mods that run for her anyway**: ids separated by commas, for a mod that must act on her every frame.
 
-### Limits
+### Known limits
 
 - It does not work with four local players: her body uses the fourth slot.
 - Dressing her by dragging your own clothes, moving a time already on her schedule and hiding the home area on the map are still mouse only.
@@ -74,115 +99,66 @@ Main menu > Options > Mods > **LX NextGen NPC**
 - Carried, she cannot be put in a vehicle.
 - The plan, looking at the screen and going through the bags need a local OpenAI-compatible server that answers to the model names `bueno` and `profundo`. They never go to an internet endpoint.
 
+<a name="mods"></a>
+
+<h3><img src=".github/img/t-suite.en.svg" alt="More mods for two" width="100%"></h3>
+
+**Mods ask for “the player”. Player 1 always answers.** Split-screen is the mode that carries the most bugs in stable B42, and the mods worth playing with are built for singleplayer or online. On a gamepad it is worse: the new aiming will not even let you shoot a zombie on the ground. The LX mods close that gap. Each one stands alone: install only what you need.
+
+<p align="center">
+<a href="https://github.com/litoxperaloca/LX_SplitAim"><img src=".github/img/m-split-aim.jpg" alt="Split Aim. Hit the one crawling at your feet again." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_BanditsSplit"><img src=".github/img/m-bandits-split.jpg" alt="Bandits Split. Bandits finally know there are two of you." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_Extraction_mode_Splitscreen_gamepad"><img src=".github/img/m-extraction.jpg" alt="Extraction Mode. Two go in. Two come out." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_ALifeSplit"><img src=".github/img/m-a-life-split.jpg" alt="A-Life Split. NPCs see both of you. And act on it." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_CoopFixes"><img src=".github/img/m-coop-fixes.jpg" alt="Co-op Fixes. The one to install first." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_HeliPackSplit"><img src=".github/img/m-heli-pack.jpg" alt="Heli Pack Split. Player 2 gets to fly too." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_JOYRIDE"><img src=".github/img/m-joyride.jpg" alt="Joyride Split. One drives. The other shoots from the roof." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_CONTEXTMENU_BUILDING"><img src=".github/img/m-quick-build.jpg" alt="Quick Build. Build without opening the giant window." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_WELCOME_PACKAGE"><img src=".github/img/m-starter-kit.jpg" alt="Starter Kit. Shotgun, machete and backpack from minute one." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_SKILLS_IMPROVE"><img src=".github/img/m-skills-boost.jpg" alt="Skills Boost. Start fighting, not grinding." width="15%"></a>
+<img src=".github/img/m-nextgen-npc-aca.jpg" alt="NextGen NPC Split. Amy cooks for both of you." width="15%">
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_ReviveFriend"><img src=".github/img/m-revive-friend.jpg" alt="Revive Friend Split. One button to get your friend back up." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_YoTeLlevo"><img src=".github/img/m-yo-te-llevo.jpg" alt="Yo Te Llevo Split. Leg wound? Get on my shoulder." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_LAST_HOSPITAL"><img src=".github/img/m-last-hospital.jpg" alt="Last Hospital Split. One story, told to both of you." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_TheodoreSplit"><img src=".github/img/m-theodore.jpg" alt="Theodore Split. Your son finally sees both of you." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_NPCBasesSplit"><img src=".github/img/m-npc-bases.jpg" alt="NPC Bases Split. The map keeps filling up as you travel." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_HydeCoSplit"><img src=".github/img/m-underground.jpg" alt="Knox Underground Split. Go down together. One mask each." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_TEXTURE_OPTIMIZER"><img src=".github/img/m-texture-optimizer.jpg" alt="Texture Optimizer. A car shows up and the screen doesn’t freeze." width="15%"></a>
+</p>
+
+<details>
+<summary><b>What each one does</b></summary>
+
+- [LX Split Aim](https://github.com/litoxperaloca/LX_SplitAim). Hit the one crawling at your feet again.
+- [LX Bandits Split-Screen Fix](https://github.com/litoxperaloca/LX_BanditsSplit). Bandits finally know there are two of you.
+- [LX Extraction Mode Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_Extraction_mode_Splitscreen_gamepad). Two go in. Two come out.
+- [LX A-Life Split-Screen Fix](https://github.com/litoxperaloca/LX_ALifeSplit). NPCs see both of you. And act on it.
+- [LX Coop Fixes](https://github.com/litoxperaloca/LX_CoopFixes). The one to install first.
+- [LX Heli Pack Split-Screen Fix](https://github.com/litoxperaloca/LX_HeliPackSplit). Player 2 gets to fly too.
+- [LX Joyride Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_SPLITSCREEN_JOYRIDE). One drives. The other shoots from the roof.
+- [LX Split-Screen Quick Build](https://github.com/litoxperaloca/LX_SPLITSCREEN_CONTEXTMENU_BUILDING). Build without opening the giant window.
+- [LX Split-Screen Welcome Package](https://github.com/litoxperaloca/LX_SPLITSCREEN_WELCOME_PACKAGE). Shotgun, machete and backpack from minute one.
+- [LX Split-Screen Skills Boost](https://github.com/litoxperaloca/LX_SPLITSCREEN_SKILLS_IMPROVE). Start fighting, not grinding.
+- [LX Revive Friend Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_ReviveFriend). One button to get your friend back up.
+- [LX Yo Te Llevo Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_YoTeLlevo). Leg wound? Get on my shoulder.
+- [LX Last Hospital Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_LAST_HOSPITAL). One story, told to both of you.
+- [LX Theodore Split-Screen Fix](https://github.com/litoxperaloca/LX_TheodoreSplit). Your son finally sees both of you.
+- [LX NPC Bases Split-Screen Fix](https://github.com/litoxperaloca/LX_NPCBasesSplit). The map keeps filling up as you travel.
+- [LX HydeCo Underground Split-Screen Fix](https://github.com/litoxperaloca/LX_HydeCoSplit). Go down together. One mask each.
+- [LX Split-Screen Texture Optimizer](https://github.com/litoxperaloca/LX_SPLITSCREEN_TEXTURE_OPTIMIZER). A car shows up and the screen doesn’t freeze.
+
+</details>
+
+Found a bug? [Tell me here](https://github.com/litoxperaloca/LX_NextGenNPCSplit/issues) and attach the end of your `console.txt` file.
+
+If these mods made your co-op run work, you can buy me a coffee.
+
+<a href="https://ko-fi.com/T2O829VMQJ"><img src=".github/img/b-cafe.en.svg" alt="Buy me a coffee"></a>
+
 ### License
 
-**CC0 1.0** — public domain. Do anything you want with it. NextGen NPC is not mine and is not included here.
+**CC0 1.0 Universal**, public domain. Do whatever you want with it: copy it, change it, put it in a modpack, publish it, sell it. No permission needed, no credit required (though it is always welcome). See [`LICENSE`](LICENSE).
 
----
+How it is built, for anyone reading the code: [in Spanish](README.es.md).
 
-## Español
-
-[NextGen NPC](https://steamcommunity.com/sharedfiles/filedetails/?id=3863417760) te da una compañera manejada por un modelo de lenguaje. Está hecho para una persona con mouse: el jugador 2 no existe para ella, y con mando no se la puede ni reclutar. Este mod arregla las dos cosas y la hace más liviana para PCs modestas.
-
-> **Primera versión.** Probada con el motor de Lua del juego, el código real de NextGen NPC y dos mandos simulados, fuera del juego. Si algo se ve mal en una partida, abrí un issue.
-
-### Qué hace
-
-- **Sabe que son dos.** Cualquiera le habla, la manda a acompañar y cubrir al otro, a llevarle algo, a curar o a que la curen. Cuando cocina, le sirve un plato a cada uno de los que están en el edificio o cerca.
-- **«Esta es mi casa» vale para cualquiera de los dos.** Toma la casa, el cuarto y el patio de quien lo dijo.
-- **No abandona al jugador 1 cuando muere el 2.**
-- **Una rueda propia.** Órdenes, dónde está, mensajes rápidos, hablarle, salud, pelea y sus ventanas. Con teclado la abre la coma; con mando está en su nombre, en la rueda de gestos (cruceta abajo), con el teclado en pantalla para hablarle.
-- **En el piso no está muerta.** Cae con 5 de salud y de ahí no baja. Con vendas, medicinas y descanso se levanta al llegar a 10, y se la puede cargar (al hombro con el mod [Yo Te Llevo](https://steamcommunity.com/sharedfiles/filedetails/?id=3862112484), a la rastra sin él).
-- **«Llevanos a la comisaría».** Va adelante por las calles hasta el lugar más cercano de once tipos, y espera si se quedan atrás. En un vehículo marca el camino con una flecha.
-- **La mitad del jugador 2 queda limpia.** Juntos, lo que dice sale solo para el jugador 1. Separados, cada uno ve lo suyo.
-- **Cada uno en su mitad.** Las ventanas, los avisos y los diálogos se abren del lado de quien los pidió. Todo entra en media pantalla de 1280 × 720.
-- **Mucho más liviana.** Cada tarea corre solo cuando hace falta. Su Lua pasó de 0,6–1,7 ms a 0,1 ms por cuadro, y desapareció un tirón de 50 ms al caminar al aire libre (i5-4440, medido fuera del juego).
-- **Los otros mods dejan de correr para ella en cada cuadro.** Para el juego es un jugador más. Gunworks sigue corriendo mientras tiene un arma de fuego en la mano.
-- **No se redistribuye nada de NextGen NPC.** Sus archivos se leen de tu copia instalada y se parchean en memoria. Si una actualización cambia un fragmento, ese parche se omite y se avisa en pantalla.
-
-### Requisitos
-
-ZombieBuddy, NextGen NPC Framework y un personaje, como NextGen NPC - Amy (enlaces en la tabla de arriba). Cargalo **después** de los tres; el `mod.info` ya lo declara. La primera vez, ZombieBuddy te pide aprobar el JAR de este mod. Es normal.
-
-El modelo de lenguaje es el que pongas en las opciones del propio NextGen NPC.
-
-### Instalación a mano
-
-1. Botón verde **Code** > **Download ZIP**, y descomprimilo.
-2. Copiá la carpeta `LX_NextGenNPCSplit` a tu carpeta de mods: `C:\Users\<vos>\Zomboid\mods\` en Windows, `~/Zomboid/mods/` en Linux. Tiene que quedar `...\mods\LX_NextGenNPCSplit\42\mod.info`.
-3. Activalo en **Mods**, en el menú principal.
-
-### Opciones
-
-Menú principal > Opciones > Mods > **LX NextGen NPC**
-
-- **Se une sin preguntar**, prendido de fábrica: espera adentro de su casa, deja la puerta sin llave cuando cayeron unos zombis y se une a quien entra. Apagado, sale a pelear y pregunta tu nombre y si puede ir con vos cuando murieron todos los zombis de su casa, como en el original.
-- **Empezar al lado de Amy**: en la lista de lugares para empezar aparece «Brandenburg, al lado de Amy», en una partida nueva o al volver con otro personaje. Cuando ya viaja con ustedes, un personaje nuevo también puede empezar «Junto a Amy».
-- **Quién la ve en pantalla**: juntos solo el jugador 1 (de fábrica), siempre los dos, o siempre solo el jugador 1.
-- **Cuando alguien muere y vuelve**: Amy sigue con ustedes, y el personaje nuevo es una persona amiga de quien murió (de fábrica), con un walkie-talkie en su canal. O la misma persona con otra cara, como en el original.
-- **Tecla de su rueda**: la coma, de fábrica. La tecla de chat del original (G) queda apagada salvo que marques su opción, porque choca con otros mods.
-- **Cae con 5 de salud y se levanta con 10**, prendido de fábrica. Apagado: las reglas del original.
-- **Su pistola**: recibe una pistola, dos cargadores y una caja de balas, con puntería 3 y recarga 3. La saca sola en apuros (de fábrica), solo si se lo piden, o no lleva.
-- **Mensajes rápidos para Amy**: 62 frases ya escritas, por tema (ayuda, el otro jugador, la base, equipo, comida, salud, vehículo y nafta, su pasado, lo que quiere ella). Están en su rueda, en el menú de su chat y con clic derecho.
-- **Amy tiene deseos propios**, prendido de fábrica: una cosa por vez que quiere para ella, sacada de su historia. La comenta, la busca cuando está tranquilo y confía más en ustedes cuando se cumple.
-- **Chat compacto**, de fábrica en pantalla partida: una franja angosta que muestra solo lo que se está diciendo y desaparece sola. Se abre desde su rueda para escribir; el historial, los ajustes y las órdenes rápidas están en su menú.
-- **Modo liviano**, apagado de fábrica: para PCs con poca memoria. No mantiene cargado su propio pedazo de mapa, no se carga el modelo de significado (90 MB menos) y mira alrededor la mitad de seguido. Vale desde la próxima vez que cargues una partida.
-- **Los otros mods no corren para ella en cada cuadro**, prendido de fábrica.
-- **Mods que igual corren para ella**: ids separados por comas, para un mod que tenga que actuar sobre ella en cada cuadro.
-
-### Límites
-
-- Con cuatro jugadores locales no funciona: su cuerpo usa el cuarto lugar.
-- Vestirla arrastrando ropa tuya, mover un horario ya anotado y ocultar el hogar en el mapa siguen siendo solo con mouse.
-- La vista en vivo necesita que haya una sola persona en la PC.
-- Cargada, no se la puede subir a un vehículo.
-- El plan, mirar la pantalla y revisar las mochilas necesitan un servidor local compatible con OpenAI que conteste a los nombres de modelo `bueno` y `profundo`. Nunca salen a un servidor de internet.
-
-### Licencia
-
-**CC0 1.0**: dominio público. Hacé lo que quieras. NextGen NPC no es mío y no está incluido acá.
-
----
-
-## Русский
-
-[NextGen NPC](https://steamcommunity.com/sharedfiles/filedetails/?id=3863417760) даёт вам спутницу, которой управляет языковая модель. Он сделан для одного человека с мышью: второй игрок для неё не существует, а с геймпадом её нельзя даже позвать с собой. Этот мод исправляет и то и другое и делает её легче для скромных ПК.
-
-> **Первая версия.** Проверена на движке Lua игры, с настоящим кодом NextGen NPC и двумя имитированными геймпадами, вне игры.
-
-- **Она знает, что вас двое.** Любой может говорить с ней, отправить её прикрывать другого, передать через неё вещь, лечить и лечиться. Приготовив еду, она подаёт порцию каждому в здании или рядом.
-- **«Это мой дом» работает для обоих игроков.**
-- **Она не бросает первого игрока, когда погибает второй.**
-- **Своё колесо:** приказы, где она, сообщения, здоровье, бой и окна. Запятая на клавиатуре, её имя в колесе жестов на геймпаде.
-- **Упала, но не умерла:** падает при 5 здоровья и встаёт при 10 от бинтов, лекарств и отдыха. Её можно нести.
-- **«Веди нас к полицейскому участку»:** идёт впереди по улицам и ждёт отставших.
-- **Каждому своя половина экрана.** Всё помещается в половину экрана 1280 × 720.
-- **Намного легче:** её Lua занимает 0,1 мс на кадр вместо 0,6–1,7 мс (i5-4440, измерено вне игры).
-- **Другие моды не выполняются для неё каждый кадр.**
-- **Ничего из NextGen NPC не распространяется:** файлы читаются из вашей копии и исправляются в памяти.
-
-**Требуется:** ZombieBuddy, NextGen NPC Framework и персонаж, например NextGen NPC - Amy. Загружайте **после** них. При первом запуске ZombieBuddy попросит одобрить JAR этого мода.
-
-**Настройки:** Настройки > Моды > LX NextGen NPC: лёгкий режим для ПК с небольшой памятью и фильтр других модов.
-
-**Ограничения:** не работает с четырьмя локальными игроками; часть действий доступна только с мыши.
-
-**Лицензия:** CC0 1.0, общественное достояние.
-
----
-
-## Desarrollo
-
-- `42/media/lua/client/LLMNPC_*.lua`: parches de texto sobre los archivos instalados del original (cargador común `LXNN_Patch`).
-- `LXNN_Core.lua`: quién es «el jugador» en cada momento. P1 es el primero vivo; los demás van en el estado como personas `pl1`, `pl2`.
-- `LXNN_Pad.lua`: teclado en pantalla, ventana de diálogo con mando y avisos por jugador.
-- `LXNN_Wheel.lua`: su rueda. Otro mod suma cosas con `LXNN.Wheel.add(pagina, funcion)`. Los iconos salen de [Lucide](https://lucide.dev) (licencia ISC, en `42/media/ui/LXNN`).
-- `LXNN_Fall.lua`: en el piso, curarla y cargarla. `LXNN_Join.lua`: se une al entrar. `LXNN_Arms.lua`: la pistola. `LXNN_Return.lua`: quién es el personaje nuevo cuando alguien muere.
-- `LXNN_Screen.lua`: qué ve cada jugador y las flechas. `LXNN_Lead.lua`: ir adelante. `LXNN_Mind.lua`: las preguntas a un modelo más grande.
-- `LXNN_Windows.lua`: estado, equipo, agenda, hogar y construcción con mando. Usa la lista de botones que el original arma en cada cuadro (`panel.hits`).
-- `LXNN_Serve.lua`: la ronda de platos.
-- `LXNN_Rhythm.lua`: el reloj único de sus tareas, lo que se recuerda y cada cuánto se escribe el estado para el cerebro.
-- `LXNN_Options.lua`: la página de opciones. Sus valores pasan al jar antes de que arranque el cerebro.
-- `java-src`: `LxBrain` le enseña al cerebro a tratar con P2 y P3; `PersonSwap` cambia el jugador 1 fijo del cuerpo por `LXAmy.players()`; `Slow`, `Sight`, `LxProps`, `LxRecipes` y `Fast` recuerdan o abaratan lo pesado; `Guests` decide qué funciones de otros mods corren cuando un evento es de ella; `Light` es el modo liviano; `LxDown` son las reglas de la caída; `LXGuide` busca lugares y caminos en los planos del mapa; `LXAsk` pregunta a otros modelos sin frenar el juego; `Hidden` oculta sus frases por jugador; `Typing` deja andar el mando de uno mientras otro escribe; `Meter` mide, si se lo pide.
-
-Con un archivo `Zomboid/Lua/LXNN_medir.txt` el mod anota en `console.txt`, cada 30 segundos, cuánto cuesta cada parte. Los textos salen de `textos.json`. Las pruebas y el armado del jar viven fuera de este repositorio, en la carpeta de trabajo de los mods LX.
+<p align="center"><sub>Mods made by <a href="https://github.com/litoxperaloca">litoxperaloca</a>, not affiliated with The Indie Stone. Project Zomboid is theirs, and each original mod belongs to its author.</sub></p>
