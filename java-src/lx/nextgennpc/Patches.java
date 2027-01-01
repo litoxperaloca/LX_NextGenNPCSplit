@@ -121,6 +121,23 @@ public final class Patches {
         public static boolean enter(@Patch.This Object self, @Patch.Argument(0) int num) { return Hidden.skip(self, num); }
     }
 
+    // ---- el mando de uno mientras otro escribe (ver Typing)
+
+    @Patch(className = "zombie.characters.IsoPlayer", methodName = "updateUseKey")
+    public static class UseWhileOtherTypes {
+        @Patch.OnEnter
+        public static void enter(@Patch.This Object self, @Patch.Local("lxnnBox") Object box) { box = Typing.hide((IsoPlayer) self); }
+
+        @Patch.OnExit(onThrowable = Throwable.class)
+        public static void exit(@Patch.Local("lxnnBox") Object box) { Typing.back(box); }
+    }
+
+    @Patch(className = "zombie.ui.UIManager", methodName = "handleZoomKeys")
+    public static class ZoomWhileOtherTypes {
+        @Patch.OnExit
+        public static void exit() { Typing.zoom(); }
+    }
+
     // ---- el cuerpo: cubrir y entregar (ver LxBody)
 
     @Patch(className = "llmnpc.NpcBody", methodName = "zombieOnPlayer")

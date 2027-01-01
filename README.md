@@ -4,7 +4,7 @@
 
 ![LX NextGen NPC Split-Screen + Gamepad](42/poster.png)
 
-`Project Zomboid B42.21+` · `v0.7.0` · `CC0`
+`Project Zomboid B42.21+` · `v0.7.1` · `CC0`
 
 [English](#english) · [Español](#español) · [Русский](#русский)
 
@@ -181,6 +181,6 @@ Menú principal > Opciones > Mods > **LX NextGen NPC**
 - `LXNN_Serve.lua`: la ronda de platos.
 - `LXNN_Rhythm.lua`: el reloj único de sus tareas, lo que se recuerda y cada cuánto se escribe el estado para el cerebro.
 - `LXNN_Options.lua`: la página de opciones. Sus valores pasan al jar antes de que arranque el cerebro.
-- `java-src`: `LxBrain` le enseña al cerebro a tratar con P2 y P3; `PersonSwap` cambia el jugador 1 fijo del cuerpo por `LXAmy.players()`; `Slow`, `Sight`, `LxProps`, `LxRecipes` y `Fast` recuerdan o abaratan lo pesado; `Guests` decide qué funciones de otros mods corren cuando un evento es de ella; `Light` es el modo liviano; `LxDown` son las reglas de la caída; `LXGuide` busca lugares y caminos en los planos del mapa; `LXAsk` pregunta a otros modelos sin frenar el juego; `Hidden` oculta sus frases por jugador; `Meter` mide, si se lo pide.
+- `java-src`: `LxBrain` le enseña al cerebro a tratar con P2 y P3; `PersonSwap` cambia el jugador 1 fijo del cuerpo por `LXAmy.players()`; `Slow`, `Sight`, `LxProps`, `LxRecipes` y `Fast` recuerdan o abaratan lo pesado; `Guests` decide qué funciones de otros mods corren cuando un evento es de ella; `Light` es el modo liviano; `LxDown` son las reglas de la caída; `LXGuide` busca lugares y caminos en los planos del mapa; `LXAsk` pregunta a otros modelos sin frenar el juego; `Hidden` oculta sus frases por jugador; `Typing` deja andar el mando de uno mientras otro escribe; `Meter` mide, si se lo pide.
 
 Con un archivo `Zomboid/Lua/LXNN_medir.txt` el mod anota en `console.txt`, cada 30 segundos, cuánto cuesta cada parte. Los textos salen de `textos.json`. Las pruebas y el armado del jar viven fuera de este repositorio, en la carpeta de trabajo de los mods LX.

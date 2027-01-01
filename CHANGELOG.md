@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.7.1 (2026-12-31)
+
+- El jugador con mando ya no pierde botones mientras otro escribe. Con cualquier caja de texto activa, el juego deja de atender para todos el botón de interactuar (puertas, ventanas, cercos, cortinas) y el zoom. Ahora eso vale solo para quien juega con teclado.
+- Las clases del juego que toca la parte Java se cargan antes de aplicar los cambios. Si una se cargaba mientras se rehacía otra, su cambio se perdía sin aviso.
+
 ## 0.7.0 (2026-12-31)
 
 Visto en una partida de a dos.
