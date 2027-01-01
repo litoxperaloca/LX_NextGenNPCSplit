@@ -31,7 +31,8 @@ return LXNN.LoadPatched("media/lua/client/LLMNPC_Bridge.lua", {
     -- ---- lo que hace
     { id = "seguir",
       find = [[function commands.follow() local me = LLMNPC_Base.player(); if me and not staysPut() then npc:followCharacter(me) end end]],
-      repl = [[function commands.follow(words) if not staysPut() then LXNN.follow(npc, words) end end]] },
+      repl = [[function commands.follow(words) if not staysPut() then LXNN.follow(npc, words) end end
+function commands.lead(words) if not staysPut() then LXNN.Lead.order(words) end end]] },
     { id = "curar",
       find = [[npc:treat(words[1] == "player" and LLMNPC_Base.player() or npc)]],
       repl = [[npc:treat(LXNN.who(words[1]) or npc)]] },
@@ -81,7 +82,7 @@ return LXNN.LoadPatched("media/lua/client/LLMNPC_Bridge.lua", {
     { id = "lugares_estado", group = "lugares", find = [[    local recruitedLine, storyLine, phaseLine, gestureLine = LLMNPC_Story.state()]],
       repl = "    LXNN.addPlaces(out, npc)\n    local recruitedLine, storyLine, phaseLine, gestureLine = LLMNPC_Story.state()" },
     { id = "patio", group = "patio", find = [[LLMNPC_Home and LLMNPC_Home.yardState(player) or ""]], repl = [[LLMNPC_Home and LXNN.yardState(player) or ""]] },
-    { id = "patio_hablar", group = "patio", find = "local function sendChat(text)\n", repl = "local function sendChat(text)\n    LXNN.askYard()\n" },
+    { id = "patio_hablar", group = "patio", find = "local function sendChat(text)\n", repl = "local function sendChat(text)\n    LXNN.spoke()\n" },
     { id = "lento_paquete", find = [[LLMNPC_Packs and LLMNPC_Packs.factsHex() or ""]], repl = [[LLMNPC_Packs and LXNN.slow(5000, "paquete", LLMNPC_Packs.factsHex) or ""]] },
     { id = "lento_visto", find = [[LLMNPC_Watch and LLMNPC_Watch.stateHex() or ""]],
       repl = [[LLMNPC_Watch and LXNN.memo("visto", LXNN.notesMark(LLMNPC_Watch.notes), LLMNPC_Watch.stateHex) or ""]] },

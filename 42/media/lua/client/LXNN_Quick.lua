@@ -1,9 +1,8 @@
 --[[
     LX_NextGenNPCSplit - mensajes ya escritos para Amy, por tema.
 
-    Cada uno se manda como si lo hubiera escrito ese jugador: ella contesta y decide igual que siempre. Estan en la rueda
-    de gestos (bajo su nombre), en el menu de su chat, con clic derecho sobre ella y con una tecla (coma, se cambia en
-    las opciones). Los textos son UI_LXNN_t_<tema> y UI_LXNN_q_<mensaje>, en textos.json.
+    Cada uno se manda como si lo hubiera escrito ese jugador: ella contesta y decide igual que siempre. Estan en su rueda
+    (LXNN_Wheel), en el menu de su chat y con clic derecho sobre ella. Los textos son UI_LXNN_t_<tema> y UI_LXNN_q_<mensaje>, en textos.json.
 ]]
 require "LXNN_Core"
 
@@ -69,12 +68,7 @@ function LXNN.openQuick(num, x, y)
     local context = LXNN.as(num, LXNN.menuAt, x or left + w / 2, y or top + h / 2)
     if not context then return nil end
     LXNN.fillQuick(context, num)
-    if LXNN.hasPad(num) and not x then
-        context:setX(left + (w - context:getWidth()) / 2)
-        context:setY(top + (h - context:getHeight()) / 2)
-        context.mouseOver = 1
-        setJoypadFocus(num, context)
-    end
+    if not x then LXNN.centerMenu(num, context) end
     return context
 end
 
@@ -82,7 +76,3 @@ LLMNPC_ChatMenu.add("lxnn_quick", function(context, player)
     if not LLMNPC_Story.recruited() then return end
     LXNN.fillQuick(submenu(context, getText("UI_LXNN_quick")), player:getPlayerNum())
 end, 5)
-
-Events.OnKeyPressed.Add(function(key)
-    if key ~= 0 and key == LXNN.quickKey and not isGamePaused() then LXNN.openQuick(0, getMouseX(), getMouseY()) end
-end)

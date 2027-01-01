@@ -36,3 +36,50 @@ function LXNN.nextDoor(site, x, y)
     end
     return false
 end
+
+-- =====================================================================
+-- Volver al lado de Amy
+-- =====================================================================
+
+local BESIDE = "LXNNAmy"
+
+-- Donde esta ahora, si ya viaja con ustedes: su cuerpo, o donde quedo esperando.
+function LXNN.whereAmy()
+    local Link, Story = LLMNPC_Link, LLMNPC_Story
+    if not Link or not Story or not Link.saved or not Story.recruited() then return nil end
+    local npc, record = Link.npc(), Link.saved()
+    if npc and not npc:isDead() and npc:getCurrentSquare() then return npc:getX(), npc:getY(), npc:getZ() end
+    if record.forename and record.x then return record.x, record.y, record.z end
+    return nil
+end
+
+-- El personaje que llega recien eligio aparecer con ella: que no se mueva de donde esta.
+function LXNN.cameBeside()
+    local screen = CoopMapSpawnSelect and CoopMapSpawnSelect.instance
+    return screen ~= nil and screen.selectedRegion ~= nil and screen.selectedRegion.key == BESIDE
+end
+
+-- El juego ofrece "Con el jugador 1", "Con el jugador 2"... En la misma lista, primero, "Junto a Amy".
+local function addBeside(screen)
+    local x, y, z = LXNN.whereAmy()
+    if not x then return end
+    local name = getText("UI_LXNN_start_beside", LLMNPC_Link.name())
+    local region = { name = name, key = BESIDE, points = { unemployed = { { posX = x, posY = y, posZ = z } } } }
+    local items = screen.listbox.items
+    screen.listbox:addItem(name, { name = name, region = region, dir = "", desc = getText("UI_LXNN_start_beside_tip"), worldimage = nil })
+    table.insert(items, 1, table.remove(items))
+    for i, item in ipairs(items) do item.itemindex = i end
+    screen.listbox.selected = 1
+end
+
+local function watchScreen()
+    if not CoopMapSpawnSelect or CoopMapSpawnSelect.lxnnBeside then return end
+    CoopMapSpawnSelect.lxnnBeside = true
+    local fillList, hasChoices = CoopMapSpawnSelect.fillList, CoopMapSpawnSelect.hasChoices
+    function CoopMapSpawnSelect:fillList()
+        fillList(self)
+        addBeside(self)
+    end
+    function CoopMapSpawnSelect:hasChoices() return LXNN.whereAmy() ~= nil or hasChoices(self) end
+end
+Events.OnGameStart.Add(watchScreen)

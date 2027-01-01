@@ -2,6 +2,7 @@
 require "LXNN_Core"
 require "LXNN_Join"
 require "LXNN_Start"
+require "LXNN_Map"
 
 return LXNN.LoadPatched("media/lua/client/LLMNPC_Story.lua", {
     { id = "con_quien", find = "function Story.him()\n    return LLMNPC_Base.player()", repl = "function Story.him()\n    return LXNN.storyPlayer(her(), L.saved())" },
@@ -14,8 +15,12 @@ return LXNN.LoadPatched("media/lua/client/LLMNPC_Story.lua", {
     { id = "vuelve_uno",
       find = "    if not Story.recruited() then return end\n    local spot = BrainLink",
       repl = "    if not Story.recruited() then return end\n"
-          .. "    if her() and LXNN.otherAlive(player) then record.calledName, record.greet = nil, true return end\n    local spot = BrainLink" },
+          .. "    if her() and (LXNN.otherAlive(player) or LXNN.cameBeside()) then record.calledName, record.greet = nil, true return end\n    local spot = BrainLink" },
     { id = "nombre", find = "    record.calledName = name\n", repl = "    LXNN.callHim(record, name)\n" },
+    -- El original crea el mapa del mundo para marcar la casa y lo deja "visible" sin mostrarlo: mientras tanto el juego no
+    -- abre ningun menu de clic derecho, hasta que alguien abre y cierra el mapa de verdad.
+    { id = "mapa_oculto", find = "            ISWorldMap_instance:initDataAndStyle()\n        end\n",
+      repl = "            ISWorldMap_instance:initDataAndStyle()\n            LXNN.hideMap(ISWorldMap_instance, Story.him())\n        end\n" },
     { id = "aviso_teclas",
       find = [[local keys = LLMNPC_Chat and LLMNPC_Chat.openKeys and LLMNPC_Chat.openKeys() or {}]],
       repl = [[local keys = LXNN.talkKeys() or LLMNPC_Chat and LLMNPC_Chat.openKeys and LLMNPC_Chat.openKeys() or {}]] },
@@ -28,7 +33,14 @@ return LXNN.LoadPatched("media/lua/client/LLMNPC_Story.lua", {
     { id = "se_une", group = "se_une",
       find = "local function trappedTick(record, player)\n    local p = record.phase or \"trapped\"\n",
       repl = "local function trappedTick(record, player)\n    local p = record.phase or \"trapped\"\n"
-          .. "    if LXNN.joinsAlone(p, her(), player) then LXNN.joinNow(record, p, her(), player) return end\n" },
+          .. "    local lxWith = LXNN.joinsWith(p, her(), player)\n    if lxWith then LXNN.joinNow(record, p, her(), lxWith) return end\n" },
+    { id = "espera_adentro", group = "se_une",
+      find = "local function comeOut(kind)\n    local record = L.saved()\n    local player = Story.him()\n",
+      repl = "local function comeOut(kind)\n    local record = L.saved()\n    local player = Story.him()\n"
+          .. "    if LXNN.waitsInside(record, her(), player) then return end\n" },
+    { id = "aviso_entrar", group = "se_une",
+      find = [[LLMNPC_T("Kill the zombies round the house and the survivor will come out to fight beside you."),]],
+      repl = [[LXNN.calledHint() or LLMNPC_T("Kill the zombies round the house and the survivor will come out to fight beside you."),]] },
     { id = "protegida", group = "se_une",
       find = [[if her() and her():noDown() then her():setNoDown(false) end]],
       repl = [[if her() then LXNN.afterRescue(record, her(), player, eventAlive) end]] },

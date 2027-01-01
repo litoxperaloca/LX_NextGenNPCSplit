@@ -37,9 +37,32 @@ public final class LxBrain {
                 "take that thing a player carries (\"target\" is who has it, P1 or P2) into your own things");
             step("cook", null, null, null, "you put it in, wait by it and take it out when done.",
                 "you put it in, wait by it, take it out when done and then serve a portion to every player in the building or close by, by yourself.");
+            Contract.MODULES.put("lead", new Contract.ModuleSpec("lead", LEAD, "", false, null, true, null, false));
         } catch (Throwable t) {
             log("Amy no aprende a tratar con dos jugadores: " + t);
         }
+    }
+
+    private static final String LEAD = "{{\"module\": \"lead\", \"params\": {{\"place\": \"police\"}}}}  go ahead and show the players the way, on foot, to the nearest "
+        + "place of that kind: guns (gun store, armory), police, gas (gas station), pharmacy, medical (clinic, hospital), food (grocery store), tools (hardware store), "
+        + "mechanic, clothes, books, fire (fire station) or home. You do know the way, and you wait for them when they fall behind. For \"take us to\", \"lead the way\", "
+        + "\"where is the nearest ...\" once they say they want to go";
+
+    /** Lo que sabe hacer el cuerpo, con guiar. */
+    public static java.util.Set<String> withLead(java.util.Set<String> can) {
+        if (can == null || can.contains("lead")) return can;
+        java.util.Set<String> out = new java.util.HashSet<>(can);
+        out.add("lead");
+        return out;
+    }
+
+    /** El original no conoce ese paso y lo da por fallado: aca se manda la orden, y sigue hasta que llegue otra. */
+    public static void lead(Object owner) {
+        NativeBody body = (NativeBody) owner;
+        if (body.call == null || call == null || !"lead".equals(call.module)) return;
+        String place = String.valueOf(call.params.getOrDefault("place", "")).replaceAll("[^A-Za-z_]", "");
+        body.status = new Body.ModuleStatus("running");
+        body.callToken = body.send("lead " + (place.isEmpty() ? "-" : place));
     }
 
     /** Cambia un paso: a quien puede apuntar, a quien va si no se dice, y su texto (entero, o un pedazo por otro). */
@@ -73,6 +96,7 @@ public final class LxBrain {
     public static void extras(Object raw, Object[] result) {
         if (result == null || !(result[0] instanceof Contract.Step step) || !(raw instanceof Map<?, ?> map)) return;
         if (!(map.get("params") instanceof Map<?, ?> params)) return;
+        if (step.module.equals("lead") && params.get("place") instanceof String place) step.params.put("place", place.toLowerCase(java.util.Locale.ROOT));
         String name = step.module.equals("follow") ? "cover" : step.module.equals("give") ? "everyone" : null;
         if (name != null && (Boolean.TRUE.equals(params.get(name)) || "true".equals(params.get(name)))) step.params.put(name, Boolean.TRUE);
     }

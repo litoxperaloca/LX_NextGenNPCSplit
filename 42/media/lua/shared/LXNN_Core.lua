@@ -233,6 +233,13 @@ function LXNN.watchHanding(npc)
     if getTimestampMs() - idleSince > 1000 then LXAmy.handTo(-1) end
 end
 
+-- Alguien le hablo.
+function LXNN.spoke()
+    LXNN.lastAsker = LXNN.num()
+    LXNN.askYard()
+    if LXNN.downAnswer then LXNN.downAnswer() end
+end
+
 -- Cualquier orden que la mueva o la ocupe corta la ronda de platos y, salvo seguir, deja de cubrir.
 local QUIET = { say = true, bubble = true, face = true, felt = true, emote = true, shout = true, mark = true, priority = true,
     rules = true, holdback = true, routine = true, join = true, spawn = true, wake = true }
@@ -241,6 +248,7 @@ function LXNN.ordered(name)
     if QUIET[name] then return end
     LXNN.wantState()
     if LXNN.Serve then LXNN.Serve.cancel() end
+    if LXNN.Lead then LXNN.Lead.ordered(name) end
     if LXAmy and not KEEPS_COVER[name] then LXAmy.stopCovering() end
 end
 

@@ -1,5 +1,22 @@
 # Cambios
 
+## 0.7.0 (2026-12-31)
+
+Visto en una partida de a dos.
+
+- El clic derecho del mundo vuelve a andar. Al marcar la casa de Amy, el original crea el mapa y lo deja «visible» sin mostrarlo, y el juego no abre menús de clic derecho hasta que alguien abre y cierra el mapa.
+- Amy en el piso: cae con 5 de salud y de ahí no baja; no se la da por perdida aunque quede sola. Cada herida vendada y cada medicina le suben la salud, con todo vendado se repone en una hora del juego, y con 10 se para sola, sin el tope de 50 del original. Una partida en la que ya se la había dado por perdida la encuentra en el piso, donde cayó.
+- Se la puede cargar. Con el mod Yo Te Llevo activo, al hombro con sus animaciones; sin él, a la rastra. Apuntar la baja.
+- Espera adentro de su casa. Después de los primeros zombis deja la puerta sin llave y se une cuando alguien entra, en vez de salir a pelear.
+- Al crear otro personaje en la misma partida, la lista de lugares ofrece «Junto a Amy».
+- Rueda propia, con 57 iconos: órdenes, guía, dónde está, mensajes, hablar, pensar, salud, pelea, ventanas y el menú entero. Se abre con la coma, o desde su nombre en la rueda de gestos. La tecla G del original queda libre; una opción la devuelve.
+- «¿Dónde está?»: una flecha hacia ella durante diez segundos, con la distancia, el rumbo y el piso.
+- Juntos, lo que dice y los avisos salen solo en la pantalla del jugador 1. Separados, cada uno ve lo suyo. Una opción lo cambia.
+- Lleva una pistola con dos cargadores y una caja de balas, y tiene puntería 3 y recarga 3. La saca sola con cuatro zombis encima o malherida, y después vuelve a lo que tenía. Una opción lo cambia.
+- «Llevanos a la comisaría»: va adelante hasta el lugar más cercano de once tipos, por las calles, y espera a los que se quedan atrás. En un vehículo guía con una flecha. También sabe decir qué hay cerca y hacia dónde.
+- Con un puente local que tenga más de un modelo, tres cosas piensan con uno más grande: un plan de qué hacer, lo que se ve en la pantalla de quien pregunta y qué dejar de las mochilas.
+- Rendimiento: caída, su estado se arma cada 1,5 s en vez de 0,4, y los zombis se le sacan de encima cuatro veces por segundo en vez de en cada cuadro. Siguiendo a alguien, su zona de mapa propia se prende diez casillas más tarde: cada vez que se prendía, el juego se frenaba un instante.
+
 ## 0.6.0 (2026-12-31)
 
 - Amy se une apenas sale de su casa, sin preguntar, al jugador que la rescata. El original pregunta recién con toda la horda muerta y cuatro segundos de calma: si eso no llegaba, quedaba sin unirse y sin menú. Mientras dura esa pelea sigue protegida, y después llega la recompensa del original. Opciones > Mods > LX NextGen NPC lo apaga.

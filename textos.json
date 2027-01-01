@@ -5,9 +5,9 @@
     "RU": "Крестовина вниз"
   },
   "UI_LXNN_notice_more": {
-    "EN": "Her orders and her menu are in the gesture wheel, under her name.",
-    "ES": "Sus órdenes y su menú están en la rueda de gestos, en su nombre.",
-    "RU": "Её приказы и меню находятся в колесе жестов, под её именем."
+    "EN": "Everything about her is in her wheel: orders, health, where she is, her windows.",
+    "ES": "Todo lo de ella está en su rueda: órdenes, salud, dónde está y sus ventanas.",
+    "RU": "Всё о ней в её колесе: приказы, здоровье, где она и её окна."
   },
   "UI_LXNN_write_other": {
     "EN": "Y: another name",
@@ -535,9 +535,9 @@
     "RU": "Она присоединяется без вопросов"
   },
   "UI_LXNN_joins_tip": {
-    "EN": "She goes with you as soon as she comes out of her house, and her menu and orders work from then on. Off, she asks your name and whether she may come, once every zombie at her house is dead.",
-    "ES": "Va con vos apenas sale de su casa, y desde ahí tenés su menú y sus órdenes. Desactivado, pregunta tu nombre y si puede ir con vos cuando murieron todos los zombis de su casa.",
-    "RU": "Она идёт с вами, как только выходит из своего дома, и с этого момента доступны её меню и приказы. Выключено — она спросит ваше имя и можно ли ей пойти с вами, когда все зомби у её дома мертвы."
+    "EN": "She waits inside her house and joins when you come in, without the question. Off: the original, which comes out to fight and then asks for your name and whether she may come.",
+    "ES": "Espera adentro de su casa y se une cuando entrás, sin la pregunta. Apagado: el original, que sale a pelear y después pregunta tu nombre y si puede ir con vos.",
+    "RU": "Ждёт в доме и присоединяется, когда вы входите, без вопроса. Выключено: как в оригинале."
   },
   "UI_LXNN_wishes": {
     "EN": "Amy has wishes of her own",
@@ -548,16 +548,6 @@
     "EN": "One thing at a time that she wants for herself, out of her story. She brings it up, looks for it when it is quiet, and trusts you more when it comes true.",
     "ES": "Una cosa por vez que quiere para ella, sacada de su historia. La comenta, la busca cuando está tranquilo y confía más en ustedes cuando se cumple.",
     "RU": "По одному желанию за раз, из её истории. Она говорит о нём, ищет, когда спокойно, и больше доверяет вам, когда оно сбывается."
-  },
-  "UI_LXNN_quick_key": {
-    "EN": "Quick messages to Amy",
-    "ES": "Mensajes rápidos para Amy",
-    "RU": "Быстрые сообщения для Amy"
-  },
-  "UI_LXNN_quick_key_tip": {
-    "EN": "Opens the list of messages next to the mouse. With a controller it is in the gesture wheel, under her name.",
-    "ES": "Abre la lista de mensajes junto al mouse. Con mando está en la rueda de gestos, en su nombre.",
-    "RU": "Открывает список сообщений у курсора. С геймпадом он в колесе жестов, под её именем."
   },
   "UI_LXNN_chat": {
     "EN": "Compact chat",
@@ -618,5 +608,485 @@
     "EN": "Mod ids separated by commas, for a mod that must act on her every frame.",
     "ES": "Ids de mods separados por comas, para un mod que tenga que actuar sobre ella en cada cuadro.",
     "RU": "Идентификаторы модов через запятую — для мода, который должен действовать на неё каждый кадр."
+  },
+  "UI_LXNN_come_in": {
+    "EN": "The door is unlocked! Get in here, I am not going out there!",
+    "ES": "¡La puerta está sin llave! ¡Entrá, yo ahí afuera no salgo!",
+    "RU": "Дверь открыта! Заходите, я туда не выйду!"
+  },
+  "UI_LXNN_called_hint": {
+    "EN": "Clear a few of the dead and the survivor will unlock the door. Go in: she joins you when you enter.",
+    "ES": "Sacá del medio a algunos zombis y la sobreviviente le quita la llave a la puerta. Entrá: se une a vos cuando estás adentro.",
+    "RU": "Убейте нескольких зомби, и выжившая отопрёт дверь. Войдите: она присоединится, когда вы будете внутри."
+  },
+  "UI_LXNN_start_beside": {
+    "EN": "Beside %1",
+    "ES": "Junto a %1",
+    "RU": "Рядом с %1"
+  },
+  "UI_LXNN_start_beside_tip": {
+    "EN": "Your new character appears where she is now, and she stays there.",
+    "ES": "Tu personaje nuevo aparece donde está ella ahora, y ella no se mueve de ahí.",
+    "RU": "Новый персонаж появится там, где она сейчас, и она останется на месте."
+  },
+  "UI_LXNN_fell": {
+    "EN": "%1 is down. She will not die: bandage her, give her medicine or carry her.",
+    "ES": "%1 cayó. No se muere: vendala, dale medicinas o cargala.",
+    "RU": "%1 упала. Она не умрёт: перевяжите её, дайте лекарства или унесите."
+  },
+  "UI_LXNN_no_medicine": {
+    "EN": "You have no medicine she can take (painkillers, antibiotics, beta blockers, vitamins, alcohol wipes).",
+    "ES": "No tenés medicinas que le sirvan (calmantes, antibióticos, betabloqueantes, vitaminas, toallitas con alcohol).",
+    "RU": "Нет подходящих лекарств (обезболивающие, антибиотики, бета-блокаторы, витамины, спиртовые салфетки)."
+  },
+  "UI_LXNN_carrying": {
+    "EN": "You are carrying %1. Aim to put her down.",
+    "ES": "Llevás a %1. Apuntá para bajarla.",
+    "RU": "Вы несёте %1. Прицельтесь, чтобы опустить её."
+  },
+  "UI_LXNN_carry": {
+    "EN": "Carry %1",
+    "ES": "Cargar a %1",
+    "RU": "Нести %1"
+  },
+  "UI_LXNN_drop": {
+    "EN": "Put %1 down",
+    "ES": "Bajar a %1",
+    "RU": "Опустить %1"
+  },
+  "UI_LXNN_medicine": {
+    "EN": "Give her medicine (health %1, she gets up at 10)",
+    "ES": "Darle medicinas (salud %1, se levanta con 10)",
+    "RU": "Дать лекарства (здоровье %1, встанет при 10)"
+  },
+  "UI_LXNN_w_treat": {
+    "EN": "Bandage her and help her up (%1 open wounds)",
+    "ES": "Vendarla y ayudarla a pararse (%1 heridas abiertas)",
+    "RU": "Перевязать и помочь встать (открытых ран: %1)"
+  },
+  "UI_LXNN_weak_1": {
+    "EN": "Help... me up...",
+    "ES": "Ayudame... a pararme...",
+    "RU": "Помогите... встать..."
+  },
+  "UI_LXNN_weak_2": {
+    "EN": "I can't... feel my legs.",
+    "ES": "No siento... las piernas.",
+    "RU": "Не чувствую... ног."
+  },
+  "UI_LXNN_weak_3": {
+    "EN": "Bandage it... please.",
+    "ES": "Vendame... por favor.",
+    "RU": "Перевяжите... пожалуйста."
+  },
+  "UI_LXNN_weak_4": {
+    "EN": "Don't leave me here...",
+    "ES": "No me dejen acá...",
+    "RU": "Не бросайте меня здесь..."
+  },
+  "UI_LXNN_weak_5": {
+    "EN": "Everything's... spinning.",
+    "ES": "Me da... todo vueltas.",
+    "RU": "Всё... кружится."
+  },
+  "UI_LXNN_weak_6": {
+    "EN": "I hear you... I just can't get up.",
+    "ES": "Te escucho... pero no me puedo parar.",
+    "RU": "Слышу... просто не могу встать."
+  },
+  "UI_LXNN_where_at": {
+    "EN": "%1: %2 steps %3",
+    "ES": "%1: a %2 pasos, %3",
+    "RU": "%1: %2 шагов, %3"
+  },
+  "UI_LXNN_wind_n": {
+    "EN": "north",
+    "ES": "al norte",
+    "RU": "на север"
+  },
+  "UI_LXNN_wind_ne": {
+    "EN": "northeast",
+    "ES": "al noreste",
+    "RU": "на северо-восток"
+  },
+  "UI_LXNN_wind_e": {
+    "EN": "east",
+    "ES": "al este",
+    "RU": "на восток"
+  },
+  "UI_LXNN_wind_se": {
+    "EN": "southeast",
+    "ES": "al sureste",
+    "RU": "на юго-восток"
+  },
+  "UI_LXNN_wind_s": {
+    "EN": "south",
+    "ES": "al sur",
+    "RU": "на юг"
+  },
+  "UI_LXNN_wind_sw": {
+    "EN": "southwest",
+    "ES": "al suroeste",
+    "RU": "на юго-запад"
+  },
+  "UI_LXNN_wind_w": {
+    "EN": "west",
+    "ES": "al oeste",
+    "RU": "на запад"
+  },
+  "UI_LXNN_wind_nw": {
+    "EN": "northwest",
+    "ES": "al noroeste",
+    "RU": "на северо-запад"
+  },
+  "UI_LXNN_upstairs": {
+    "EN": "upstairs",
+    "ES": "en un piso de arriba",
+    "RU": "этажом выше"
+  },
+  "UI_LXNN_downstairs": {
+    "EN": "downstairs",
+    "ES": "en un piso de abajo",
+    "RU": "этажом ниже"
+  },
+  "UI_LXNN_p_guns": {
+    "EN": "The armory",
+    "ES": "La armería",
+    "RU": "Оружейный магазин"
+  },
+  "UI_LXNN_lead_say_guns": {
+    "EN": "Lead us to the nearest gun store",
+    "ES": "Llevanos a la armería más cercana",
+    "RU": "Веди нас к ближайшему оружейному"
+  },
+  "UI_LXNN_p_police": {
+    "EN": "The police station",
+    "ES": "La comisaría",
+    "RU": "Полицейский участок"
+  },
+  "UI_LXNN_lead_say_police": {
+    "EN": "Lead us to the nearest police station",
+    "ES": "Llevanos a la comisaría más cercana",
+    "RU": "Веди нас к ближайшему полицейскому участку"
+  },
+  "UI_LXNN_p_gas": {
+    "EN": "The gas station",
+    "ES": "La gasolinera",
+    "RU": "Заправка"
+  },
+  "UI_LXNN_lead_say_gas": {
+    "EN": "Lead us to the nearest gas station",
+    "ES": "Llevanos a la gasolinera más cercana",
+    "RU": "Веди нас к ближайшей заправке"
+  },
+  "UI_LXNN_p_pharmacy": {
+    "EN": "The pharmacy",
+    "ES": "La farmacia",
+    "RU": "Аптека"
+  },
+  "UI_LXNN_lead_say_pharmacy": {
+    "EN": "Lead us to the nearest pharmacy",
+    "ES": "Llevanos a la farmacia más cercana",
+    "RU": "Веди нас к ближайшей аптеке"
+  },
+  "UI_LXNN_p_medical": {
+    "EN": "The clinic",
+    "ES": "La clínica",
+    "RU": "Клиника"
+  },
+  "UI_LXNN_lead_say_medical": {
+    "EN": "Lead us to the nearest clinic",
+    "ES": "Llevanos a la clínica más cercana",
+    "RU": "Веди нас к ближайшей клинике"
+  },
+  "UI_LXNN_p_food": {
+    "EN": "The grocery store",
+    "ES": "El almacén",
+    "RU": "Продуктовый магазин"
+  },
+  "UI_LXNN_lead_say_food": {
+    "EN": "Lead us to the nearest grocery store",
+    "ES": "Llevanos al almacén más cercano",
+    "RU": "Веди нас к ближайшему продуктовому"
+  },
+  "UI_LXNN_p_tools": {
+    "EN": "The hardware store",
+    "ES": "La ferretería",
+    "RU": "Хозяйственный магазин"
+  },
+  "UI_LXNN_lead_say_tools": {
+    "EN": "Lead us to the nearest hardware store",
+    "ES": "Llevanos a la ferretería más cercana",
+    "RU": "Веди нас к ближайшему хозяйственному"
+  },
+  "UI_LXNN_p_mechanic": {
+    "EN": "The garage",
+    "ES": "El taller mecánico",
+    "RU": "Автомастерская"
+  },
+  "UI_LXNN_lead_say_mechanic": {
+    "EN": "Lead us to the nearest garage",
+    "ES": "Llevanos al taller mecánico más cercano",
+    "RU": "Веди нас к ближайшей автомастерской"
+  },
+  "UI_LXNN_p_clothes": {
+    "EN": "The clothes store",
+    "ES": "La tienda de ropa",
+    "RU": "Магазин одежды"
+  },
+  "UI_LXNN_lead_say_clothes": {
+    "EN": "Lead us to the nearest clothes store",
+    "ES": "Llevanos a la tienda de ropa más cercana",
+    "RU": "Веди нас к ближайшему магазину одежды"
+  },
+  "UI_LXNN_p_books": {
+    "EN": "The library",
+    "ES": "La librería o biblioteca",
+    "RU": "Библиотека"
+  },
+  "UI_LXNN_lead_say_books": {
+    "EN": "Lead us to the nearest library or bookstore",
+    "ES": "Llevanos a la librería o biblioteca más cercana",
+    "RU": "Веди нас к ближайшей библиотеке"
+  },
+  "UI_LXNN_p_fire": {
+    "EN": "The fire station",
+    "ES": "El cuartel de bomberos",
+    "RU": "Пожарная часть"
+  },
+  "UI_LXNN_lead_say_fire": {
+    "EN": "Lead us to the nearest fire station",
+    "ES": "Llevanos al cuartel de bomberos más cercano",
+    "RU": "Веди нас к ближайшей пожарной части"
+  },
+  "UI_LXNN_p_home": {
+    "EN": "Home",
+    "ES": "A casa",
+    "RU": "Домой"
+  },
+  "UI_LXNN_lead_say_home": {
+    "EN": "Lead us home",
+    "ES": "Llevanos a casa",
+    "RU": "Веди нас домой"
+  },
+  "UI_LXNN_lead_go": {
+    "EN": "%1 goes ahead: %2, %3 steps %4",
+    "ES": "%1 va adelante: %2, a %3 pasos, %4",
+    "RU": "%1 идёт впереди: %2, %3 шагов, %4"
+  },
+  "UI_LXNN_lead_wait_1": {
+    "EN": "This way!",
+    "ES": "¡Por acá!",
+    "RU": "Сюда!"
+  },
+  "UI_LXNN_lead_wait_2": {
+    "EN": "Come on, I am waiting for you.",
+    "ES": "Dale, los espero.",
+    "RU": "Давайте, я жду."
+  },
+  "UI_LXNN_lead_wait_3": {
+    "EN": "Stay close.",
+    "ES": "No se queden atrás.",
+    "RU": "Не отставайте."
+  },
+  "UI_LXNN_mind_thinking": {
+    "EN": "%1 is thinking it over...",
+    "ES": "%1 lo está pensando...",
+    "RU": "%1 обдумывает..."
+  },
+  "UI_LXNN_mind_busy": {
+    "EN": "%1 is still thinking about the last thing.",
+    "ES": "%1 todavía está pensando lo anterior.",
+    "RU": "%1 ещё думает о прошлом."
+  },
+  "UI_LXNN_mind_far": {
+    "EN": "%1 is too far to hear you.",
+    "ES": "%1 está muy lejos para oírte.",
+    "RU": "%1 слишком далеко."
+  },
+  "UI_LXNN_mind_local": {
+    "EN": "This needs the local bridge with Claude.",
+    "ES": "Para esto hace falta el puente local con Claude.",
+    "RU": "Для этого нужен локальный мост с Claude."
+  },
+  "UI_LXNN_mind_closed": {
+    "EN": "The bridge is closed. Start it and try again.",
+    "ES": "El puente está cerrado. Arrancalo y probá de nuevo.",
+    "RU": "Мост закрыт. Запустите его и попробуйте снова."
+  },
+  "UI_LXNN_mind_failed": {
+    "EN": "%1 could not think of anything. Try again.",
+    "ES": "A %1 no se le ocurrió nada. Probá de nuevo.",
+    "RU": "%1 ничего не придумала. Попробуйте ещё раз."
+  },
+  "UI_LXNN_plan_ready": {
+    "EN": "Plan ready: its steps are in her wheel, under Think.",
+    "ES": "Plan listo: los pasos están en su rueda, en «Pensar».",
+    "RU": "План готов: шаги в её колесе, в разделе «Подумать»."
+  },
+  "UI_LXNN_w_orders": {
+    "EN": "Orders",
+    "ES": "Órdenes",
+    "RU": "Приказы"
+  },
+  "UI_LXNN_w_guide": {
+    "EN": "Lead us to...",
+    "ES": "Llevanos a...",
+    "RU": "Веди нас..."
+  },
+  "UI_LXNN_w_lead_stop": {
+    "EN": "Stop leading (%1)",
+    "ES": "Dejar de guiar (%1)",
+    "RU": "Не веди (%1)"
+  },
+  "UI_LXNN_w_where": {
+    "EN": "Where is she?",
+    "ES": "¿Dónde está?",
+    "RU": "Где она?"
+  },
+  "UI_LXNN_w_down": {
+    "EN": "She is down: health %1 of 10",
+    "ES": "Está en el piso: salud %1 de 10",
+    "RU": "Она лежит: здоровье %1 из 10"
+  },
+  "UI_LXNN_w_mind": {
+    "EN": "Think",
+    "ES": "Pensar",
+    "RU": "Подумать"
+  },
+  "UI_LXNN_w_health": {
+    "EN": "Health",
+    "ES": "Salud",
+    "RU": "Здоровье"
+  },
+  "UI_LXNN_w_fight": {
+    "EN": "Fighting",
+    "ES": "Pelea",
+    "RU": "Бой"
+  },
+  "UI_LXNN_w_windows": {
+    "EN": "Her windows",
+    "ES": "Sus ventanas",
+    "RU": "Её окна"
+  },
+  "UI_LXNN_w_plan": {
+    "EN": "What do we do now? (plan)",
+    "ES": "¿Qué hacemos ahora? (plan)",
+    "RU": "Что делать дальше? (план)"
+  },
+  "UI_LXNN_w_look": {
+    "EN": "What do you see? (looks at your screen)",
+    "ES": "¿Qué ves? (mira tu pantalla)",
+    "RU": "Что видишь? (смотрит на экран)"
+  },
+  "UI_LXNN_w_bags": {
+    "EN": "Go through our bags",
+    "ES": "Revisá las mochilas",
+    "RU": "Проверь рюкзаки"
+  },
+  "UI_LXNN_w_steps": {
+    "EN": "Steps of the plan",
+    "ES": "Pasos del plan",
+    "RU": "Шаги плана"
+  },
+  "UI_LXNN_w_camera": {
+    "EN": "%1, live",
+    "ES": "%1 en vivo",
+    "RU": "%1 вживую"
+  },
+  "UI_LXNN_w_equip": {
+    "EN": "Her clothes and gear",
+    "ES": "Su ropa y su equipo",
+    "RU": "Её одежда и снаряжение"
+  },
+  "UI_LXNN_w_radio": {
+    "EN": "Walkie-talkie",
+    "ES": "Walkie-talkie",
+    "RU": "Рация"
+  },
+  "UI_LXNN_w_talks": {
+    "EN": "Talks: %1",
+    "ES": "Habla: %1",
+    "RU": "Говорит: %1"
+  },
+  "UI_LXNN_wheel_key": {
+    "EN": "Key for her wheel",
+    "ES": "Tecla de su rueda",
+    "RU": "Клавиша её колеса"
+  },
+  "UI_LXNN_wheel_key_tip": {
+    "EN": "Opens everything about her: orders, messages, health, where she is, windows. With a gamepad it is under her name in the gesture wheel.",
+    "ES": "Abre todo lo de ella: órdenes, mensajes, salud, dónde está y ventanas. Con mando está en su nombre, en la rueda de gestos.",
+    "RU": "Открывает всё о ней: приказы, сообщения, здоровье, где она, окна. С геймпадом: её имя в колесе жестов."
+  },
+  "UI_LXNN_chat_key": {
+    "EN": "Keep the original chat key too",
+    "ES": "Usar también la tecla de chat del original",
+    "RU": "Оставить и клавишу чата оригинала"
+  },
+  "UI_LXNN_chat_key_tip": {
+    "EN": "Off, the G key is free for other mods and the chat opens from her wheel.",
+    "ES": "Apagado, la tecla G queda libre para otros mods y el chat se abre desde su rueda.",
+    "RU": "Если выключено, клавиша G свободна для других модов, а чат открывается из колеса."
+  },
+  "UI_LXNN_screen": {
+    "EN": "Who sees her on the screen",
+    "ES": "Quién la ve en pantalla",
+    "RU": "Кто видит её на экране"
+  },
+  "UI_LXNN_screen_tip": {
+    "EN": "What she says over her head, the notices and the markers. Player 2 can always use her wheel and talk to her.",
+    "ES": "Lo que dice sobre su cabeza, los avisos y las marcas. El jugador 2 siempre puede usar su rueda y hablarle.",
+    "RU": "Реплики над головой, уведомления и метки. Игрок 2 всегда может пользоваться колесом и говорить с ней."
+  },
+  "UI_LXNN_screen_together": {
+    "EN": "Together, only player 1; apart, each their own",
+    "ES": "Juntos, solo el jugador 1; separados, cada uno lo suyo",
+    "RU": "Вместе: только игрок 1; порознь: каждый своё"
+  },
+  "UI_LXNN_screen_both": {
+    "EN": "Always both",
+    "ES": "Siempre los dos",
+    "RU": "Всегда оба"
+  },
+  "UI_LXNN_screen_one": {
+    "EN": "Always only player 1",
+    "ES": "Siempre solo el jugador 1",
+    "RU": "Всегда только игрок 1"
+  },
+  "UI_LXNN_falls": {
+    "EN": "She falls at 5 health and gets up at 10",
+    "ES": "Cae con 5 de salud y se levanta con 10",
+    "RU": "Падает при 5 здоровья, встаёт при 10"
+  },
+  "UI_LXNN_falls_tip": {
+    "EN": "Down, her health goes no lower and nobody gives her up for lost. She gets up with bandages, medicine and rest. Off: the original rules (falls at 10, help her up, lost after two hours alone).",
+    "ES": "En el piso la salud no le baja más y nadie la da por perdida. Se levanta con vendas, medicinas y descanso. Apagado: las reglas del original (cae con 10, hay que ayudarla a pararse, perdida si queda dos horas sola).",
+    "RU": "Лёжа здоровье не падает ниже, и её не считают потерянной. Встаёт от бинтов, лекарств и отдыха. Выключено: правила оригинала."
+  },
+  "UI_LXNN_gun": {
+    "EN": "Her gun",
+    "ES": "Su pistola",
+    "RU": "Её пистолет"
+  },
+  "UI_LXNN_gun_tip": {
+    "EN": "She gets a pistol with two magazines and a box of rounds, and Aiming 3 and Reloading 3. Shots draw the dead.",
+    "ES": "Recibe una pistola con dos cargadores y una caja de balas, y puntería 3 y recarga 3. Los tiros atraen zombis.",
+    "RU": "Она получает пистолет с двумя магазинами и коробкой патронов, меткость 3 и перезарядку 3. Выстрелы привлекают зомби."
+  },
+  "UI_LXNN_gun_trouble": {
+    "EN": "Draws it by herself when in trouble",
+    "ES": "La saca sola en apuros",
+    "RU": "Достаёт сама, когда туго"
+  },
+  "UI_LXNN_gun_asked": {
+    "EN": "Only when told",
+    "ES": "Solo si se lo piden",
+    "RU": "Только по просьбе"
+  },
+  "UI_LXNN_gun_none": {
+    "EN": "No gun",
+    "ES": "Sin pistola",
+    "RU": "Без пистолета"
   }
 }
