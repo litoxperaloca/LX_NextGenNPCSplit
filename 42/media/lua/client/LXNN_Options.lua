@@ -11,7 +11,7 @@ require "LXNN_Quick"
 require "LXNN_Wishes"
 require "LXNN_Wheel"
 
-local light, guests, kept, joins, chat, wishes, wheel, screen, falls, gun, chatKey = nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil
+local light, guests, kept, joins, chat, wishes, wheel, screen, falls, gun, chatKey, back = nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil
 
 -- El juego lee lo guardado recien al abrir la pantalla de opciones: aca se lee tambien.
 function LXNN.applyOptions()
@@ -26,6 +26,7 @@ function LXNN.applyOptions()
     LXNN.wheelKey = wheel and wheel:getValue() or 0
     LXNN.chatKeyOn = chatKey ~= nil and chatKey:getValue() == true
     LXNN.screenMode = screen and screen:getValue() or 1
+    LXNN.returnMode = back and back:getValue() or 1
     LXNN.gunMode = gun and gun:getValue() or 1
     LXNN.softFalls = falls == nil or falls:getValue() ~= false
     LXNN.joins = joins == nil or joins:getValue() ~= false
@@ -56,6 +57,9 @@ if PZAPI and PZAPI.ModOptions then
     gun:addItem("UI_LXNN_gun_trouble", true)
     gun:addItem("UI_LXNN_gun_asked", false)
     gun:addItem("UI_LXNN_gun_none", false)
+    back = opts:addComboBox("RETURN", getText("UI_LXNN_return"), getText("UI_LXNN_return_tip"))
+    back:addItem("UI_LXNN_return_other", true)
+    back:addItem("UI_LXNN_return_same", false)
     wishes = opts:addTickBox("WISHES", getText("UI_LXNN_wishes"), true, getText("UI_LXNN_wishes_tip"))
     chat = opts:addComboBox("CHAT", getText("UI_LXNN_chat"), getText("UI_LXNN_chat_tip"))
     chat:addItem("UI_LXNN_chat_split", true)

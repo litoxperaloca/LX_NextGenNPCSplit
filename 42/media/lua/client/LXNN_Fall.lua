@@ -164,15 +164,18 @@ LXNN.task("caida", 1000, function()
     if record.lxFall then record.lxFall = nil end
 end)
 
--- En el piso su cerebro no contesta: unas palabras, para que se sepa que oye.
+-- En el piso su cerebro no contesta: unas palabras, para que se sepa que oye. El original avisa que esta inconsciente.
+-- true: el aviso del original no hace falta.
 local WORDS, answerAt = 6, 0
 function LXNN.downAnswer()
+    if not LXNN.softFalls or not Fall.down() then return false end
     local now = getTimestampMs()
-    if not Fall.down() or now < answerAt then return end
+    if now < answerAt then return true end
     answerAt = now + 3000
     local line = getText("UI_LXNN_weak_" .. (ZombRand(WORDS) + 1))
     her():addLineChatElement(line)
     LLMNPC_Link.addHistory("her", line, false)
+    return true
 end
 
 -- ---------------------------------------------------------------- cargarla

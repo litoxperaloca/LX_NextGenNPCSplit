@@ -1088,5 +1088,30 @@
     "EN": "No gun",
     "ES": "Sin pistola",
     "RU": "Без пистолета"
+  },
+  "UI_LXNN_came_radio": {
+    "EN": "You have a walkie-talkie on %1's channel. %2 told you about her.",
+    "ES": "Tenés un walkie-talkie en el canal de %1. %2 te había hablado de ella.",
+    "RU": "У вас рация на канале %1. О ней вам рассказал(а) %2."
+  },
+  "UI_LXNN_return": {
+    "EN": "When someone dies and comes back",
+    "ES": "Cuando alguien muere y vuelve",
+    "RU": "Когда кто-то умирает и возвращается"
+  },
+  "UI_LXNN_return_tip": {
+    "EN": "Who the new character is to her. Either way she stays with you, and the new character gets a walkie-talkie on her channel.",
+    "ES": "Quién es el personaje nuevo para ella. En los dos casos sigue con ustedes, y el personaje nuevo recibe un walkie-talkie en su canal.",
+    "RU": "Кем новый персонаж будет для неё. В любом случае она остаётся с вами, а новый персонаж получает рацию на её канале."
+  },
+  "UI_LXNN_return_other": {
+    "EN": "A friend of the one who died",
+    "ES": "Una persona amiga de quien murió",
+    "RU": "Друг погибшего"
+  },
+  "UI_LXNN_return_same": {
+    "EN": "The same person, as in the original",
+    "ES": "La misma persona, como en el original",
+    "RU": "Тот же человек, как в оригинале"
   }
 }

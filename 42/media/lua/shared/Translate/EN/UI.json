@@ -216,5 +216,10 @@
     "UI_LXNN_gun_tip": "She gets a pistol with two magazines and a box of rounds, and Aiming 3 and Reloading 3. Shots draw the dead.",
     "UI_LXNN_gun_trouble": "Draws it by herself when in trouble",
     "UI_LXNN_gun_asked": "Only when told",
-    "UI_LXNN_gun_none": "No gun"
+    "UI_LXNN_gun_none": "No gun",
+    "UI_LXNN_came_radio": "You have a walkie-talkie on %1's channel. %2 told you about her.",
+    "UI_LXNN_return": "When someone dies and comes back",
+    "UI_LXNN_return_tip": "Who the new character is to her. Either way she stays with you, and the new character gets a walkie-talkie on her channel.",
+    "UI_LXNN_return_other": "A friend of the one who died",
+    "UI_LXNN_return_same": "The same person, as in the original"
 }

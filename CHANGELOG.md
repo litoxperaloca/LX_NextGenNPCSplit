@@ -1,5 +1,13 @@
 # Cambios
 
+## 0.7.2 (2026-12-31)
+
+- Cuando alguien muere y vuelve con otro personaje, para Amy es otra persona: alguien a quien el que murió le había hablado de ella. Sabe a quién perdió, reacciona al encontrarse y no los confunde. Lo que confía en el grupo queda; si quería a quien murió, eso no pasa a quien llega. Vale para los dos jugadores: el original lo resolvía solo para el 1, como «la misma persona con otra cara», y una opción lo deja así.
+- El personaje nuevo llega con un walkie-talkie en el canal de Amy, así le puede hablar aunque aparezca lejos.
+- Si seguía al que murió y el otro está cerca, se va con el otro.
+- La rueda se abre también cuando ella espera en un lugar que no está cargado, para buscarla con la flecha.
+- Pedirle que guíe desde donde no oye ya no la hace salir igual a los doce segundos.
+
 ## 0.7.1 (2026-12-31)
 
 - El jugador con mando ya no pierde botones mientras otro escribe. Con cualquier caja de texto activa, el juego deja de atender para todos el botón de interactuar (puertas, ventanas, cercos, cortinas) y el zoom. Ahora eso vale solo para quien juega con teclado.

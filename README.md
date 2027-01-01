@@ -4,7 +4,7 @@
 
 ![LX NextGen NPC Split-Screen + Gamepad](42/poster.png)
 
-`Project Zomboid B42.21+` · `v0.7.1` · `CC0`
+`Project Zomboid B42.21+` · `v0.7.2` · `CC0`
 
 [English](#english) · [Español](#español) · [Русский](#русский)
 
@@ -55,6 +55,7 @@ Main menu > Options > Mods > **LX NextGen NPC**
 - **She joins without asking**, on by default: she waits inside her house, unlocks the door once a few zombies are down, and joins whoever comes in. Off, she comes out to fight and asks your name and whether she may come, once every zombie at her house is dead, as in the original.
 - **Start next door to Amy**: the list of places to start has "Brandenburg, next door to Amy", for a new game or a new character. Once she travels with you, a new character can also start "Beside Amy".
 - **Who sees her on the screen**: together only player 1 (default), always both, or always only player 1.
+- **When someone dies and comes back**: Amy stays with you, and the new character is a friend of the one who died (default), with a walkie-talkie on her channel. Or the same person looking different, as in the original.
 - **Key for her wheel**: comma by default. The original chat key (G) is off unless you tick its option, because it clashes with other mods.
 - **She falls at 5 health and gets up at 10**, on by default. Off: the original rules.
 - **Her gun**: she gets a pistol, two magazines and a box of rounds, with Aiming 3 and Reloading 3. She draws it by herself when in trouble (default), only when told, or gets none.
@@ -118,6 +119,7 @@ Menú principal > Opciones > Mods > **LX NextGen NPC**
 - **Se une sin preguntar**, prendido de fábrica: espera adentro de su casa, deja la puerta sin llave cuando cayeron unos zombis y se une a quien entra. Apagado, sale a pelear y pregunta tu nombre y si puede ir con vos cuando murieron todos los zombis de su casa, como en el original.
 - **Empezar al lado de Amy**: en la lista de lugares para empezar aparece «Brandenburg, al lado de Amy», en una partida nueva o al volver con otro personaje. Cuando ya viaja con ustedes, un personaje nuevo también puede empezar «Junto a Amy».
 - **Quién la ve en pantalla**: juntos solo el jugador 1 (de fábrica), siempre los dos, o siempre solo el jugador 1.
+- **Cuando alguien muere y vuelve**: Amy sigue con ustedes, y el personaje nuevo es una persona amiga de quien murió (de fábrica), con un walkie-talkie en su canal. O la misma persona con otra cara, como en el original.
 - **Tecla de su rueda**: la coma, de fábrica. La tecla de chat del original (G) queda apagada salvo que marques su opción, porque choca con otros mods.
 - **Cae con 5 de salud y se levanta con 10**, prendido de fábrica. Apagado: las reglas del original.
 - **Su pistola**: recibe una pistola, dos cargadores y una caja de balas, con puntería 3 y recarga 3. La saca sola en apuros (de fábrica), solo si se lo piden, o no lleva.
@@ -175,7 +177,7 @@ Menú principal > Opciones > Mods > **LX NextGen NPC**
 - `LXNN_Core.lua`: quién es «el jugador» en cada momento. P1 es el primero vivo; los demás van en el estado como personas `pl1`, `pl2`.
 - `LXNN_Pad.lua`: teclado en pantalla, ventana de diálogo con mando y avisos por jugador.
 - `LXNN_Wheel.lua`: su rueda. Otro mod suma cosas con `LXNN.Wheel.add(pagina, funcion)`. Los iconos salen de [Lucide](https://lucide.dev) (licencia ISC, en `42/media/ui/LXNN`).
-- `LXNN_Fall.lua`: en el piso, curarla y cargarla. `LXNN_Join.lua`: se une al entrar. `LXNN_Arms.lua`: la pistola.
+- `LXNN_Fall.lua`: en el piso, curarla y cargarla. `LXNN_Join.lua`: se une al entrar. `LXNN_Arms.lua`: la pistola. `LXNN_Return.lua`: quién es el personaje nuevo cuando alguien muere.
 - `LXNN_Screen.lua`: qué ve cada jugador y las flechas. `LXNN_Lead.lua`: ir adelante. `LXNN_Mind.lua`: las preguntas a un modelo más grande.
 - `LXNN_Windows.lua`: estado, equipo, agenda, hogar y construcción con mando. Usa la lista de botones que el original arma en cada cuadro (`panel.hits`).
 - `LXNN_Serve.lua`: la ronda de platos.

@@ -26,7 +26,7 @@ local function note(num, key, ...)
     if p then p:setHaloNote(getText(key, ...), 200, 210, 230, 400) end
 end
 
-local function language()
+function LXNN.language()
     local ok, name = pcall(function() return Translator.getLanguage():name() end)
     return ok and ({ ES = "Spanish", AR = "Rioplatense Spanish (vos)", RU = "Russian", EN = "English" })[name] or "the language of their words, English if unsure"
 end
@@ -35,7 +35,7 @@ local function who()
     local names = {}
     for _, p in ipairs(LXNN.people()) do names[#names + 1] = LXNN.nameOf(p) end
     return "You are " .. LLMNPC_Link.name() .. ", a survivor of the zombie outbreak in Kentucky, 1993 (the game Project Zomboid, build 42). You travel with "
-        .. table.concat(names, " and ") .. ". You are warm, dry and practical. You speak in " .. language()
+        .. table.concat(names, " and ") .. ". You are warm, dry and practical. You speak in " .. LXNN.language()
         .. ", as a person talking, never as a program: no markdown, no lists unless asked, never mention a game, a screen, numbers of tiles or percentages."
 end
 

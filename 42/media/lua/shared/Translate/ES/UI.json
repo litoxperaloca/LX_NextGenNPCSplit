@@ -216,5 +216,10 @@
     "UI_LXNN_gun_tip": "Recibe una pistola con dos cargadores y una caja de balas, y puntería 3 y recarga 3. Los tiros atraen zombis.",
     "UI_LXNN_gun_trouble": "La saca sola en apuros",
     "UI_LXNN_gun_asked": "Solo si se lo piden",
-    "UI_LXNN_gun_none": "Sin pistola"
+    "UI_LXNN_gun_none": "Sin pistola",
+    "UI_LXNN_came_radio": "Tenés un walkie-talkie en el canal de %1. %2 te había hablado de ella.",
+    "UI_LXNN_return": "Cuando alguien muere y vuelve",
+    "UI_LXNN_return_tip": "Quién es el personaje nuevo para ella. En los dos casos sigue con ustedes, y el personaje nuevo recibe un walkie-talkie en su canal.",
+    "UI_LXNN_return_other": "Una persona amiga de quien murió",
+    "UI_LXNN_return_same": "La misma persona, como en el original"
 }

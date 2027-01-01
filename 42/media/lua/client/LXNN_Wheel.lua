@@ -14,6 +14,7 @@ require "LXNN_Arms"
 require "LXNN_Screen"
 require "LXNN_Lead"
 require "LXNN_Mind"
+require "LXNN_Return"
 require "ISUI/ISEmoteRadialMenu"
 
 LXNN.Wheel = {}
@@ -38,10 +39,12 @@ local function her() return LLMNPC_Link and LLMNPC_Link.npc and LLMNPC_Link.npc(
 local function joined() return LLMNPC_Story.recruited() end
 local function alone() return #LXNN.people() == 1 end
 
--- Amy esta en el mundo y ya la conocen.
+-- Amy esta en el mundo y ya la conocen, o los espera en un lugar que todavia no esta cargado.
 function LXNN.known()
+    if LLMNPC_Story == nil or not LLMNPC_Story.met() then return false end
     local npc = her()
-    return npc ~= nil and not npc:isDead() and LLMNPC_Story ~= nil and LLMNPC_Story.met()
+    if npc then return not npc:isDead() end
+    return LXNN.whereAmy() ~= nil
 end
 
 -- =====================================================================
@@ -57,6 +60,7 @@ local function window(num, open) LXNN.as(num, open) end
 
 function pages.root(num)
     local out, down = {}, LXNN.Fall.down()
+    if not her() then return { { text("w_where"), "where", LXNN.showWhere, num } } end -- de lejos solo se la puede buscar
     if not joined() then
         if LLMNPC_Story.met() and LLMNPC_Story.phase() == "waiting" then
             out[1] = { T("Ask her to come with you"), "come", LXNN.as, num, LLMNPC_Story.askAgain }

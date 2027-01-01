@@ -106,7 +106,9 @@ end
 
 -- Desde la rueda: se lo piden con palabras, para que conteste y su cerebro sepa que esta guiando.
 function Lead.ask(num, kind)
+    local hears = LXNN.as(num, LLMNPC_Link.howHeard) ~= nil
     LXNN.say(num, getText("UI_LXNN_lead_say_" .. kind))
+    if not hears then return end -- esta lejos: el original ya lo avisa
     asked = { num = num, kind = kind, at = getTimestampMs() }
 end
 

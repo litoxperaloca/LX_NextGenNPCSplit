@@ -237,7 +237,6 @@ end
 function LXNN.spoke()
     LXNN.lastAsker = LXNN.num()
     LXNN.askYard()
-    if LXNN.downAnswer then LXNN.downAnswer() end
 end
 
 -- Cualquier orden que la mueva o la ocupe corta la ronda de platos y, salvo seguir, deja de cubrir.
@@ -257,10 +256,14 @@ end
 -- =====================================================================
 
 -- El original trata cualquier muerte como la del unico jugador: Amy quedaba esperando donde murio y olvidaba al otro.
+-- Si seguia al que murio, se va con el que tenga cerca; si no hay nadie cerca, se queda ahi.
+local WITH_TILES = 40
 function LXNN.playerDied(character, npc)
     if npc and LXAmy and LXAmy.following() == character:getPlayerNum() then
         npc:halt()
         LXAmy.follow(-1, false)
+        local left = LXNN.nearest(npc, WITH_TILES)
+        if left and left ~= character and npc:downPhase() == "up" then LXNN.follow(npc, { "pl" .. left:getPlayerNum() }) end
     end
     if LLMNPC_Link and LLMNPC_Story and LLMNPC_Story.recruited() then
         LLMNPC_Link.noteExchange(LXNN.nameOf(character) .. ", who travelled with you, just died")
