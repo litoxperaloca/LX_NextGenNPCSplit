@@ -1,5 +1,52 @@
 # Cambios
 
+## 0.7.2 (2026-12-31)
+
+- Cuando alguien muere y vuelve con otro personaje, para Amy es otra persona: alguien a quien el que murió le había hablado de ella. Sabe a quién perdió, reacciona al encontrarse y no los confunde. Lo que confía en el grupo queda; si quería a quien murió, eso no pasa a quien llega. Vale para los dos jugadores: el original lo resolvía solo para el 1, como «la misma persona con otra cara», y una opción lo deja así.
+- El personaje nuevo llega con un walkie-talkie en el canal de Amy, así le puede hablar aunque aparezca lejos.
+- Si seguía al que murió y el otro está cerca, se va con el otro.
+- La rueda se abre también cuando ella espera en un lugar que no está cargado, para buscarla con la flecha.
+- Pedirle que guíe desde donde no oye ya no la hace salir igual a los doce segundos.
+
+## 0.7.1 (2026-12-31)
+
+- El jugador con mando ya no pierde botones mientras otro escribe. Con cualquier caja de texto activa, el juego deja de atender para todos el botón de interactuar (puertas, ventanas, cercos, cortinas) y el zoom. Ahora eso vale solo para quien juega con teclado.
+- Las clases del juego que toca la parte Java se cargan antes de aplicar los cambios. Si una se cargaba mientras se rehacía otra, su cambio se perdía sin aviso.
+
+## 0.7.0 (2026-12-31)
+
+Visto en una partida de a dos.
+
+- El clic derecho del mundo vuelve a andar. Al marcar la casa de Amy, el original crea el mapa y lo deja «visible» sin mostrarlo, y el juego no abre menús de clic derecho hasta que alguien abre y cierra el mapa.
+- Amy en el piso: cae con 5 de salud y de ahí no baja; no se la da por perdida aunque quede sola. Cada herida vendada y cada medicina le suben la salud, con todo vendado se repone en una hora del juego, y con 10 se para sola, sin el tope de 50 del original. Una partida en la que ya se la había dado por perdida la encuentra en el piso, donde cayó.
+- Se la puede cargar. Con el mod Yo Te Llevo activo, al hombro con sus animaciones; sin él, a la rastra. Apuntar la baja.
+- Espera adentro de su casa. Después de los primeros zombis deja la puerta sin llave y se une cuando alguien entra, en vez de salir a pelear.
+- Al crear otro personaje en la misma partida, la lista de lugares ofrece «Junto a Amy».
+- Rueda propia, con 57 iconos: órdenes, guía, dónde está, mensajes, hablar, pensar, salud, pelea, ventanas y el menú entero. Se abre con la coma, o desde su nombre en la rueda de gestos. La tecla G del original queda libre; una opción la devuelve.
+- «¿Dónde está?»: una flecha hacia ella durante diez segundos, con la distancia, el rumbo y el piso.
+- Juntos, lo que dice y los avisos salen solo en la pantalla del jugador 1. Separados, cada uno ve lo suyo. Una opción lo cambia.
+- Lleva una pistola con dos cargadores y una caja de balas, y tiene puntería 3 y recarga 3. La saca sola con cuatro zombis encima o malherida, y después vuelve a lo que tenía. Una opción lo cambia.
+- «Llevanos a la comisaría»: va adelante hasta el lugar más cercano de once tipos, por las calles, y espera a los que se quedan atrás. En un vehículo guía con una flecha. También sabe decir qué hay cerca y hacia dónde.
+- Con un puente local que tenga más de un modelo, tres cosas piensan con uno más grande: un plan de qué hacer, lo que se ve en la pantalla de quien pregunta y qué dejar de las mochilas.
+- Rendimiento: caída, su estado se arma cada 1,5 s en vez de 0,4, y los zombis se le sacan de encima cuatro veces por segundo en vez de en cada cuadro. Siguiendo a alguien, su zona de mapa propia se prende diez casillas más tarde: cada vez que se prendía, el juego se frenaba un instante.
+
+## 0.6.0 (2026-12-31)
+
+- Amy se une apenas sale de su casa, sin preguntar, al jugador que la rescata. El original pregunta recién con toda la horda muerta y cuatro segundos de calma: si eso no llegaba, quedaba sin unirse y sin menú. Mientras dura esa pelea sigue protegida, y después llega la recompensa del original. Opciones > Mods > LX NextGen NPC lo apaga.
+- Una partida guardada con ella peleando, con la pregunta abierta o esperando también la une, al acercarse.
+- Mensajes rápidos por tema: 62 frases ya escritas, en la rueda de gestos, en el menú del chat, con clic derecho sobre Amy y con la tecla coma. Probadas una por una con el modelo real.
+- Amy tiene deseos propios, uno por vez y sacados de su historia: un cuaderno, un botiquín, una pelota, una mochila, un hogar, una comida caliente con todos, cuidar un animal, escuchar música, aprender a disparar, un paseo en auto y volver a West Point. Los comenta, los busca por su cuenta en una casa tranquila y reacciona cuando se cumplen. Una opción lo apaga.
+- Lugar nuevo para empezar: «Brandenburg, al lado de Amy», en la casa vecina, a 26 casillas de ella. En una partida nueva Amy usa esa casa, que el original descartaba por estar a menos de 50.
+- Chat compacto en pantalla partida. El del original mide 500 x 309 o más y queda fijo; este muestra solo lo que se dice en una franja de hasta 320 de ancho, deja pasar los clics y desaparece sola a los 10 segundos. Para escribir ocupa 320 x 68. El retrato grande, los accesos y las órdenes rápidas pasan al menú. Una opción lo usa siempre o nunca.
+- El grito y los gestos del jugador 2 también le llegan. Antes contaban solo los del jugador 1.
+- El botón de menú del chat daba error (`hideAndChildren of non-table: null`) si el jugador 1 estaba muerto. Ahora se abre para quien sigue vivo.
+
+## 0.5.1 (2026-12-31)
+
+Visto en la primera partida real.
+
+- La parte Java cargaba, pero el Lua del mod no la veía: ZombieBuddy 2.3.4 borra una clase publicada con un nombre igual al suyo. Por eso Amy trataba solo con el jugador 1, y no se aplicaban ni las opciones, ni su ritmo de revisión, ni el medidor.
+
 ## 0.5.0 (2026-12-30)
 
 Medido fuera del juego.

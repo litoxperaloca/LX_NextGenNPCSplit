@@ -233,6 +233,12 @@ function LXNN.watchHanding(npc)
     if getTimestampMs() - idleSince > 1000 then LXAmy.handTo(-1) end
 end
 
+-- Alguien le hablo.
+function LXNN.spoke()
+    LXNN.lastAsker = LXNN.num()
+    LXNN.askYard()
+end
+
 -- Cualquier orden que la mueva o la ocupe corta la ronda de platos y, salvo seguir, deja de cubrir.
 local QUIET = { say = true, bubble = true, face = true, felt = true, emote = true, shout = true, mark = true, priority = true,
     rules = true, holdback = true, routine = true, join = true, spawn = true, wake = true }
@@ -241,6 +247,7 @@ function LXNN.ordered(name)
     if QUIET[name] then return end
     LXNN.wantState()
     if LXNN.Serve then LXNN.Serve.cancel() end
+    if LXNN.Lead then LXNN.Lead.ordered(name) end
     if LXAmy and not KEEPS_COVER[name] then LXAmy.stopCovering() end
 end
 
@@ -249,13 +256,27 @@ end
 -- =====================================================================
 
 -- El original trata cualquier muerte como la del unico jugador: Amy quedaba esperando donde murio y olvidaba al otro.
+-- Si seguia al que murio, se va con el que tenga cerca; si no hay nadie cerca, se queda ahi.
+local WITH_TILES = 40
 function LXNN.playerDied(character, npc)
     if npc and LXAmy and LXAmy.following() == character:getPlayerNum() then
         npc:halt()
         LXAmy.follow(-1, false)
+        local left = LXNN.nearest(npc, WITH_TILES)
+        if left and left ~= character and npc:downPhase() == "up" then LXNN.follow(npc, { "pl" .. left:getPlayerNum() }) end
     end
     if LLMNPC_Link and LLMNPC_Story and LLMNPC_Story.recruited() then
         LLMNPC_Link.noteExchange(LXNN.nameOf(character) .. ", who travelled with you, just died")
+    end
+end
+
+-- El original escucha solo el grito del jugador 1.
+local shouting = {}
+function LXNN.watchShouts()
+    for _, p in ipairs(LXNN.people()) do
+        local num, now = p:getPlayerNum(), NpcBody.isShouting(p) == true
+        if now and not shouting[num] then LLMNPC_Story.gesture("shout", p) end
+        shouting[num] = now
     end
 end
 
@@ -299,6 +320,14 @@ function LXNN.asMenu(num, fill, ...)
     local ok, err = pcall(LXNN.as, num, fill, ...)
     ISContextMenu.addOption = addOption
     if not ok then error(err) end
+end
+
+-- Un menu en esa posicion para el jugador con el que esta. El original usa el del jugador 1, que no existe mientras esta
+-- muerto; nil si no queda nadie vivo.
+function LXNN.menuAt(x, y)
+    local num = LXNN.num()
+    if not getPlayerContextMenu(num) then return nil end
+    return ISContextMenu.get(num, x, y)
 end
 
 function LXNN.menuOf(fill)

@@ -2,6 +2,7 @@ package lx.nextgennpc;
 
 
 import llmnpc.LxBody;
+import llmnpc.LxDown;
 import llmnpc.LxRecipes;
 import llmnpc.brain.LxBrain;
 import me.zed_0xff.zombie_buddy.Patch;
@@ -63,7 +64,7 @@ public final class Patches {
         public static void enter(@Patch.Argument(0) Object call) { LxBrain.begin(call); }
 
         @Patch.OnExit(onThrowable = Throwable.class)
-        public static void exit() { LxBrain.done(); }
+        public static void exit(@Patch.This Object self) { LxBrain.lead(self); LxBrain.done(); }
     }
 
     @Patch(className = "llmnpc.brain.NativeBody", methodName = "send")
@@ -76,6 +77,65 @@ public final class Patches {
     public static class FollowOther {
         @Patch.OnEnter(skipOn = true)
         public static boolean enter(@Patch.This Object self) { return LxBrain.beside(self); }
+    }
+
+    // ---- "llevanos a la comisaria": un paso nuevo (ver LxBrain.lead)
+
+    @Patch(className = "llmnpc.brain.NativeBody", methodName = "modules")
+    public static class CanLead {
+        @Patch.OnExit
+        public static void exit(@Patch.Return(readOnly = false) java.util.Set<String> can) { can = LxBrain.withLead(can); }
+    }
+
+    // ---- en el piso (ver LxDown)
+
+    @Patch(className = "llmnpc.NpcBody", methodName = "keepAlive")
+    public static class Floor {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter(@Patch.This Object self, @Patch.Argument(0) String why) { return LxDown.keepAlive(self, why); }
+    }
+
+    @Patch(className = "llmnpc.NpcDowned", methodName = "tick")
+    public static class NeverLost {
+        @Patch.OnEnter
+        public static void enter(@Patch.This Object self) { LxDown.stay(self); }
+    }
+
+    @Patch(className = "llmnpc.NpcDowned", methodName = "shakeOffZombies")
+    public static class Shake {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter() { return LxDown.justShaken(); }
+    }
+
+    @Patch(className = "llmnpc.NpcDowned", methodName = "raise")
+    public static class Raise {
+        @Patch.OnEnter
+        public static void enter(@Patch.Argument(value = 1, readOnly = false) float wanted) { wanted = LxDown.raiseTo(wanted); }
+    }
+
+    // ---- sus frases, solo para quien las quiera ver (ver Hidden)
+
+    @Patch(className = "zombie.chat.ChatElement", methodName = "renderBatched")
+    public static class Words {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean enter(@Patch.This Object self, @Patch.Argument(0) int num) { return Hidden.skip(self, num); }
+    }
+
+    // ---- el mando de uno mientras otro escribe (ver Typing)
+
+    @Patch(className = "zombie.characters.IsoPlayer", methodName = "updateUseKey")
+    public static class UseWhileOtherTypes {
+        @Patch.OnEnter
+        public static void enter(@Patch.This Object self, @Patch.Local("lxnnBox") Object box) { box = Typing.hide((IsoPlayer) self); }
+
+        @Patch.OnExit(onThrowable = Throwable.class)
+        public static void exit(@Patch.Local("lxnnBox") Object box) { Typing.back(box); }
+    }
+
+    @Patch(className = "zombie.ui.UIManager", methodName = "handleZoomKeys")
+    public static class ZoomWhileOtherTypes {
+        @Patch.OnExit
+        public static void exit() { Typing.zoom(); }
     }
 
     // ---- el cuerpo: cubrir y entregar (ver LxBody)

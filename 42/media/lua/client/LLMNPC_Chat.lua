@@ -16,6 +16,10 @@ end, 500, function() return VoiceInput ~= nil and VoiceInput.status() ~= "idle" 
     { id = "mitad", count = 3, find = [[local sw, sh = getCore():getScreenWidth(), getCore():getScreenHeight()]], repl = [[local sw, sh = LXNN.size(0)]] },
     { id = "mitad_ancho", find = [[local sw = getCore():getScreenWidth()]], repl = [[local sw = LXNN.size(0)]] },
     { id = "historial", find = [[local key = #history .. ":" ..]], repl = [[local key = LXNN.historyMark(history) .. ":" ..]] },
+    -- La barra compacta (LXNN_Chat) usa estas partes del original.
+    { id = "partes", group = "compacta", find = "function LLMNPC_Chat:drawWalkie(c)\n",
+      repl = "LXNN.chatParts = { status = statusText, signal = signal, name = herName }\nfunction LLMNPC_Chat:drawWalkie(c)\n" },
+    { id = "menu_vivo", find = [[local context = ISContextMenu.get(0, x, y)]], repl = "local context = LXNN.menuAt(x, y)\n    if not context then return end" },
     { id = "con_mando",
       find = "    if LLMNPC_Story and LLMNPC_Story.met and not LLMNPC_Story.met() then return nil end\n",
       repl = "    if LLMNPC_Story and LLMNPC_Story.met and not LLMNPC_Story.met() then return nil end\n    if LXNN.talkPad(quiet) then return nil end\n" },

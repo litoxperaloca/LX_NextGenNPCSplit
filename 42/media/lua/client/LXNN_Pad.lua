@@ -1,16 +1,16 @@
 --[[
     LX_NextGenNPCSplit - Amy con mando y en pantalla dividida.
 
-    Con mando no hay chat ni clic derecho: todo sale de la rueda de gestos (cruceta abajo), porcion "Amy".
+    Con mando no hay chat ni clic derecho: todo sale de su rueda (LXNN_Wheel).
     Aca tambien estan las ayudas que usan los parches de ventanas para quedar en la mitad de cada jugador.
 ]]
 require "LXNN_Core"
 require "ISUI/ISPanelJoypad"
 require "ISUI/ISTextEntryBox"
-require "ISUI/ISEmoteRadialMenu"
 require "LLMNPC_Bridge"
 require "LLMNPC_Notice"
 require "LLMNPC_Marker"
+require "LXNN_Screen"
 
 local T = LLMNPC_T
 
@@ -44,6 +44,7 @@ function LXNN.sceneNum()
     local M, npc = LLMNPC_Moments, her()
     if not (M and (M.zoomWas or M.pulling)) then
         local p = npc and LXNN.nearest(npc) or LXNN.player()
+        if p and not LXNN.sees(p:getPlayerNum()) then p = LXNN.principal() end
         sceneNum = p and p:getPlayerNum() or 0
     end
     return sceneNum
@@ -63,7 +64,8 @@ function LLMNPC_Notice.show(title, lines)
     local first = nil
     for _, p in ipairs(LXNN.people()) do
         LXNN.noticeFor = p:getPlayerNum()
-        local ok, n = pcall(show, title, lines)
+        local ok, n = false, nil
+        if LXNN.sees(LXNN.noticeFor) then ok, n = pcall(show, title, lines) end
         if ok and n then
             if first then others[#others + 1] = n else first = n end
         end
@@ -79,24 +81,25 @@ function LLMNPC_Marker.set(who, on)
     markers = {}
     if not (on and who) then return end
     for _, p in ipairs(LXNN.people()) do
-        local m = LLMNPC_Marker:new()
-        m.lxNum, m.who = p:getPlayerNum(), who
-        m:initialise()
-        m:addToUIManager()
-        m:setAlwaysOnTop(true)
-        markers[#markers + 1] = m
+        local m = LXNN.sees(p:getPlayerNum()) and LLMNPC_Marker:new()
+        if m then
+            m.lxNum, m.who = p:getPlayerNum(), who
+            m:initialise()
+            m:addToUIManager()
+            m:setAlwaysOnTop(true)
+            markers[#markers + 1] = m
+        end
     end
 end
 
 function LXNN.talkKeys()
     local p = LXNN.principal()
-    return p and LXNN.hasPad(p:getPlayerNum()) and { getText("UI_LXNN_wheel") } or nil
+    if p and LXNN.hasPad(p:getPlayerNum()) then return { getText("UI_LXNN_wheel") } end
+    local key = LXNN.wheelKeyName and LXNN.wheelKeyName()
+    return key and { key } or nil
 end
 
-function LXNN.statusHint()
-    local p = LXNN.principal()
-    return p and LXNN.hasPad(p:getPlayerNum()) and getText("UI_LXNN_notice_more") or nil
-end
+function LXNN.statusHint() return getText("UI_LXNN_notice_more") end
 
 -- =====================================================================
 -- La ventana de dialogo (LLMNPC_Choice)
@@ -305,14 +308,19 @@ function LXNN.front(player)
 end
 
 -- =====================================================================
--- La rueda
+-- El menu entero (la rueda esta en LXNN_Wheel)
 -- =====================================================================
 
-local AMY, THIS = "lxnn_amy", "lxnn_this"
+function LXNN.centerMenu(num, context)
+    local left, top, w, h = LXNN.viewport(num)
+    context:setX(left + (w - context:getWidth()) / 2)
+    context:setY(top + (h - context:getHeight()) / 2)
+    if not LXNN.hasPad(num) then return end
+    context.mouseOver = 1
+    setJoypadFocus(num, context)
+end
 
-local function icon(name) return ISEmoteRadialMenu.icons and ISEmoteRadialMenu.icons[name] or nil end
-
-local function moreMenu(num)
+function LXNN.moreMenu(num)
     local left, top, w, h = LXNN.viewport(num)
     local context = ISContextMenu.get(num, left + w / 2, top + h / 2)
     LXNN.asMenu(num, LLMNPC_ChatMenu.fillInto, context, getSpecificPlayer(num))
@@ -320,71 +328,7 @@ local function moreMenu(num)
         context:setVisible(false)
         return note(num, T("Nothing to do here right now"))
     end
-    context:setX(left + (w - context:getWidth()) / 2)
-    context:setY(top + (h - context:getHeight()) / 2)
-    context.mouseOver = 1
-    setJoypadFocus(num, context)
-end
-
-local function sayAbout(num, front, line)
-    LXNN.point.set(front.cue)
-    LXNN.say(num, line)
-end
-
-local function amySlices(wheel)
-    local num, menu = wheel.playerNum, getPlayerRadialMenu(wheel.playerNum)
-    if not LLMNPC_Story.recruited() then
-        if LLMNPC_Story.met() and LLMNPC_Story.phase() == "waiting" then
-            menu:addSlice(T("Ask her to come with you"), icon("comehere"), LXNN.as, num, LLMNPC_Story.askAgain)
-        end
-        menu:addSlice(getText("UI_LXNN_more"), icon("config"), moreMenu, num)
-        return
-    end
-    menu:addSlice(T("Follow me"), icon("followme"), LXNN.say, num, T("Follow me"))
-    menu:addSlice(T("Wait here"), icon("freeze"), LXNN.say, num, T("Wait here"))
-    for _, p in ipairs(LXNN.people()) do
-        if p:getPlayerNum() ~= num then
-            local name = LXNN.nameOf(p)
-            menu:addSlice(getText("UI_LXNN_cover", name), icon("followbehind"), LXNN.say, num, getText("UI_LXNN_say_cover", name))
-        end
-    end
-    menu:addSlice(T("Heal me"), icon("thankyou"), LXNN.say, num, T("Heal me"))
-    menu:addSlice(T("Stop fighting"), icon("ceasefire"), LXNN.say, num, T("Stop fighting"))
-    local front = LXNN.front(getSpecificPlayer(num))
-    if front then menu:addSlice(getText("UI_LXNN_this", front.label), icon("undecided"), wheel.fillMenu, wheel, THIS) end
-    menu:addSlice(getText("UI_LXNN_talk"), icon("shout"), Talk.open, num)
-    menu:addSlice(getText("UI_LXNN_more"), icon("config"), moreMenu, num)
-end
-
-local function thisSlices(wheel)
-    local num, menu = wheel.playerNum, getPlayerRadialMenu(wheel.playerNum)
-    local front = LXNN.front(getSpecificPlayer(num))
-    if not front then return end
-    menu:addSlice(T("Talk about this"), icon("shout"), Talk.open, num, { cue = front.cue, about = front.label })
-    if front.box then menu:addSlice(T("Search this"), icon("undecided"), sayAbout, num, front, T("Search this")) end
-    if front.floor then menu:addSlice(T("Pick this up"), icon("yes"), sayAbout, num, front, T("Pick this up")) end
-    menu:addSlice(T("Wait there"), icon("freeze"), sayAbout, num, front, T("Go there and wait"))
-end
-
--- Amy esta en el mundo y ese jugador ya la conoce.
-local function known()
-    local npc = her()
-    return npc ~= nil and not npc:isDead() and LLMNPC_Story ~= nil and LLMNPC_Story.met()
-end
-
-local fillMenu = ISEmoteRadialMenu.fillMenu
-function ISEmoteRadialMenu:fillMenu(submenu)
-    if submenu == AMY or submenu == THIS then
-        getPlayerRadialMenu(self.playerNum):clear()
-        if known() then (submenu == AMY and amySlices or thisSlices)(self) end
-        getPlayerRadialMenu(self.playerNum):addSlice(getText("IGUI_Emote_Back"), icon("back"), self.fillMenu, self, submenu == THIS and AMY or nil)
-        return self:display()
-    end
-    fillMenu(self, submenu)
-    if not submenu and known() then
-        local name = LLMNPC_Story.nameKnown() and herName() or T("Survivor")
-        getPlayerRadialMenu(self.playerNum):addSlice(name, LLMNPC_Chat.restingFace() or icon("comehere"), self.fillMenu, self, AMY)
-    end
+    LXNN.centerMenu(num, context)
 end
 
 -- =====================================================================

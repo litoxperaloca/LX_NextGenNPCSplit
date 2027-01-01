@@ -70,6 +70,7 @@ local function finish()
     if #round.done > 0 then told[1] = (round.meal and "you served what you cooked: " or "you handed out: ") .. table.concat(round.done, ", ") end
     if round.missing then told[#told + 1] = "there was no portion left for " .. round.missing end
     if #told > 0 then LLMNPC_Link.noteExchange(table.concat(told, "; ")) end
+    if round.meal and #round.done > 0 and LXNN.wishHappened then LXNN.wishHappened("meal") end
     round.phase, round.after = "done", her():result()
 end
 

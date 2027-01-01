@@ -109,7 +109,8 @@ local CALM = { following = true, halted = true, arrived = true, none = true, [""
 local lastState, wanted, attentive, lastResult, lastPace = 0, false, 0, nil, nil
 
 local function paceOf(npc, now)
-    if npc:inFight() or npc:fleeingNow() or npc:downPhase() ~= "up" then return FIGHT end
+    if npc:downPhase() ~= "up" then return IDLE end -- en el piso no decide nada: su cerebro no usa lo que se le mande
+    if npc:inFight() or npc:fleeingNow() then return FIGHT end
     local result = npc:result()
     if result ~= lastResult then
         lastResult, attentive = result, math.max(attentive, now + 5000)

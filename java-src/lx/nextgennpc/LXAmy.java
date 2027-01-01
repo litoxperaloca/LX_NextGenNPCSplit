@@ -9,8 +9,9 @@ import zombie.vehicles.BaseVehicle;
  * Con quien esta Amy. El original usa siempre IsoPlayer.players[0]; en NpcBody, NpcCare y NpcHands esa lectura
  * pasa por players() (ver PersonSwap), que pone en el lugar 0 a la persona que corresponde en ese momento.
  * Todo corre en el hilo del juego.
+ * Sin name en la anotacion: si es igual al de la clase, ZombieBuddy 2.3.4 la publica y enseguida la borra.
  */
-@Exposer.LuaClass(name = "LXAmy")
+@Exposer.LuaClass
 public final class LXAmy {
     private LXAmy() {}
 
@@ -52,6 +53,7 @@ public final class LXAmy {
         with = hand = -1;
         covering = area = false;
         Slow.forget();
+        LXGuide.prepare();
         Meter.start();
     }
 
@@ -60,6 +62,24 @@ public final class LXAmy {
 
     /** Le hablaron o le dieron una orden: que mire de nuevo. */
     public static void look() { Slow.look(); }
+
+    // ---- caida (ver LxDown)
+
+    public static float health(Object her) { return llmnpc.LxDown.health(her); }
+
+    public static void heal(Object her, double points) { llmnpc.LxDown.heal(her, (float) points); }
+
+    /** Se levanta ya, con 10 % y sin el tope del original. */
+    public static boolean rise(Object her) { return llmnpc.LxDown.rise(her); }
+
+    public static boolean carried(Object her, boolean now) { return llmnpc.LxDown.carried(her, now); }
+
+    public static void softFalls(boolean on) { llmnpc.LxDown.on = on; }
+
+    /** Quienes no ven sus frases en pantalla: un bit por jugador. */
+    public static void hideWords(Object her, int players) {
+        Hidden.set(her == null ? null : ((zombie.characters.IsoGameCharacter) her).getChatElement(), players);
+    }
 
     private static boolean area;
 
@@ -79,8 +99,14 @@ public final class LXAmy {
             if (car != null && car != her.getVehicle()) gap += Math.abs(car.getCurrentSpeedKmHour()) / 3.6F * 2; // donde va a estar en 2 s
             nearest = Math.min(nearest, gap);
         }
-        return area = far(nearest, IsoChunkMap.chunkGridWidth / 2 * 8, area);
+        int reach = IsoChunkMap.chunkGridWidth / 2 * 8;
+        return area = far(nearest, coming(her) ? reach + COMING : reach, area);
     }
+
+    private static final int COMING = 10;
+
+    /** Siguiendo a alguien va hacia donde ya hay mapa: su zona hace falta recien en el borde. Prenderla frena el juego un instante. */
+    private static boolean coming(IsoPlayer her) { return with >= 0 && "following".equals(((llmnpc.NpcBody) her).result()); }
 
     /** reach: hasta donde hay mapa cargado alrededor de un jugador. Entra y sale a distancias distintas para no titilar. */
     public static boolean far(float nearest, int reach, boolean was) { return nearest > reach - (was ? 28 : 20); }
